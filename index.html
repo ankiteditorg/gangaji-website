@@ -454,7 +454,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
   <div class="modal-card">
     <div class="timer-ring" id="shopOrderCountdown">60</div>
     <h3 style="margin:0 0 6px;color:var(--sw-orange)">🔔 Naya Order Aaya Hai! (1 Min)</h3>
-    <p id="shopOrderModalInfo" style="font-size:13px;color:var(--sw-dark);margin:6px 0 12px;line-height:1.5"></p>
+    <p id="shopOrderModalInfo" style="font-size:13px;color:var(--sw-dark);margin:6px 0 12px;line-height:1.5;text-align:left"></p>
     <button type="button" class="btn-wa" style="margin-bottom:10px" onclick="openCurrentShopRequestWhatsApp()">📲 Dukaan WhatsApp par Message Bhejein</button>
     <div style="display:flex;gap:10px">
       <button type="button" class="btn btn-red" style="flex:1" onclick="respondIncomingOrder('Rejected')">❌ Reject</button>
@@ -739,7 +739,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
       <h4 style="margin:0">📩 Order Request <span class="badge">Permanent</span></h4>
       <button type="button" onclick="loadShopOrderRequests()" style="border:1px solid var(--sw-orange);background:var(--sw-orange-light);color:var(--sw-orange-dark);padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer">🔄 Refresh</button>
     </div>
-    <small style="color:var(--sw-gray);display:block;margin-bottom:6px">Order uthane ka samay <b>1 minute (60s)</b> hai, aur request yahan screen par permanent dikhegi.</small>
+    <small style="color:var(--sw-gray);display:block;margin-bottom:6px">Order uthane ka samay <b>1 minute (60s)</b> hai; time nikalne par <b>Request Time Out</b> aayega aur order confirm nahi hoga.</small>
     <div id="shopRequestsListArea"><small style="color:var(--sw-gray)">Order requests load ho rahi hain...</small></div>
   </div>
 
@@ -1838,7 +1838,14 @@ function playBeepSound() {
   } catch (e) {}
 }
 
-// ========== SHOPKEEPER 60-SECOND ORDER POPUP + PERMANENT ORDER REQUEST LIST ==========
+// ========== SHOPKEEPER 60-SECOND ORDER POPUP + TIMEOUT LOCK + PERMANENT ORDER REQUEST LIST ==========
+function isShopRequestTimedOut(reqData, nowTs = Date.now()) {
+  if (!reqData) return true;
+  if (reqData.status === "Expired" || reqData.status === "TimedOut") return true;
+  const elapsedSec = Math.floor((nowTs - (reqData.createdAt || nowTs)) / 1000);
+  return reqData.status === "Waiting" && elapsedSec >= 60;
+}
+
 function startShopOrderListener() {
   if (shopPollInterval) clearInterval(shopPollInterval);
   shopPollInterval = setInterval(async () => {
@@ -1852,7 +1859,7 @@ function startShopOrderListener() {
       if (activeIncomingReqId) return;
       const now = Date.now();
       for (const [reqId, r] of Object.entries(reqs)) {
-        if (r.status === "Waiting" && (now - r.createdAt) < 62000) {
+        if (r.status === "Waiting" && !isShopRequestTimedOut(r, now)) {
           showIncomingOrderPopup(reqId, r);
           break;
         }
@@ -1870,27 +1877,46 @@ function renderShopRequestsList(reqs) {
     return;
   }
 
+  const now = Date.now();
   area.innerHTML = "";
   entries.forEach(([reqId, r]) => {
-    const itemsText = (r.items || []).map(i => `${i.name} × ${i.qty}`).join(", ");
-    const st = r.status || "Waiting";
-    const badgeClass = st === "Accepted" ? "badge-green" : "badge";
-    const actionRow = st === "Waiting"
-      ? `<div style="display:flex;gap:8px;margin-top:8px">
-           <button type="button" class="btn btn-red" style="flex:1;padding:10px;font-size:12px" onclick="respondRequestById('${reqId}','Rejected')">❌ Reject</button>
-           <button type="button" class="btn btn-green" style="flex:1;padding:10px;font-size:12px" onclick="respondRequestById('${reqId}','Accepted')">✅ Accept (1m)</button>
-         </div>`
-      : "";
+    const itemsListHtml = (r.items || [])
+      .map(i => `• <b>${i.name}</b> × ${i.qty} (₹${i.price * i.qty})`)
+      .join("<br>") || "• Item detail uplabdh nahi";
+
+    const elapsedSec = Math.floor((now - (r.createdAt || now)) / 1000);
+    const leftSec = Math.max(0, 60 - elapsedSec);
+    const timedOut = isShopRequestTimedOut(r, now);
+
+    let statusBadge = `<span class="badge badge-green">${r.status || "Waiting"}</span>`;
+    if (timedOut) {
+      statusBadge = `<span class="badge" style="background:#fee2e2;color:#b91c1c">Request Time Out</span>`;
+    } else if (r.status === "Waiting") {
+      statusBadge = `<span class="badge">⏳ ${leftSec}s baki</span>`;
+    }
+
+    let actionRow = "";
+    if (r.status === "Waiting" && !timedOut) {
+      actionRow = `<div style="display:flex;gap:8px;margin-top:8px">
+        <button type="button" class="btn btn-red" style="flex:1;padding:10px;font-size:12px" onclick="respondRequestById('${reqId}','Rejected')">❌ Reject</button>
+        <button type="button" class="btn btn-green" style="flex:1;padding:10px;font-size:12px" onclick="respondRequestById('${reqId}','Accepted')">✅ Accept (1m)</button>
+      </div>`;
+    } else if (timedOut) {
+      actionRow = `<div style="margin-top:8px;background:#fee2e2;color:#991b1b;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:800">
+        ⛔ Request Time Out — 1 minute nikalne ke baad order confirm nahi ho sakta.
+      </div>`;
+    }
 
     area.innerHTML += `<div class="bill-box" style="margin:8px 0">
-      <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
         <span class="badge">ORDER REQUEST</span>
-        <span class="badge ${badgeClass}">${st}</span>
+        ${statusBadge}
       </div>
-      <div style="margin-top:6px;font-size:13px">
+      <div style="margin-top:6px;font-size:13px;line-height:1.45">
         <b>Customer:</b> ${r.customerName} (${r.customerPhone})<br>
-        <b>Items:</b> ${itemsText}<br>
-        <b>Total:</b> ₹${r.itemTotal} • <b>Aapka Payout:</b> <span style="color:var(--sw-green);font-weight:800">₹${r.shopPayout}</span>
+        <b>Kis Cheez Ki Request Aayi:</b><br>
+        <div style="background:rgba(255,255,255,0.9);padding:7px 9px;border-radius:10px;border:1px solid #e2e8f0;margin:4px 0">${itemsListHtml}</div>
+        <b>Samaan Total:</b> ₹${r.itemTotal} • <b>Aapka Payout:</b> <span style="color:var(--sw-green);font-weight:800">₹${r.shopPayout}</span>
       </div>
       ${actionRow}
     </div>`;
@@ -1911,6 +1937,17 @@ async function respondRequestById(reqId, decision) {
     activeIncomingReqId = null;
     activeIncomingReqData = null;
   }
+
+  if (decision === "Accepted") {
+    const checkRes = await fetch(`${BASE_DB}/order_requests/${currentUser.phone}/${reqId}.json`);
+    const reqObj = await checkRes.json();
+    if (isShopRequestTimedOut(reqObj)) {
+      alert("Request Time Out! 1 minute nikalne ke baad order confirm nahi kiya ja sakta.");
+      loadShopOrderRequests();
+      return;
+    }
+  }
+
   await fetch(`${BASE_DB}/order_requests/${currentUser.phone}/${reqId}.json`, {
     method: "PATCH",
     body: JSON.stringify({ status: decision })
@@ -1921,17 +1958,21 @@ async function respondRequestById(reqId, decision) {
 function showIncomingOrderPopup(reqId, reqData) {
   activeIncomingReqId = reqId;
   activeIncomingReqData = reqData;
-  const itemsText = (reqData.items || []).map(i => `${i.name} × ${i.qty}`).join(", ");
+  const itemsListHtml = (reqData.items || [])
+    .map(i => `• <b>${i.name}</b> × ${i.qty} (₹${i.price * i.qty})`)
+    .join("<br>") || "• Item detail uplabdh nahi";
+
   document.getElementById("shopOrderModalInfo").innerHTML = `
     <b>Customer:</b> ${reqData.customerName}<br>
-    <b>Items:</b> ${itemsText}<br>
+    <b>Kis Cheez Ki Request Aayi:</b><br>
+    <div style="background:#f8fafc;padding:8px;border-radius:10px;border:1px solid #e2e8f0;margin:4px 0">${itemsListHtml}</div>
     <b>Samaan Total:</b> ₹${reqData.itemTotal} (Aapka Payout: ₹${reqData.shopPayout})
   `;
   document.getElementById("shopOrderModal").classList.remove("hidden");
 
   sendSystemNotification(
     "🔔 Gangaji: Naya Order Aaya Hai! (60s)",
-    `${reqData.customerName}: ${itemsText} (Payout: ₹${reqData.shopPayout})`
+    `${reqData.customerName}: ${(reqData.items || []).map(i => `${i.name} ×${i.qty}`).join(", ")} (Payout: ₹${reqData.shopPayout})`
   );
 
   let left = Math.max(1, 60 - Math.floor((Date.now() - reqData.createdAt) / 1000));
@@ -1941,10 +1982,14 @@ function showIncomingOrderPopup(reqId, reqData) {
   if (incomingCountdownTimer) clearInterval(incomingCountdownTimer);
   incomingCountdownTimer = setInterval(() => {
     left--;
-    document.getElementById("shopOrderCountdown").innerText = left;
-    if (left % 4 === 0) playBeepSound();
+    document.getElementById("shopOrderCountdown").innerText = Math.max(0, left);
+    if (left % 4 === 0 && left > 0) playBeepSound();
     if (left <= 0) {
-      respondIncomingOrder("Expired");
+      clearInterval(incomingCountdownTimer);
+      document.getElementById("shopOrderModal").classList.add("hidden");
+      activeIncomingReqId = null;
+      activeIncomingReqData = null;
+      loadShopOrderRequests();
     }
   }, 1000);
 }
@@ -1956,6 +2001,16 @@ async function respondIncomingOrder(decision) {
   document.getElementById("shopOrderModal").classList.add("hidden");
   activeIncomingReqId = null;
   activeIncomingReqData = null;
+
+  if (decision === "Accepted") {
+    const checkRes = await fetch(`${BASE_DB}/order_requests/${currentUser.phone}/${reqId}.json`);
+    const reqObj = await checkRes.json();
+    if (isShopRequestTimedOut(reqObj)) {
+      alert("Request Time Out! 1 minute nikalne ke baad order confirm nahi kiya ja sakta.");
+      loadShopOrderRequests();
+      return;
+    }
+  }
 
   await fetch(`${BASE_DB}/order_requests/${currentUser.phone}/${reqId}.json`, {
     method: "PATCH",
@@ -2465,7 +2520,7 @@ async function sendOrderAndOpenShopWhatsApp() {
     } else if ((latest && (latest.status === "Rejected" || latest.status === "Expired")) || sec <= 0) {
       clearInterval(custWaitInterval);
       resetCheckoutApprovalUI();
-      alert("Dukaandar ne 60 second mein order accept nahi kiya. Kripya dobara try karein ya doosri dukaan chunein.");
+      alert("Request Time Out! Dukaandar ne 60 second mein order accept nahi kiya. Kripya dobara try karein ya doosri dukaan chunein.");
     }
   }, 1500);
 }
