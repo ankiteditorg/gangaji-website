@@ -733,6 +733,16 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
 
 <!-- ================= SHOPKEEPER DASHBOARD ================= -->
 <div id="shopHome" class="hidden">
+  <!-- Permanent Order Request Box on Shopkeeper Screen -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h4 style="margin:0">📩 Order Request <span class="badge">Permanent</span></h4>
+      <button type="button" onclick="loadShopOrderRequests()" style="border:1px solid var(--sw-orange);background:var(--sw-orange-light);color:var(--sw-orange-dark);padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer">🔄 Refresh</button>
+    </div>
+    <small style="color:var(--sw-gray);display:block;margin-bottom:6px">Order uthane ka samay <b>1 minute (60s)</b> hai, aur request yahan screen par permanent dikhegi.</small>
+    <div id="shopRequestsListArea"><small style="color:var(--sw-gray)">Order requests load ho rahi hain...</small></div>
+  </div>
+
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <div>
@@ -1828,15 +1838,18 @@ function playBeepSound() {
   } catch (e) {}
 }
 
-// ========== SHOPKEEPER 60-SECOND ORDER POPUP + BACKGROUND NOTIFICATION ==========
+// ========== SHOPKEEPER 60-SECOND ORDER POPUP + PERMANENT ORDER REQUEST LIST ==========
 function startShopOrderListener() {
   if (shopPollInterval) clearInterval(shopPollInterval);
   shopPollInterval = setInterval(async () => {
-    if (activeIncomingReqId) return;
     try {
       const res = await fetch(`${BASE_DB}/order_requests/${currentUser.phone}.json`);
       const reqs = await res.json();
       if (!reqs) return;
+      if (!document.getElementById("shopHome").classList.contains("hidden")) {
+        renderShopRequestsList(reqs);
+      }
+      if (activeIncomingReqId) return;
       const now = Date.now();
       for (const [reqId, r] of Object.entries(reqs)) {
         if (r.status === "Waiting" && (now - r.createdAt) < 62000) {
@@ -1846,6 +1859,63 @@ function startShopOrderListener() {
       }
     } catch (e) {}
   }, 2000);
+}
+
+function renderShopRequestsList(reqs) {
+  const area = document.getElementById("shopRequestsListArea");
+  if (!area) return;
+  const entries = Object.entries(reqs || {}).reverse();
+  if (entries.length === 0) {
+    area.innerHTML = "<small style='color:var(--sw-gray)'>Abhi koi order request nahi aayi hai.</small>";
+    return;
+  }
+
+  area.innerHTML = "";
+  entries.forEach(([reqId, r]) => {
+    const itemsText = (r.items || []).map(i => `${i.name} × ${i.qty}`).join(", ");
+    const st = r.status || "Waiting";
+    const badgeClass = st === "Accepted" ? "badge-green" : "badge";
+    const actionRow = st === "Waiting"
+      ? `<div style="display:flex;gap:8px;margin-top:8px">
+           <button type="button" class="btn btn-red" style="flex:1;padding:10px;font-size:12px" onclick="respondRequestById('${reqId}','Rejected')">❌ Reject</button>
+           <button type="button" class="btn btn-green" style="flex:1;padding:10px;font-size:12px" onclick="respondRequestById('${reqId}','Accepted')">✅ Accept (1m)</button>
+         </div>`
+      : "";
+
+    area.innerHTML += `<div class="bill-box" style="margin:8px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="badge">ORDER REQUEST</span>
+        <span class="badge ${badgeClass}">${st}</span>
+      </div>
+      <div style="margin-top:6px;font-size:13px">
+        <b>Customer:</b> ${r.customerName} (${r.customerPhone})<br>
+        <b>Items:</b> ${itemsText}<br>
+        <b>Total:</b> ₹${r.itemTotal} • <b>Aapka Payout:</b> <span style="color:var(--sw-green);font-weight:800">₹${r.shopPayout}</span>
+      </div>
+      ${actionRow}
+    </div>`;
+  });
+}
+
+async function loadShopOrderRequests() {
+  if (!currentUser) return;
+  const res = await fetch(`${BASE_DB}/order_requests/${currentUser.phone}.json`);
+  const reqs = (await res.json()) || {};
+  renderShopRequestsList(reqs);
+}
+
+async function respondRequestById(reqId, decision) {
+  if (activeIncomingReqId === reqId) {
+    clearInterval(incomingCountdownTimer);
+    document.getElementById("shopOrderModal").classList.add("hidden");
+    activeIncomingReqId = null;
+    activeIncomingReqData = null;
+  }
+  await fetch(`${BASE_DB}/order_requests/${currentUser.phone}/${reqId}.json`, {
+    method: "PATCH",
+    body: JSON.stringify({ status: decision })
+  });
+  loadShopOrderRequests();
 }
 
 function showIncomingOrderPopup(reqId, reqData) {
@@ -1891,6 +1961,7 @@ async function respondIncomingOrder(decision) {
     method: "PATCH",
     body: JSON.stringify({ status: decision })
   });
+  loadShopOrderRequests();
 }
 
 // ========== DELIVERY RIDER 60-SECOND (1-MINUTE) PICKUP POPUP + BACKGROUND NOTIFICATION ==========
@@ -1992,6 +2063,7 @@ async function confirmSendRiderWhatsApp() {
 }
 
 async function loadMyShopMenu() {
+  loadShopOrderRequests();
   document.getElementById("myShopHeader").innerText = "🏪 " + (currentUser.shopTitle || "Meri Dukaan");
   document.getElementById("myShopSub").innerText = `UPI: ${currentUser.upi} • ${currentUser.shopCat}`;
   const res = await fetch(`${BASE_DB}/shops/${currentUser.phone}.json`);
@@ -2473,6 +2545,8 @@ async function finalizeRazorpayOrder(razorpayPaymentId) {
     paymentMethod: "Razorpay",
     paymentStatus: "Paid",
     status: "Pending",
+    shopPayoutStatus: "Pending",
+    riderPayoutStatus: "Pending",
     waReported: false,
     riderName: "",
     riderPhone: "",
@@ -2673,10 +2747,19 @@ async function loadUserOrders() {
   });
 }
 
-// ========== SECRET ADMIN PANEL ==========
+// ========== SECRET ADMIN PANEL (WITH PENDING VS SETTLED PAYOUT TRACKER) ==========
 let cachedAdminOrders = {};
 let cachedAdminShops = {};
 let cachedAdminUsers = {};
+
+async function togglePayoutSettlement(orderId, fieldName, currentStatus) {
+  const nextStatus = currentStatus === "Settled" ? "Pending" : "Settled";
+  await fetch(`${BASE_DB}/orders/${orderId}.json`, {
+    method: "PATCH",
+    body: JSON.stringify({ [fieldName]: nextStatus })
+  });
+  switchAdminSub("orders");
+}
 
 async function switchAdminSub(sub) {
   adminSubTab = sub;
@@ -2699,12 +2782,42 @@ async function switchAdminSub(sub) {
 
     const entries = Object.entries(data).reverse();
     if (entries.length === 0) { box.innerHTML = "<div class='card'>Koi order nahi hai.</div>"; return; }
-    box.innerHTML = "";
+
+    let pendingPayoutSum = 0;
+    let settledPayoutSum = 0;
+    entries.forEach(([_, o]) => {
+      const sComm13 = o.shopComm13 !== undefined ? o.shopComm13 : Math.round((o.itemTotal || 0) * 0.13);
+      const sPayout = o.shopPayout !== undefined ? o.shopPayout : ((o.itemTotal || 0) - sComm13);
+      const rPayout = parseFloat(o.deliveryCharge || 0);
+      const shopSt = o.shopPayoutStatus === "Settled" ? "Settled" : "Pending";
+      if (shopSt === "Settled") settledPayoutSum += sPayout;
+      else pendingPayoutSum += sPayout;
+      if (o.riderUpi) {
+        const riderSt = o.riderPayoutStatus === "Settled" ? "Settled" : "Pending";
+        if (riderSt === "Settled") settledPayoutSum += rPayout;
+        else pendingPayoutSum += rPayout;
+      }
+    });
+
+    box.innerHTML = `<div class="card" style="display:flex;justify-content:space-between;gap:10px;text-align:center">
+      <div style="flex:1;background:rgba(255,243,232,0.9);padding:10px;border-radius:14px;border:1px solid rgba(252,128,25,0.3)">
+        <div style="font-size:11px;font-weight:800;color:var(--sw-orange-dark)">⏳ PENDING PAYOUT</div>
+        <div style="font-size:17px;font-weight:900;color:var(--sw-dark);margin-top:3px">₹${pendingPayoutSum}</div>
+      </div>
+      <div style="flex:1;background:#dcfce7;padding:10px;border-radius:14px;border:1px solid #86efac">
+        <div style="font-size:11px;font-weight:800;color:#15803d">✅ SETTLED PAYOUT</div>
+        <div style="font-size:17px;font-weight:900;color:#15803d;margin-top:3px">₹${settledPayoutSum}</div>
+      </div>
+    </div>`;
+
     entries.forEach(([id, o]) => {
       const pFee7 = o.platformFee7 !== undefined ? o.platformFee7 : Math.round((o.itemTotal || 0) * 0.07);
       const sComm13 = o.shopComm13 !== undefined ? o.shopComm13 : Math.round((o.itemTotal || 0) * 0.13);
       const sPayout = o.shopPayout !== undefined ? o.shopPayout : ((o.itemTotal || 0) - sComm13);
       const totalAdmin = o.adminComm !== undefined ? o.adminComm : (pFee7 + sComm13);
+
+      const shopSt = o.shopPayoutStatus === "Settled" ? "Settled" : "Pending";
+      const riderSt = o.riderPayoutStatus === "Settled" ? "Settled" : "Pending";
 
       const shopObj = cachedAdminShops[o.shopId] || {};
       const riderObj = o.riderPhone ? (cachedAdminUsers["delivery_" + o.riderPhone] || {}) : {};
@@ -2720,8 +2833,8 @@ async function switchAdminSub(sub) {
         Rider: <b>${o.riderName || 'Waiting'}</b> ${o.riderBikeNo ? '('+o.riderBikeNo+')' : ''}</small>
         <div class="bill-box">
           <div class="bill-line"><span>Customer Paid (ID: ${o.utr}):</span><b>₹${o.grandTotal}</b></div>
-          <div class="bill-line"><span>1. Shop Hissa (${o.shopUpi}):</span><b>₹${sPayout}</b></div>
-          <div class="bill-line"><span>2. Rider Hissa (${o.riderUpi || 'Pending'}):</span><b>₹${o.deliveryCharge}</b></div>
+          <div class="bill-line"><span>1. Shop Hissa (${o.shopUpi}):</span><b>₹${sPayout} <span class="badge ${shopSt==='Settled'?'badge-green':''}">${shopSt}</span></b></div>
+          <div class="bill-line"><span>2. Rider Hissa (${o.riderUpi || 'Pending'}):</span><b>₹${o.deliveryCharge} ${o.riderUpi ? `<span class="badge ${riderSt==='Settled'?'badge-green':''}">${riderSt}</span>` : ''}</b></div>
           <div class="bill-line" style="color:var(--sw-green)"><span>3. Aapka Commission (20%):</span><b>₹${totalAdmin}</b></div>
         </div>
 
@@ -2731,13 +2844,15 @@ async function switchAdminSub(sub) {
         </div>
 
         <div style="display:flex;gap:8px;margin-bottom:8px">
-          <button class="btn btn-green" style="flex:2;padding:11px;font-size:13px" onclick="launchUpiIntent('${o.shopUpi}','${o.shopTitle}',${sPayout},'ShopPayout')">⚡ 1-Click Pay Shop ₹${sPayout}</button>
-          ${hasShopQr ? `<button class="btn-outline" style="flex:1;padding:11px;font-size:12px" onclick="showAdminQrModal('${o.shopTitle}','${o.shopUpi}',cachedAdminShops['${o.shopId}'].qrCode,${sPayout})">📷 Shop QR</button>` : ''}
+          <button class="btn btn-green" style="flex:2;padding:11px;font-size:13px" onclick="launchUpiIntent('${o.shopUpi}','${o.shopTitle}',${sPayout},'ShopPayout')">⚡ Pay Shop ₹${sPayout}</button>
+          <button class="btn-outline" style="flex:1;padding:11px;font-size:11px" onclick="togglePayoutSettlement('${id}','shopPayoutStatus','${shopSt}')">${shopSt==='Settled'?'Mark Pending':'Mark Settled'}</button>
+          ${hasShopQr ? `<button class="btn-outline" style="flex:1;padding:11px;font-size:12px" onclick="showAdminQrModal('${o.shopTitle}','${o.shopUpi}',cachedAdminShops['${o.shopId}'].qrCode,${sPayout})">📷 QR</button>` : ''}
         </div>
 
         ${o.riderUpi ? `<div style="display:flex;gap:8px">
-          <button class="btn" style="flex:2;padding:11px;font-size:13px" onclick="launchUpiIntent('${o.riderUpi}','${o.riderName}',${o.deliveryCharge},'RiderPayout')">⚡ 1-Click Pay Rider ₹${o.deliveryCharge}</button>
-          ${hasRiderQr ? `<button class="btn-outline" style="flex:1;padding:11px;font-size:12px" onclick="showAdminQrModal('${o.riderName}','${o.riderUpi}',cachedAdminUsers['delivery_${o.riderPhone}'].qrCode,${o.deliveryCharge})">📷 Rider QR</button>` : ''}
+          <button class="btn" style="flex:2;padding:11px;font-size:13px" onclick="launchUpiIntent('${o.riderUpi}','${o.riderName}',${o.deliveryCharge},'RiderPayout')">⚡ Pay Rider ₹${o.deliveryCharge}</button>
+          <button class="btn-outline" style="flex:1;padding:11px;font-size:11px" onclick="togglePayoutSettlement('${id}','riderPayoutStatus','${riderSt}')">${riderSt==='Settled'?'Mark Pending':'Mark Settled'}</button>
+          ${hasRiderQr ? `<button class="btn-outline" style="flex:1;padding:11px;font-size:12px" onclick="showAdminQrModal('${o.riderName}','${o.riderUpi}',cachedAdminUsers['delivery_${o.riderPhone}'].qrCode,${o.deliveryCharge})">📷 QR</button>` : ''}
         </div>` : ''}
       </div>`;
     });
