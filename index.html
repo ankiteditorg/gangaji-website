@@ -393,7 +393,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
 <body oncontextmenu="return false;">
 
 <!-- Hidden reCAPTCHA container required for Firebase SMS OTP -->
-<div id="recaptcha-container"></div>
+<div id="recaptcha-container"><div id="recaptcha-btn-slot"></div></div>
 
 <!-- 3D GLASS HEADER -->
 <div class="header">
@@ -1375,11 +1375,17 @@ function toggleLegacyPassMode(showLegacy) {
 
 function setupInvisibleRecaptcha() {
   if (!fbAuth) return;
-  if (!recaptchaVerifierObj) {
-    recaptchaVerifierObj = new firebase.auth.RecaptchaVerifier("recaptcha-container", {
-      size: "invisible"
-    });
+  if (recaptchaVerifierObj) {
+    try { recaptchaVerifierObj.clear(); } catch (e) {}
+    recaptchaVerifierObj = null;
   }
+  const hostEl = document.getElementById("recaptcha-container");
+  if (hostEl) {
+    hostEl.innerHTML = '<div id="recaptcha-btn-slot"></div>';
+  }
+  recaptchaVerifierObj = new firebase.auth.RecaptchaVerifier("recaptcha-btn-slot", {
+    size: "invisible"
+  });
 }
 
 async function sendFirebaseOtp() {
@@ -1401,6 +1407,7 @@ async function sendFirebaseOtp() {
     document.getElementById("otpStep1Box").classList.add("hidden");
     document.getElementById("otpStep2Box").classList.remove("hidden");
     document.getElementById("otpCodeInput").focus();
+    statusEl.innerText = "";
   } catch (err) {
     statusEl.innerText = "⚠️ OTP Error: " + (err.message || "Firebase Console mein Phone Auth & gangaji.xyz domain check karein");
     if (recaptchaVerifierObj) {
