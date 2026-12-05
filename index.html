@@ -47,8 +47,10 @@ body{margin:0;background:var(--sw-bg);padding-bottom:88px;color:var(--sw-dark)}
 .btn{width:100%;padding:14px;border-radius:12px;border:none;font-weight:800;background:var(--sw-orange);color:#fff;font-size:14px;cursor:pointer;letter-spacing:.3px}
 .btn:active{transform:scale(.99);opacity:.92}
 .btn-green{background:var(--sw-green);color:#fff}
+.btn-blue{background:#155EEF;color:#fff}
 .btn-red{background:#e23744;color:#fff}
 .btn-outline{border:1.5px solid var(--sw-orange);color:var(--sw-orange);background:#fff;padding:11px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;width:100%}
+.btn-call{border:1.5px solid #155EEF;color:#155EEF;background:#eff6ff;padding:11px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;width:100%}
 input,textarea,select{width:100%;padding:13px 14px;border:1px solid #d4d5d9;border-radius:12px;margin:6px 0;font-size:14px;outline:none;background:#fff;color:var(--sw-dark)}
 input:focus,textarea:focus,select:focus{border-color:var(--sw-orange)}
 .hidden{display:none!important}
@@ -314,7 +316,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange)}
       </div>
       <span id="liveTrackBadge" class="badge">GPS Standby</span>
     </div>
-    <p style="font-size:12px;color:var(--sw-gray);margin:8px 0 0">Orders accept karein, Restaurant aur Customer ka Google Maps rasta dekhein.</p>
+    <p style="font-size:12px;color:var(--sw-gray);margin:8px 0 0">Orders accept karein, Customer/Shop ko direct call karein aur Google Maps se rasta dekhein.</p>
   </div>
   <div id="deliveryOrdersArea"></div>
 </div>
@@ -427,6 +429,12 @@ window.onload = () => {
 function copyText(txt) {
   navigator.clipboard?.writeText(txt);
   alert("UPI ID Copy Ho Gayi: " + txt);
+}
+
+// Direct Phone Call helper (works in Browser & APK WebView)
+function makePhoneCall(num) {
+  if (!num) return alert("Phone number uplabdh nahi hai");
+  window.location.href = "tel:+91" + num.replace(/\D/g, "").slice(-10);
 }
 
 function launchUpiIntent(upiId, payeeName, amount, note) {
@@ -948,6 +956,7 @@ async function placeCustomerOrder() {
     custLat: custLat || null,
     custLng: custLng || null,
     shopId: activeShopId,
+    shopPhone: shop.phone || activeShopId,
     shopTitle: shop.shopTitle,
     shopUpi: shop.upi,
     shopLat: shop.lat || 27.1450,
@@ -972,7 +981,7 @@ async function placeCustomerOrder() {
   switchTab("orders");
 }
 
-// ========== DELIVERY MAN FUNCTIONS & LIVE GPS ==========
+// ========== DELIVERY MAN FUNCTIONS & DIRECT CALL ==========
 async function loadDeliveryOrders() {
   document.getElementById("delUpiDisplay").innerText = `UPI: ${currentUser.upi}`;
   const res = await fetch(`${BASE_DB}/orders.json`);
@@ -993,6 +1002,7 @@ async function loadDeliveryOrders() {
     const custMap = o.custLat
       ? `https://www.google.com/maps/dir/?api=1&destination=${o.custLat},${o.custLng}`
       : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.customerAddress)}`;
+    const shopPhone = o.shopPhone || o.shopId || "";
 
     let actionBtns = "";
     if (o.status === "Pending") {
@@ -1006,15 +1016,23 @@ async function loadDeliveryOrders() {
     }
 
     area.innerHTML += `<div class="card">
-      <div style="display:flex;justify-content:space-between">
+      <div style="display:flex;justify-content:space-between;align-items:center">
         <b>🏪 ${o.shopTitle}</b>
         <span class="badge">${o.status}</span>
       </div>
-      <p style="font-size:13px;margin:6px 0">
-        <b>Customer:</b> ${o.customerName} (<a href="tel:${o.customerPhone}">${o.customerPhone}</a>)<br>
+      <p style="font-size:13px;margin:8px 0">
+        <b>Customer:</b> ${o.customerName} (${o.customerPhone})<br>
         <b>Address:</b> ${o.customerAddress} (${o.distKm} km)<br>
         <b>Delivery Earning:</b> <span style="color:var(--sw-green);font-weight:800">₹${o.deliveryCharge}</span>
       </p>
+
+      <!-- Direct Call Buttons for Delivery Man -->
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <button type="button" class="btn-call" style="flex:1" onclick="makePhoneCall('${o.customerPhone}')">📞 Call Customer</button>
+        ${shopPhone ? `<button type="button" class="btn-call" style="flex:1" onclick="makePhoneCall('${shopPhone}')">📞 Call Shop</button>` : ''}
+      </div>
+
+      <!-- Pickup & Drop Map Buttons -->
       <div style="display:flex;gap:8px;margin-bottom:10px">
         <a href="${shopMap}" target="_blank" style="flex:1;text-decoration:none"><button class="btn-outline">🏪 Pickup Map</button></a>
         <a href="${custMap}" target="_blank" style="flex:1;text-decoration:none"><button class="btn-outline">🏡 Drop Map</button></a>
@@ -1094,6 +1112,9 @@ async function loadUserOrders() {
   list.forEach(([id, o]) => {
     const s = stepMap[o.status] || 1;
     const itemsStr = (o.items || []).map(i => `${i.name} × ${i.qty}`).join(", ");
+    const callRiderBtn = o.riderPhone
+      ? `<button type="button" class="btn-call" style="margin-top:8px" onclick="makePhoneCall('${o.riderPhone}')">📞 Call Delivery Partner (${o.riderName})</button>`
+      : "";
     const liveRiderBtn = (o.status === "Picked" && o.riderLat)
       ? `<a href="https://www.google.com/maps?q=${o.riderLat},${o.riderLng}" target="_blank" style="text-decoration:none;display:block;margin-top:8px"><button class="btn btn-green">📍 Track Delivery Partner Live</button></a>`
       : "";
@@ -1117,6 +1138,7 @@ async function loadUserOrders() {
         <b>Paid:</b> ₹${o.grandTotal} (UTR: ${o.utr})<br>
         <b>Valet:</b> ${o.riderName ? o.riderName + ' (' + o.riderPhone + ')' : 'Assigning delivery partner...'}
       </p>
+      ${callRiderBtn}
       ${liveRiderBtn}
     </div>`;
   });
@@ -1149,6 +1171,10 @@ async function switchAdminSub(sub) {
           <div class="bill-line"><span>1. Shop (${o.shopUpi}):</span><b>₹${o.itemTotal}</b></div>
           <div class="bill-line"><span>2. Delivery Boy (${o.riderUpi || 'Pending'}):</span><b>₹${o.deliveryCharge}</b></div>
           <div class="bill-line" style="color:var(--sw-green)"><span>3. Your 20% Commission:</span><b>₹${o.adminComm}</b></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <button type="button" class="btn-call" style="flex:1" onclick="makePhoneCall('${o.customerPhone}')">📞 Customer</button>
+          ${o.riderPhone ? `<button type="button" class="btn-call" style="flex:1" onclick="makePhoneCall('${o.riderPhone}')">📞 Rider</button>` : ''}
         </div>
         <div style="display:flex;gap:8px">
           <button class="btn-outline" onclick="launchUpiIntent('${o.shopUpi}','${o.shopTitle}',${o.itemTotal},'ShopPayout')">Pay Shop ₹${o.itemTotal}</button>
