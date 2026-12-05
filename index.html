@@ -2,170 +2,982 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PropertyG - Kusmara</title>
+<title>Kusmara Express - Local Delivery</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:Inter} body{margin:0;background:#f1f5f9}
-.header{background:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-.logo{color:#155EEF;font-weight:800;font-size:28px;line-height:.9} .logo span{font-weight:400;font-size:12px;color:#64748b;display:block}
-.card{background:white;border-radius:20px;padding:14px;margin:12px;box-shadow:0 8px 24px #0001}
-.badge{position:absolute;top:10px;left:10px;background:#155EEF;color:white;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:700}
-.btn{width:100%;padding:14px;border-radius:12px;border:none;font-weight:700;background:#155EEF;color:white;font-size:15px}
-.btn-outline{flex:1;border:1.5px solid #155EEF;color:#155EEF;background:white;padding:14px;border-radius:12px;font-weight:700}
-input,textarea,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;margin:7px 0;font-size:14px}
+*{box-sizing:border-box;font-family:Inter,sans-serif}
+body{margin:0;background:#f1f5f9;padding-bottom:78px;color:#0f172a}
+.header{background:white;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px #0000000a}
+.logo{color:#155EEF;font-weight:800;font-size:23px;line-height:1}
+.logo span{font-weight:600;font-size:11px;color:#64748b;display:block;margin-top:2px}
+.card{background:white;border-radius:18px;padding:14px;margin:12px;box-shadow:0 6px 20px #0000000d}
+.btn{width:100%;padding:13px;border-radius:12px;border:none;font-weight:700;background:#155EEF;color:white;font-size:14px;cursor:pointer}
+.btn:active{opacity:.88}
+.btn-green{background:#16a34a;color:white}
+.btn-red{background:#ef4444;color:white}
+.btn-outline{border:1.5px solid #155EEF;color:#155EEF;background:white;padding:11px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer;width:100%}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;margin:6px 0;font-size:14px;outline:none;background:#fff}
+input:focus,textarea:focus,select:focus{border-color:#155EEF}
 .hidden{display:none!important}
-.otp-box{background:#f0fdf4;border:1px solid #22c55e;padding:12px;border-radius:12px;text-align:center;margin:10px 0}
-.choice-btn{padding:18px;border-radius:16px;border:2px solid #e2e8f0;background:#fff;font-weight:800;width:100%;text-align:left}
-.attract{background:linear-gradient(90deg,#155EEF,#22c55e);color:white;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700;text-align:center;margin-top:8px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #e2e8f0}
-.img-box{position:relative;border-radius:16px;overflow:hidden} .img-box img{width:100%;height:220px;object-fit:cover}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.role-btn{padding:14px 10px;border-radius:14px;border:2px solid #e2e8f0;background:#fff;font-weight:800;text-align:center;cursor:pointer;font-size:13px}
+.role-btn.active{border-color:#155EEF;background:#eff6ff;color:#155EEF}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#dbeafe;color:#1d4ed8}
+.badge-green{background:#dcfce7;color:#15803d}
+.badge-orange{background:#ffedd5;color:#c2410c}
+.item-row{display:flex;gap:12px;align-items:center;border-bottom:1px solid #f1f5f9;padding:10px 0}
+.item-row:last-child{border-bottom:none}
+.item-img{width:68px;height:68px;border-radius:12px;object-fit:cover;background:#e2e8f0;flex-shrink:0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid #e2e8f0;z-index:30}
+.nav-item{text-align:center;font-size:11px;color:#64748b;font-weight:600;cursor:pointer;flex:1;padding:3px 0}
+.nav-item.active{color:#155EEF;font-weight:800}
+.bill-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin:10px 0;font-size:13px}
+.bill-line{display:flex;justify-content:space-between;margin:5px 0}
+.chat-box{height:56vh;overflow-y:auto;padding:10px;background:#f8fafc;border-radius:14px;border:1px solid #e2e8f0;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:80%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.4;word-wrap:break-word}
+.msg-me{align-self:flex-end;background:#155EEF;color:white;border-bottom-right-radius:4px}
+.msg-other{align-self:flex-start;background:white;border:1px solid #e2e8f0;color:#0f172a;border-bottom-left-radius:4px}
+.msg-time{font-size:10px;opacity:.7;margin-top:3px;display:block}
+.pill-tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 12px 2px}
+.pill{padding:7px 14px;border-radius:20px;border:1px solid #cbd5e1;background:white;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.pill.active{background:#155EEF;color:white;border-color:#155EEF}
 </style>
 </head>
 <body>
-<div class="header"><div class="logo">PropertyG<span>Kusmara plots</span></div><div style="font-size:11px;color:#22c55e;font-weight:700">● Live</div></div>
 
-<!-- LOGIN MAIN -->
+<div class="header">
+  <div class="logo">Kusmara Express<span>Shahar & Dehat Delivery</span></div>
+  <div id="topRoleBadge" style="font-size:11px;color:#16a34a;font-weight:800">● Live</div>
+</div>
+
+<!-- ================= LOGIN / REGISTER ================= -->
 <div id="loginSection" class="card" style="margin-top:16px">
-<div style="text-align:center"><b style="font-size:24px">PropertyG</b><br><small>Kusmara ka apna Portal</small></div>
+  <div style="text-align:center;margin-bottom:10px">
+    <b style="font-size:22px">Swagat Hai! 🛵</b><br>
+    <small style="color:#64748b">Apna Role chunein aur Password se Login karein</small>
+  </div>
 
-<div id="step1" style="margin-top:12px">
-<input id="userName" placeholder="Aapka naam">
-<input id="userPhone" placeholder="Mobile - 10 digit" maxlength="10" type="tel">
-<button class="btn" onclick="sendOTP()">OTP Bhejo</button>
-<div class="attract">🏡 Kusmara ke Verified Plots • Direct Deal</div>
-</div>
+  <div class="role-grid">
+    <div class="role-btn active" id="r-customer" onclick="selectRole('customer')">🛒<br>Khareedar<br><small style="font-weight:400;color:#64748b">Customer</small></div>
+    <div class="role-btn" id="r-shop" onclick="selectRole('shop')">🏪<br>Dukaandar<br><small style="font-weight:400;color:#64748b">Shopkeeper</small></div>
+    <div class="role-btn" id="r-delivery" onclick="selectRole('delivery')">🛵<br>Delivery Man<br><small style="font-weight:400;color:#64748b">Rider</small></div>
+    <div class="role-btn" id="r-admin" onclick="selectRole('admin')">👑<br>Admin<br><small style="font-weight:400;color:#64748b">Owner</small></div>
+  </div>
 
-<div id="step2" class="hidden">
-<div class="otp-box"><b id="otpDisplay" style="font-size:22px;letter-spacing:5px">----</b><br><small>Testing OTP</small></div>
-<input id="otpInput" placeholder="4 Digit OTP" maxlength="4" style="text-align:center;letter-spacing:6px;font-size:20px">
-<button class="btn" onclick="verifyOTP()">Verify Karo</button>
-</div>
+  <div style="margin-top:12px">
+    <input id="authPhone" placeholder="Mobile Number (10 digit)" maxlength="10" type="tel">
+    <input id="authPass" type="password" placeholder="Password">
 
-<div id="adminPassStep" class="hidden">
-<input id="adminPassInput" type="password" placeholder="Admin Password">
-<button class="btn" onclick="checkAdminPass()">Login as Admin</button>
-</div>
+    <div id="extraFields">
+      <input id="authName" placeholder="Aapka Poora Naam (Naye user ke liye)">
+      <div id="shopExtra" class="hidden">
+        <input id="shopTitle" placeholder="Dukaan ka Naam (jaise Gupta Sweets)">
+        <select id="shopCat">
+          <option value="Food & Fast Food">🍔 Food & Fast Food</option>
+          <option value="Sweets & Bakery">🍰 Sweets & Bakery</option>
+          <option value="Kirana & Daily Needs">🛍️ Kirana & General Store</option>
+          <option value="Vegetables & Fruits">🥦 Sabzi & Fal</option>
+        </select>
+        <input id="shopUpi" placeholder="Dukaan ka UPI ID (jaise 9876543210@ybl)">
+        <button type="button" class="btn-outline" onclick="captureShopGPS()" id="shopGpsBtn" style="margin:6px 0">📍 Dukaan ki GPS Location Set Karein</button>
+        <small id="shopGpsText" style="color:#16a34a;display:block;font-weight:600"></small>
+      </div>
+      <div id="deliveryExtra" class="hidden">
+        <input id="delUpi" placeholder="Delivery Man ka UPI ID (Commission ke liye)">
+      </div>
+    </div>
 
-<div id="step3" class="hidden">
-<p style="font-weight:800">Aap kya karna chahte ho?</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<button class="choice-btn" onclick="showBuyer()">🏡<br>KHAREEDNA<br><small>Buyer</small></button>
-<button class="choice-btn" onclick="showSeller()">📤<br>BECHNA<br><small>Seller</small></button>
-</div>
-</div>
-</div>
-
-<!-- BUYER -->
-<div id="buyerSection" class="hidden">
-<div id="buyerList"></div>
-<button onclick="logout()" style="border:none;background:none;width:100%;color:#666;margin:20px">Logout</button>
-</div>
-
-<!-- SELLER -->
-<div id="sellerSection" class="hidden">
-<div class="card">
-<h3>📤 Plot Bechna Hai</h3>
-<select id="s_type"><option>Residential Plot</option><option>Agricultural Land</option><option>Commercial</option></select>
-<input id="s_loc" placeholder="Location - Kusmara Bazar">
-<input id="s_size" placeholder="Size - 100 Gaj">
-<input id="s_price" placeholder="Rate - 8 Lakh">
-<input id="s_road" placeholder="Road/Facing">
-<textarea id="s_desc" placeholder="Aur jankari"></textarea>
-<button class="btn" onclick="sendToWhatsapp()">WhatsApp pe Bhejo</button>
-<button onclick="logout()" style="border:none;background:none;width:100%;color:#666;margin-top:10px">Back</button>
-</div>
+    <button class="btn" style="margin-top:8px" onclick="handleAuth()">Login / Register Karein</button>
+    <p style="font-size:11px;color:#64748b;text-align:center;margin:8px 0 0">Pehli baar aaye hain toh Naam/Details bhar kar seedha Register ho jayega.</p>
+  </div>
 </div>
 
-<!-- ADMIN -->
-<div id="adminSection" class="hidden">
-<div class="card"><h3>👑 Admin Panel</h3>
-<input id="p_title" placeholder="Title - 1200 sq.ft Plot">
-<input id="p_price" placeholder="Price - 32.5 Lakhs">
-<input id="p_loc" value="Kusmara, Mainpuri">
-<textarea id="p_desc" placeholder="East Facing, Gated"></textarea>
-<input type="file" id="p_img" accept="image/*"><p id="status" style="font-size:12px;color:#155EEF"></p>
-<button class="btn" onclick="adminPost()">Post Karo</button>
-</div>
-<div id="adminList"></div>
-<button onclick="logout()" style="border:none;background:none;width:100%;color:#666;margin:20px">Logout</button>
+<!-- ================= CUSTOMER HOME ================= -->
+<div id="customerHome" class="hidden">
+  <div class="card" style="padding:10px 14px;margin-bottom:6px">
+    <input id="custSearch" placeholder="🔍 Dukaan ya khane ka naam khojein..." oninput="renderShopsForCustomer()" style="margin:0">
+  </div>
+  <div id="shopListArea"></div>
+
+  <!-- Selected Shop Menu & Cart -->
+  <div id="shopMenuArea" class="hidden">
+    <div class="card">
+      <button onclick="backToShops()" style="border:none;background:none;color:#155EEF;font-weight:800;padding:0;margin-bottom:8px;cursor:pointer">← Sabhi Dukaanein</button>
+      <h3 id="menuShopName" style="margin:2px 0"></h3>
+      <small id="menuShopCat" style="color:#64748b"></small>
+      <div id="menuItemsList" style="margin-top:10px"></div>
+    </div>
+
+    <!-- Cart & Checkout -->
+    <div id="cartCard" class="card hidden">
+      <h3 style="margin:0 0 8px">🛍️ Aapka Cart & Checkout</h3>
+      <div id="cartItemsSummary"></div>
+
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:10px 0">
+      <button type="button" class="btn-outline" onclick="captureCustGPS()" id="custGpsBtn">📍 Apni Live GPS Location Set Karein (Distance ke liye)</button>
+      <small id="custGpsStatus" style="display:block;margin:6px 0;font-weight:700;color:#155EEF"></small>
+
+      <div id="manualDistBox" class="hidden">
+        <select id="manualDistSelect" onchange="recalcBill()">
+          <option value="2">Dukaan se 2 km ke andar (Delivery ₹30)</option>
+          <option value="5">Dukaan se 2 km se zyada / Gaon (Delivery ₹50)</option>
+        </select>
+      </div>
+
+      <input id="custAddress" placeholder="Ghar ka Address / Gaon / Landmark likhein">
+
+      <div class="bill-box" id="billSummaryBox"></div>
+
+      <div style="background:#eff6ff;border:1px dashed #155EEF;padding:12px;border-radius:12px;text-align:center;margin:10px 0">
+        <div style="font-size:12px;color:#334155;font-weight:700">Payment UPI ID: <span style="color:#155EEF">7251968540@ybl</span></div>
+        <a id="upiPayLink" href="#" style="text-decoration:none;display:block;margin-top:8px">
+          <button type="button" class="btn btn-green">💳 UPI App se Pay Karein (₹<span id="payBtnAmt">0</span>)</button>
+        </a>
+        <small style="font-size:11px;color:#64748b;display:block;margin-top:5px">Payment karne ke baad neeche UTR / Transaction ID dalein</small>
+      </div>
+
+      <input id="paymentUtr" placeholder="12-digit UPI UTR / Ref Number (ya COD likhein)">
+      <button class="btn" onclick="placeCustomerOrder()">✅ Order Confirm Karein</button>
+    </div>
+  </div>
 </div>
 
-<br><br><br>
-<div class="bottom"><div>🏠<br>Home</div><div>🔍<br>Search</div><div>⭐<br>Saved</div><div>👤<br>Profile</div></div>
+<!-- ================= SHOPKEEPER DASHBOARD ================= -->
+<div id="shopHome" class="hidden">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h3 id="myShopHeader" style="margin:0">Meri Dukaan</h3>
+        <small id="myShopSub" style="color:#64748b"></small>
+      </div>
+      <span class="badge badge-green">Active</span>
+    </div>
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:12px 0">
+    <h4 style="margin:4px 0">➕ Naya Item Jodein</h4>
+    <input id="itemName" placeholder="Item ka Naam (jaise Samosa 2 Pc / Biryani)">
+    <input id="itemPrice" type="number" placeholder="Price (₹ mein, jaise 40)">
+    <input type="file" id="itemImgInput" accept="image/*">
+    <small id="itemImgStatus" style="color:#155EEF;font-weight:600;display:block"></small>
+    <button class="btn" style="margin-top:6px" onclick="addShopItem()">Menu mein Add Karein</button>
+  </div>
+
+  <div class="card">
+    <h4 style="margin:0 0 8px">📋 Mera Menu</h4>
+    <div id="myShopMenuList"></div>
+  </div>
+</div>
+
+<!-- ================= DELIVERY MAN DASHBOARD ================= -->
+<div id="deliveryHome" class="hidden">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h3 style="margin:0">🛵 Delivery Panel</h3>
+        <small id="delUpiDisplay" style="color:#64748b"></small>
+      </div>
+      <span id="liveTrackBadge" class="badge">GPS Standby</span>
+    </div>
+    <p style="font-size:12px;color:#475569;margin:8px 0 0">Naye orders accept karein, Dukaan aur Customer ka rasta dekhein, aur delivery complete karein.</p>
+  </div>
+  <div id="deliveryOrdersArea"></div>
+</div>
+
+<!-- ================= ADMIN DASHBOARD ================= -->
+<div id="adminHome" class="hidden">
+  <div class="pill-tabs">
+    <div class="pill active" id="ap-orders" onclick="switchAdminSub('orders')">📦 Orders & Hisaab</div>
+    <div class="pill" id="ap-shops" onclick="switchAdminSub('shops')">🏪 Shops</div>
+    <div class="pill" id="ap-riders" onclick="switchAdminSub('riders')">🛵 Delivery Boys</div>
+  </div>
+  <div id="adminSubContent"></div>
+</div>
+
+<!-- ================= ORDERS TAB (Customer / Shopkeeper) ================= -->
+<div id="ordersSection" class="hidden">
+  <div style="padding:10px 16px 0;font-weight:800;font-size:16px">📦 Orders History & Live Tracking</div>
+  <div id="ordersListArea"></div>
+</div>
+
+<!-- ================= DIRECT ADMIN CHAT ================= -->
+<div id="chatSection" class="hidden">
+  <div class="card">
+    <h3 id="chatHeaderTitle" style="margin:0 0 8px">💬 Admin se Direct Baat Karein</h3>
+    <!-- Admin user selector -->
+    <div id="adminChatSelector" class="hidden" style="margin-bottom:10px">
+      <select id="adminChatUserDropdown" onchange="loadAdminSelectedChat()"></select>
+    </div>
+    <div class="chat-box" id="chatMessagesBox"></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input id="chatInput" placeholder="Message likhein..." style="margin:0">
+      <button class="btn" style="width:auto;padding:0 18px" onclick="sendChatMessage()">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PROFILE TAB ================= -->
+<div id="profileSection" class="hidden">
+  <div class="card">
+    <h3 style="margin-top:0">👤 Meri Profile</h3>
+    <p><b>Naam:</b> <span id="profName">-</span></p>
+    <p><b>Mobile:</b> <span id="profPhone">-</span></p>
+    <p><b>Role:</b> <span id="profRole" class="badge">-</span></p>
+    <div id="profUpiBox" class="hidden">
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:12px 0">
+      <label style="font-size:12px;font-weight:700;color:#475569">Mera UPI ID (Payout ke liye):</label>
+      <input id="profUpiInput" placeholder="Apna UPI ID dalein">
+      <button class="btn-outline" onclick="updateMyUpi()">UPI ID Save Karein</button>
+    </div>
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0">
+    <button class="btn btn-red" onclick="logout()">Logout Karein</button>
+  </div>
+</div>
+
+<!-- ================= BOTTOM NAVIGATION ================= -->
+<div id="bottomNav" class="bottom hidden">
+  <div class="nav-item active" id="nav-home" onclick="switchTab('home')">🏠<br>Home</div>
+  <div class="nav-item" id="nav-orders" onclick="switchTab('orders')">📦<br>Orders</div>
+  <div class="nav-item" id="nav-chat" onclick="switchTab('chat')">💬<br>Admin Chat</div>
+  <div class="nav-item" id="nav-profile" onclick="switchTab('profile')">👤<br>Profile</div>
+</div>
 
 <script>
-const DB_URL="https://propertyg-469fd-default-rtdb.firebaseio.com/properties.json";
-const ADMIN_NUM="7037338540";
-const ADMIN_PASS="propertyG@0420";
-let generatedOTP="", tempName="", tempPhone="", imgBase64="";
+const BASE_DB = "https://propertyg-469fd-default-rtdb.firebaseio.com/food_app";
+const ADMIN_NUM = "7037338540";
+const ADMIN_PASS = "propertyG@0420";
+const ADMIN_UPI = "7251968540@ybl";
 
-async function compress(file){
- return new Promise(res=>{
-  const img=new Image(); img.onload=()=>{
-   const c=document.createElement('canvas'); const MAX=900; let w=img.width,h=img.height;
-   if(w>MAX||h>MAX){ if(w>h){ h=h*MAX/w; w=MAX; } else { w=w*MAX/h; h=MAX; } }
-   c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
-   res(c.toDataURL('image/jpeg',0.65));
-  }; img.src=URL.createObjectURL(file);
- });
-}
-document.getElementById('p_img')?.addEventListener('change',async e=>{ imgBase64=await compress(e.target.files[0]); document.getElementById('status').innerText="Photo Ready ✅"; });
+let selectedRole = "customer";
+let currentUser = null;
+let shopTempLat = null, shopTempLng = null;
+let custLat = null, custLng = null;
+let itemImgBase64 = "";
+let allShops = {};
+let allOrders = {};
+let activeShopId = null;
+let cart = {}; // { itemId: { name, price, qty } }
+let adminSubTab = "orders";
+let gpsWatchId = null;
 
-function sendOTP(){
- let n=document.getElementById('userName').value.trim(), ph=document.getElementById('userPhone').value.trim();
- if(n.length<2) return alert('Naam likho'); if(ph.length!=10) return alert('10 digit mobile');
- tempName=n; tempPhone=ph; generatedOTP=Math.floor(1000+Math.random()*9000).toString();
- document.getElementById('otpDisplay').innerText=generatedOTP;
- document.getElementById('step1').classList.add('hidden'); document.getElementById('step2').classList.remove('hidden');
+// ========== INIT ==========
+window.onload = () => {
+  const saved = JSON.parse(localStorage.getItem("ke_user") || "null");
+  if (saved) {
+    currentUser = saved;
+    enterApp();
+  }
+};
+
+function selectRole(role) {
+  selectedRole = role;
+  ["customer","shop","delivery","admin"].forEach(r => {
+    document.getElementById("r-"+r).classList.toggle("active", r === role);
+  });
+  document.getElementById("extraFields").classList.toggle("hidden", role === "admin");
+  document.getElementById("shopExtra").classList.toggle("hidden", role !== "shop");
+  document.getElementById("deliveryExtra").classList.toggle("hidden", role !== "delivery");
 }
-function verifyOTP(){
- if(document.getElementById('otpInput').value.trim()!==generatedOTP) return alert('Galat OTP');
- document.getElementById('step2').classList.add('hidden');
- if(tempPhone===ADMIN_NUM){
-   document.getElementById('adminPassStep').classList.remove('hidden');
- } else {
-   document.getElementById('step3').classList.remove('hidden');
- }
+
+function captureShopGPS() {
+  const btn = document.getElementById("shopGpsBtn");
+  btn.innerText = "Location le rahe hain...";
+  navigator.geolocation.getCurrentPosition(pos => {
+    shopTempLat = pos.coords.latitude;
+    shopTempLng = pos.coords.longitude;
+    btn.innerText = "✅ Location Set Ho Gayi";
+    document.getElementById("shopGpsText").innerText = `GPS: ${shopTempLat.toFixed(4)}, ${shopTempLng.toFixed(4)}`;
+  }, () => {
+    btn.innerText = "📍 Dukaan ki GPS Location Set Karein";
+    alert("Location permission allow karein taaki 2km distance sahi se calculate ho sake.");
+  }, { enableHighAccuracy: true });
 }
-function checkAdminPass(){
- if(document.getElementById('adminPassInput').value !== ADMIN_PASS) return alert('Galat Password!');
- hideAllSections(); document.getElementById('adminSection').classList.remove('hidden'); loadPlots('adminList',true);
+
+// ========== AUTH (NO OTP - PASSWORD ONLY) ==========
+async function handleAuth() {
+  const phone = document.getElementById("authPhone").value.trim();
+  const pass = document.getElementById("authPass").value.trim();
+  const name = document.getElementById("authName").value.trim();
+
+  if (!/^\d{10}$/.test(phone)) return alert("10 digit ka sahi Mobile Number dalein");
+  if (pass.length < 4) return alert("Kam se kam 4 digit/letter ka Password dalein");
+
+  // Admin Login
+  if (selectedRole === "admin") {
+    if (phone !== ADMIN_NUM || pass !== ADMIN_PASS) return alert("Admin Mobile ya Password galat hai!");
+    currentUser = { phone: ADMIN_NUM, name: "Admin (Owner)", role: "admin", upi: ADMIN_UPI };
+    localStorage.setItem("ke_user", JSON.stringify(currentUser));
+    enterApp();
+    return;
+  }
+
+  // Check existing user in Firebase
+  const res = await fetch(`${BASE_DB}/users/${selectedRole}_${phone}.json`);
+  const existing = await res.json();
+
+  if (existing) {
+    if (existing.pass !== pass) return alert("Galat Password! Sahi password dalein.");
+    currentUser = existing;
+  } else {
+    if (name.length < 2) return alert("Naye account ke liye apna Naam likhein");
+    const newUser = { phone, pass, name, role: selectedRole, createdAt: Date.now() };
+
+    if (selectedRole === "shop") {
+      const sTitle = document.getElementById("shopTitle").value.trim();
+      const sCat = document.getElementById("shopCat").value;
+      const sUpi = document.getElementById("shopUpi").value.trim();
+      if (!sTitle || !sUpi) return alert("Dukaan ka Naam aur UPI ID bharna zaroori hai");
+      newUser.shopTitle = sTitle;
+      newUser.shopCat = sCat;
+      newUser.upi = sUpi;
+      newUser.lat = shopTempLat || 27.1450; // Default Kusmara coords fallback
+      newUser.lng = shopTempLng || 79.1850;
+      await fetch(`${BASE_DB}/shops/${phone}.json`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          ownerName: name, phone, shopTitle: sTitle, shopCat: sCat,
+          upi: sUpi, lat: newUser.lat, lng: newUser.lng
+        })
+      });
+    } else if (selectedRole === "delivery") {
+      const dUpi = document.getElementById("delUpi").value.trim();
+      if (!dUpi) return alert("Apna UPI ID dalein taaki delivery commission mil sake");
+      newUser.upi = dUpi;
+    }
+
+    await fetch(`${BASE_DB}/users/${selectedRole}_${phone}.json`, {
+      method: "PUT",
+      body: JSON.stringify(newUser)
+    });
+    currentUser = newUser;
+  }
+
+  localStorage.setItem("ke_user", JSON.stringify(currentUser));
+  enterApp();
 }
-function showBuyer(){ hideAllSections(); document.getElementById('buyerSection').classList.remove('hidden'); loadPlots('buyerList',false); }
-function showSeller(){ hideAllSections(); document.getElementById('sellerSection').classList.remove('hidden'); }
-function hideAllSections(){
- document.getElementById('loginSection').classList.add('hidden');
- document.getElementById('buyerSection').classList.add('hidden');
- document.getElementById('sellerSection').classList.add('hidden');
- document.getElementById('adminSection').classList.add('hidden');
+
+function enterApp() {
+  document.getElementById("loginSection").classList.add("hidden");
+  document.getElementById("bottomNav").classList.remove("hidden");
+  document.getElementById("topRoleBadge").innerText = "● " + currentUser.role.toUpperCase();
+  switchTab("home");
 }
-function sendToWhatsapp(){
- let loc=document.getElementById('s_loc').value, size=document.getElementById('s_size').value, price=document.getElementById('s_price').value;
- if(!loc||!price) return alert('Location aur Price bharo');
- let msg=`*NEW PLOT SELL - KUSMARA*%0AName: ${tempName}%0APhone: ${tempPhone}%0ALocation: ${loc}%0ASize: ${size}%0APrice: ${price}`;
- window.open('https://wa.me/917037338540?text='+msg,'_blank');
+
+function hideAllViews() {
+  ["customerHome","shopHome","deliveryHome","adminHome","ordersSection","chatSection","profileSection"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
 }
-async function adminPost(){
- let title=document.getElementById('p_title').value, price=document.getElementById('p_price').value, loc=document.getElementById('p_loc').value, desc=document.getElementById('p_desc').value;
- if(!title||!price) return alert('Bharo'); 
- document.getElementById('status').innerText="Posting..."; 
- await fetch(DB_URL,{method:'POST',body:JSON.stringify({title,price,location:loc,desc,photo:imgBase64,time:Date.now()})});
- document.getElementById('status').innerText="Live!"; loadPlots('adminList',true);
+
+function switchTab(tab) {
+  ["home","orders","chat","profile"].forEach(t => {
+    document.getElementById("nav-"+t).classList.toggle("active", t === tab);
+  });
+  hideAllViews();
+
+  if (tab === "home") {
+    if (currentUser.role === "customer") {
+      document.getElementById("customerHome").classList.remove("hidden");
+      loadShops();
+    } else if (currentUser.role === "shop") {
+      document.getElementById("shopHome").classList.remove("hidden");
+      loadMyShopMenu();
+    } else if (currentUser.role === "delivery") {
+      document.getElementById("deliveryHome").classList.remove("hidden");
+      loadDeliveryOrders();
+    } else if (currentUser.role === "admin") {
+      document.getElementById("adminHome").classList.remove("hidden");
+      switchAdminSub(adminSubTab);
+    }
+  } else if (tab === "orders") {
+    document.getElementById("ordersSection").classList.remove("hidden");
+    loadUserOrders();
+  } else if (tab === "chat") {
+    document.getElementById("chatSection").classList.remove("hidden");
+    initChatView();
+  } else if (tab === "profile") {
+    document.getElementById("profileSection").classList.remove("hidden");
+    document.getElementById("profName").innerText = currentUser.name;
+    document.getElementById("profPhone").innerText = currentUser.phone;
+    document.getElementById("profRole").innerText = currentUser.role.toUpperCase();
+    if (currentUser.role === "shop" || currentUser.role === "delivery") {
+      document.getElementById("profUpiBox").classList.remove("hidden");
+      document.getElementById("profUpiInput").value = currentUser.upi || "";
+    } else {
+      document.getElementById("profUpiBox").classList.add("hidden");
+    }
+  }
 }
-async function loadPlots(targetId,isAdmin){
- const r=await fetch(DB_URL); const data=await r.json(); const el=document.getElementById(targetId); el.innerHTML="";
- if(!data){ el.innerHTML='<div class="card">Koi plot nahi</div>'; return; }
- Object.entries(data).reverse().forEach(([key,p])=>{
-  const img=p.photo||'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800';
-  const waMsg=`Hi, ${p.title} - ₹${p.price} pasand aaya`;
-  el.innerHTML+=`<div class="card"><div class="img-box"><img src="${img}"><div class="badge">VERIFIED</div></div>
-  <b>${p.title}</b><div style="color:#155EEF;font-weight:800;font-size:20px">₹${p.price}</div><small>📍 ${p.location}</small><p style="font-size:13px">${p.desc||''}</p>
-  ${isAdmin?`<button onclick="deletePlot('${key}')" style="background:#fee2e2;color:#b91c1c;border:none;padding:8px 12px;border-radius:8px">Delete</button>`:`<div style="display:flex;gap:8px"><a href="https://wa.me/917037338540?text=${waMsg}" style="flex:1"><button class="btn-outline" style="width:100%">Contact Agent</button></a><a href="https://wa.me/917037338540?text=${waMsg}" style="flex:1"><button class="btn" style="width:100%">WhatsApp</button></a></div>`}
-  </div>`;
- });
+
+async function updateMyUpi() {
+  const upi = document.getElementById("profUpiInput").value.trim();
+  if (!upi) return alert("Sahi UPI ID likhein");
+  currentUser.upi = upi;
+  localStorage.setItem("ke_user", JSON.stringify(currentUser));
+  await fetch(`${BASE_DB}/users/${currentUser.role}_${currentUser.phone}.json`, {
+    method: "PATCH", body: JSON.stringify({ upi })
+  });
+  if (currentUser.role === "shop") {
+    await fetch(`${BASE_DB}/shops/${currentUser.phone}.json`, {
+      method: "PATCH", body: JSON.stringify({ upi })
+    });
+  }
+  alert("UPI ID Update Ho Gayi ✅");
 }
-async function deletePlot(k){ if(!confirm('Delete?')) return; await fetch(`https://propertyg-469fd-default-rtdb.firebaseio.com/properties/${k}.json`,{method:'DELETE'}); loadPlots('adminList',true); }
-function logout(){ localStorage.clear(); location.reload(); }
+
+function logout() {
+  if (gpsWatchId) navigator.geolocation.clearWatch(gpsWatchId);
+  localStorage.removeItem("ke_user");
+  location.reload();
+}
+
+// ========== IMAGE COMPRESSOR ==========
+function compressImage(file) {
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      const MAX = 650;
+      let w = img.width, h = img.height;
+      if (w > MAX || h > MAX) {
+        if (w > h) { h = h * MAX / w; w = MAX; }
+        else { w = w * MAX / h; h = MAX; }
+      }
+      c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      res(c.toDataURL("image/jpeg", 0.65));
+    };
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+document.getElementById("itemImgInput")?.addEventListener("change", async e => {
+  if (!e.target.files[0]) return;
+  document.getElementById("itemImgStatus").innerText = "Photo compress ho rahi hai...";
+  itemImgBase64 = await compressImage(e.target.files[0]);
+  document.getElementById("itemImgStatus").innerText = "Photo Ready ✅";
+});
+
+// ========== SHOPKEEPER FUNCTIONS ==========
+async function loadMyShopMenu() {
+  document.getElementById("myShopHeader").innerText = "🏪 " + (currentUser.shopTitle || "Meri Dukaan");
+  document.getElementById("myShopSub").innerText = `UPI: ${currentUser.upi} • ${currentUser.shopCat}`;
+  const res = await fetch(`${BASE_DB}/shops/${currentUser.phone}.json`);
+  const shop = await res.json();
+  const el = document.getElementById("myShopMenuList");
+  if (!shop || !shop.items) {
+    el.innerHTML = "<small style='color:#64748b'>Abhi koi item nahi dala hai. Upar se item jodein.</small>";
+    return;
+  }
+  el.innerHTML = "";
+  Object.entries(shop.items).forEach(([id, it]) => {
+    el.innerHTML += `<div class="item-row">
+      <img class="item-img" src="${it.photo || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300'}">
+      <div style="flex:1">
+        <b>${it.name}</b><br>
+        <span style="color:#16a34a;font-weight:800">₹${it.price}</span>
+      </div>
+      <button onclick="deleteShopItem('${id}')" style="background:#fee2e2;color:#b91c1c;border:none;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer">Delete</button>
+    </div>`;
+  });
+}
+
+async function addShopItem() {
+  const name = document.getElementById("itemName").value.trim();
+  const price = parseFloat(document.getElementById("itemPrice").value);
+  if (!name || !price || price <= 0) return alert("Item ka naam aur sahi price dalein");
+  await fetch(`${BASE_DB}/shops/${currentUser.phone}/items.json`, {
+    method: "POST",
+    body: JSON.stringify({ name, price, photo: itemImgBase64 })
+  });
+  document.getElementById("itemName").value = "";
+  document.getElementById("itemPrice").value = "";
+  document.getElementById("itemImgInput").value = "";
+  document.getElementById("itemImgStatus").innerText = "";
+  itemImgBase64 = "";
+  loadMyShopMenu();
+}
+
+async function deleteShopItem(id) {
+  if (!confirm("Item delete karein?")) return;
+  await fetch(`${BASE_DB}/shops/${currentUser.phone}/items/${id}.json`, { method: "DELETE" });
+  loadMyShopMenu();
+}
+
+// ========== CUSTOMER FUNCTIONS & 2KM DISTANCE RULE ==========
+async function loadShops() {
+  const area = document.getElementById("shopListArea");
+  area.innerHTML = "<div class='card' style='text-align:center;color:#64748b'>Dukaanein load ho rahi hain...</div>";
+  const res = await fetch(`${BASE_DB}/shops.json`);
+  allShops = (await res.json()) || {};
+  renderShopsForCustomer();
+}
+
+function renderShopsForCustomer() {
+  const area = document.getElementById("shopListArea");
+  const q = (document.getElementById("custSearch").value || "").toLowerCase().trim();
+  const entries = Object.entries(allShops);
+  if (entries.length === 0) {
+    area.innerHTML = "<div class='card' style='text-align:center'>Abhi koi dukaan register nahi hui hai.</div>";
+    return;
+  }
+  area.innerHTML = "";
+  entries.forEach(([shopId, s]) => {
+    const itemsArr = s.items ? Object.values(s.items) : [];
+    const matchShop = (s.shopTitle || "").toLowerCase().includes(q) || (s.shopCat || "").toLowerCase().includes(q);
+    const matchItem = itemsArr.some(it => (it.name || "").toLowerCase().includes(q));
+    if (q && !matchShop && !matchItem) return;
+
+    area.innerHTML += `<div class="card" onclick="openShopMenu('${shopId}')" style="cursor:pointer">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <b style="font-size:17px">🏪 ${s.shopTitle}</b><br>
+          <small style="color:#64748b">${s.shopCat} • ${itemsArr.length} Items</small>
+        </div>
+        <span class="badge">Menu Dekhein →</span>
+      </div>
+    </div>`;
+  });
+}
+
+function openShopMenu(shopId) {
+  activeShopId = shopId;
+  cart = {};
+  const s = allShops[shopId];
+  document.getElementById("shopListArea").classList.add("hidden");
+  document.getElementById("shopMenuArea").classList.remove("hidden");
+  document.getElementById("menuShopName").innerText = "🏪 " + s.shopTitle;
+  document.getElementById("menuShopCat").innerText = s.shopCat;
+
+  const list = document.getElementById("menuItemsList");
+  if (!s.items) {
+    list.innerHTML = "<p style='color:#64748b'>Is dukaan mein abhi koi item nahi hai.</p>";
+    return;
+  }
+  list.innerHTML = "";
+  Object.entries(s.items).forEach(([itemId, it]) => {
+    list.innerHTML += `<div class="item-row">
+      <img class="item-img" src="${it.photo || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300'}">
+      <div style="flex:1">
+        <b>${it.name}</b><br>
+        <span style="color:#16a34a;font-weight:800">₹${it.price}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button onclick="updateCart('${itemId}', -1)" style="width:30px;height:30px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-weight:800">-</button>
+        <b id="qty-${itemId}">0</b>
+        <button onclick="updateCart('${itemId}', 1)" style="width:30px;height:30px;border-radius:8px;border:none;background:#155EEF;color:#fff;font-weight:800">+</button>
+      </div>
+    </div>`;
+  });
+  recalcBill();
+}
+
+function backToShops() {
+  document.getElementById("shopMenuArea").classList.add("hidden");
+  document.getElementById("shopListArea").classList.remove("hidden");
+}
+
+function updateCart(itemId, delta) {
+  const it = allShops[activeShopId].items[itemId];
+  if (!cart[itemId]) cart[itemId] = { name: it.name, price: parseFloat(it.price), qty: 0 };
+  cart[itemId].qty += delta;
+  if (cart[itemId].qty <= 0) delete cart[itemId];
+  document.getElementById("qty-"+itemId).innerText = cart[itemId] ? cart[itemId].qty : 0;
+  recalcBill();
+}
+
+function captureCustGPS() {
+  const statusEl = document.getElementById("custGpsStatus");
+  statusEl.innerText = "GPS Location pakad rahe hain...";
+  navigator.geolocation.getCurrentPosition(pos => {
+    custLat = pos.coords.latitude;
+    custLng = pos.coords.longitude;
+    document.getElementById("manualDistBox").classList.add("hidden");
+    recalcBill();
+  }, () => {
+    statusEl.innerText = "⚠️ GPS band hai — Neeche se doori chunein:";
+    document.getElementById("manualDistBox").classList.remove("hidden");
+    recalcBill();
+  }, { enableHighAccuracy: true });
+}
+
+// Haversine formula to calculate KM distance
+function getDistanceKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon/2) * Math.sin(dLon/2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function calculateOrderBreakdown() {
+  let itemTotal = 0;
+  Object.values(cart).forEach(c => itemTotal += c.price * c.qty);
+
+  const shop = allShops[activeShopId];
+  let distKm = 1.5;
+  if (custLat && custLng && shop.lat && shop.lng) {
+    distKm = getDistanceKm(shop.lat, shop.lng, custLat, custLng);
+    document.getElementById("custGpsStatus").innerText = `📍 Dukaan se GPS doori: ${distKm.toFixed(2)} km`;
+  } else if (!document.getElementById("manualDistBox").classList.contains("hidden")) {
+    distKm = parseFloat(document.getElementById("manualDistSelect").value);
+  }
+
+  // Rule: > 2 km = ₹50, else ₹30
+  const deliveryCharge = distKm > 2 ? 50 : 30;
+  // Rule: Admin 20% commission on (Shop amount + Delivery charge)
+  const adminComm = Math.round((itemTotal + deliveryCharge) * 0.20);
+  const grandTotal = itemTotal + deliveryCharge + adminComm;
+
+  return { itemTotal, distKm: distKm.toFixed(2), deliveryCharge, adminComm, grandTotal };
+}
+
+function recalcBill() {
+  const items = Object.values(cart);
+  const cartCard = document.getElementById("cartCard");
+  if (items.length === 0) {
+    cartCard.classList.add("hidden");
+    return;
+  }
+  cartCard.classList.remove("hidden");
+
+  document.getElementById("cartItemsSummary").innerHTML = items.map(c =>
+    `<div class="bill-line"><span>${c.name} × ${c.qty}</span><b>₹${c.price * c.qty}</b></div>`
+  ).join("");
+
+  const b = calculateOrderBreakdown();
+  document.getElementById("billSummaryBox").innerHTML = `
+    <div class="bill-line"><span>Samaan ka Rate (Shop):</span><b>₹${b.itemTotal}</b></div>
+    <div class="bill-line"><span>Delivery Charge (${b.distKm > 2 ? '> 2km Gaon' : '≤ 2km Shahar'}):</span><b>₹${b.deliveryCharge}</b></div>
+    <div class="bill-line"><span>Platform & Service Fee (20%):</span><b>₹${b.adminComm}</b></div>
+    <hr style="border:none;border-top:1px solid #cbd5e1;margin:6px 0">
+    <div class="bill-line" style="font-size:16px;color:#155EEF"><b>Total Pay Karna Hai:</b><b>₹${b.grandTotal}</b></div>
+  `;
+
+  document.getElementById("payBtnAmt").innerText = b.grandTotal;
+  const shopName = encodeURIComponent(allShops[activeShopId].shopTitle);
+  document.getElementById("upiPayLink").href = `upi://pay?pa=${ADMIN_UPI}&pn=KusmaraExpress&am=${b.grandTotal}&cu=INR&tn=Order_${shopName}`;
+}
+
+async function placeCustomerOrder() {
+  const addr = document.getElementById("custAddress").value.trim();
+  const utr = document.getElementById("paymentUtr").value.trim();
+  if (!addr) return alert("Apna Address / Gaon ka naam likhein");
+  if (!utr) return alert("Payment UTR / Ref Number (ya COD) likhein");
+
+  const shop = allShops[activeShopId];
+  const b = calculateOrderBreakdown();
+  const orderData = {
+    customerName: currentUser.name,
+    customerPhone: currentUser.phone,
+    customerAddress: addr,
+    custLat: custLat || null,
+    custLng: custLng || null,
+    shopId: activeShopId,
+    shopTitle: shop.shopTitle,
+    shopUpi: shop.upi,
+    shopLat: shop.lat || 27.1450,
+    shopLng: shop.lng || 79.1850,
+    items: Object.values(cart),
+    itemTotal: b.itemTotal,
+    deliveryCharge: b.deliveryCharge,
+    adminComm: b.adminComm,
+    grandTotal: b.grandTotal,
+    distKm: b.distKm,
+    utr,
+    status: "Pending", // Pending -> Accepted -> Picked -> Delivered
+    riderName: "",
+    riderPhone: "",
+    riderUpi: "",
+    time: Date.now()
+  };
+
+  await fetch(`${BASE_DB}/orders.json`, { method: "POST", body: JSON.stringify(orderData) });
+  alert("🎉 Order Place Ho Gaya! Orders tab mein live status dekhein.");
+  cart = {};
+  switchTab("orders");
+}
+
+// ========== DELIVERY MAN FUNCTIONS & LIVE GPS ==========
+async function loadDeliveryOrders() {
+  document.getElementById("delUpiDisplay").innerText = `Aapka UPI: ${currentUser.upi}`;
+  const res = await fetch(`${BASE_DB}/orders.json`);
+  const data = (await res.json()) || {};
+  const area = document.getElementById("deliveryOrdersArea");
+  const list = Object.entries(data).reverse().filter(([_, o]) =>
+    o.status === "Pending" || o.riderPhone === currentUser.phone
+  );
+
+  if (list.length === 0) {
+    area.innerHTML = "<div class='card' style='text-align:center;color:#64748b'>Abhi koi naya delivery order nahi hai.</div>";
+    return;
+  }
+
+  area.innerHTML = "";
+  list.forEach(([id, o]) => {
+    const shopMap = `https://www.google.com/maps/dir/?api=1&destination=${o.shopLat},${o.shopLng}`;
+    const custMap = o.custLat
+      ? `https://www.google.com/maps/dir/?api=1&destination=${o.custLat},${o.custLng}`
+      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.customerAddress)}`;
+
+    let actionBtns = "";
+    if (o.status === "Pending") {
+      actionBtns = `<button class="btn btn-green" onclick="acceptDelivery('${id}')">✅ Order Accept Karein (Kamai: ₹${o.deliveryCharge})</button>`;
+    } else if (o.status === "Accepted") {
+      actionBtns = `<button class="btn" onclick="startLiveDelivery('${id}')">🚚 Samaan Pick Kar Liya (Live GPS Chalu Karein)</button>`;
+    } else if (o.status === "Picked") {
+      actionBtns = `<button class="btn btn-green" onclick="completeDelivery('${id}')">🏁 Order Deliver Ho Gaya</button>`;
+    } else {
+      actionBtns = `<div class="badge badge-green" style="width:100%;text-align:center;padding:8px">✅ Delivered (₹${o.deliveryCharge} aapke UPI par aayega)</div>`;
+    }
+
+    area.innerHTML += `<div class="card">
+      <div style="display:flex;justify-content:space-between">
+        <b>🏪 ${o.shopTitle}</b>
+        <span class="badge badge-orange">${o.status}</span>
+      </div>
+      <p style="font-size:13px;margin:6px 0">
+        <b>Customer:</b> ${o.customerName} (<a href="tel:${o.customerPhone}">${o.customerPhone}</a>)<br>
+        <b>Address:</b> ${o.customerAddress} (${o.distKm} km)<br>
+        <b>Aapka Delivery Charge:</b> <span style="color:#16a34a;font-weight:800">₹${o.deliveryCharge}</span>
+      </p>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <a href="${shopMap}" target="_blank" style="flex:1;text-decoration:none"><button class="btn-outline">🏪 Dukaan Rasta</button></a>
+        <a href="${custMap}" target="_blank" style="flex:1;text-decoration:none"><button class="btn-outline">🏡 Customer Rasta</button></a>
+      </div>
+      ${actionBtns}
+    </div>`;
+  });
+}
+
+async function acceptDelivery(orderId) {
+  await fetch(`${BASE_DB}/orders/${orderId}.json`, {
+    method: "PATCH",
+    body: JSON.stringify({
+      status: "Accepted",
+      riderName: currentUser.name,
+      riderPhone: currentUser.phone,
+      riderUpi: currentUser.upi
+    })
+  });
+  loadDeliveryOrders();
+}
+
+function startLiveDelivery(orderId) {
+  document.getElementById("liveTrackBadge").innerText = "🟢 Live GPS ON";
+  document.getElementById("liveTrackBadge").classList.add("badge-green");
+
+  const updatePos = () => {
+    navigator.geolocation.getCurrentPosition(async pos => {
+      await fetch(`${BASE_DB}/orders/${orderId}.json`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          status: "Picked",
+          riderLat: pos.coords.latitude,
+          riderLng: pos.coords.longitude,
+          lastGpsTime: Date.now()
+        })
+      });
+    });
+  };
+  updatePos();
+  if (gpsWatchId) clearInterval(gpsWatchId);
+  gpsWatchId = setInterval(updatePos, 10000); // Har 10 sec mein live location update
+  setTimeout(loadDeliveryOrders, 800);
+}
+
+async function completeDelivery(orderId) {
+  if (gpsWatchId) clearInterval(gpsWatchId);
+  document.getElementById("liveTrackBadge").innerText = "GPS Standby";
+  await fetch(`${BASE_DB}/orders/${orderId}.json`, {
+    method: "PATCH",
+    body: JSON.stringify({ status: "Delivered" })
+  });
+  alert("Shabaash! Order Delivered mark ho gaya.");
+  loadDeliveryOrders();
+}
+
+// ========== ORDERS VIEW (Customer & Shopkeeper) ==========
+async function loadUserOrders() {
+  const area = document.getElementById("ordersListArea");
+  area.innerHTML = "<div class='card' style='text-align:center;color:#64748b'>Orders load ho rahe hain...</div>";
+  const res = await fetch(`${BASE_DB}/orders.json`);
+  const data = (await res.json()) || {};
+  const list = Object.entries(data).reverse().filter(([_, o]) => {
+    if (currentUser.role === "admin") return true;
+    if (currentUser.role === "shop") return o.shopId === currentUser.phone;
+    if (currentUser.role === "delivery") return o.riderPhone === currentUser.phone;
+    return o.customerPhone === currentUser.phone;
+  });
+
+  if (list.length === 0) {
+    area.innerHTML = "<div class='card' style='text-align:center'>Abhi koi order nahi hai.</div>";
+    return;
+  }
+
+  area.innerHTML = "";
+  list.forEach(([id, o]) => {
+    const itemsStr = (o.items || []).map(i => `${i.name} (${i.qty})`).join(", ");
+    const liveRiderBtn = (o.status === "Picked" && o.riderLat)
+      ? `<a href="https://www.google.com/maps?q=${o.riderLat},${o.riderLng}" target="_blank" style="text-decoration:none;display:block;margin-top:8px"><button class="btn btn-green">📍 Delivery Boy ki Live Location Dekhein</button></a>`
+      : "";
+
+    area.innerHTML += `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>🏪 ${o.shopTitle}</b>
+        <span class="badge">${o.status}</span>
+      </div>
+      <p style="font-size:13px;margin:6px 0">
+        <b>Items:</b> ${itemsStr}<br>
+        <b>Total Bill:</b> ₹${o.grandTotal} (UTR: ${o.utr})<br>
+        <b>Delivery Boy:</b> ${o.riderName ? o.riderName + ' (' + o.riderPhone + ')' : 'Assign ho raha hai...'}
+      </p>
+      ${liveRiderBtn}
+    </div>`;
+  });
+}
+
+// ========== ADMIN PANEL (HISAAB, SHOPS, RIDERS) ==========
+async function switchAdminSub(sub) {
+  adminSubTab = sub;
+  ["orders","shops","riders"].forEach(s => {
+    document.getElementById("ap-"+s).classList.toggle("active", s === sub);
+  });
+  const box = document.getElementById("adminSubContent");
+  box.innerHTML = "<div class='card'>Loading...</div>";
+
+  if (sub === "orders") {
+    const res = await fetch(`${BASE_DB}/orders.json`);
+    const data = (await res.json()) || {};
+    const entries = Object.entries(data).reverse();
+    if (entries.length === 0) { box.innerHTML = "<div class='card'>Koi order nahi hai.</div>"; return; }
+    box.innerHTML = "";
+    entries.forEach(([id, o]) => {
+      const payShopLink = `upi://pay?pa=${o.shopUpi}&pn=${encodeURIComponent(o.shopTitle)}&am=${o.itemTotal}&cu=INR`;
+      const payRiderLink = o.riderUpi ? `upi://pay?pa=${o.riderUpi}&pn=${encodeURIComponent(o.riderName)}&am=${o.deliveryCharge}&cu=INR` : "";
+
+      box.innerHTML += `<div class="card">
+        <div style="display:flex;justify-content:space-between">
+          <b>${o.shopTitle} → ${o.customerName}</b>
+          <span class="badge badge-orange">${o.status}</span>
+        </div>
+        <small style="color:#64748b">Customer: ${o.customerPhone} • ${o.customerAddress} (${o.distKm} km)</small>
+        <div class="bill-box">
+          <div class="bill-line"><span>Customer ne Pay kiya (UTR: ${o.utr}):</span><b>₹${o.grandTotal}</b></div>
+          <div class="bill-line"><span>1. Dukaandar (${o.shopUpi}):</span><b>₹${o.itemTotal}</b></div>
+          <div class="bill-line"><span>2. Delivery Man (${o.riderUpi || 'Pending'}):</span><b>₹${o.deliveryCharge}</b></div>
+          <div class="bill-line" style="color:#16a34a"><span>3. Aapka 20% Commission:</span><b>₹${o.adminComm}</b></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <a href="${payShopLink}" style="flex:1;text-decoration:none"><button class="btn-outline">Pay Shop ₹${o.itemTotal}</button></a>
+          ${payRiderLink ? `<a href="${payRiderLink}" style="flex:1;text-decoration:none"><button class="btn-outline">Pay Rider ₹${o.deliveryCharge}</button></a>` : ''}
+        </div>
+      </div>`;
+    });
+  } else if (sub === "shops") {
+    const res = await fetch(`${BASE_DB}/shops.json`);
+    const shops = (await res.json()) || {};
+    box.innerHTML = Object.entries(shops).map(([id, s]) => `
+      <div class="card">
+        <b>🏪 ${s.shopTitle}</b> (${s.shopCat})<br>
+        <small>Owner: ${s.ownerName} • ${s.phone}<br>UPI: <b>${s.upi}</b></small>
+      </div>
+    `).join("") || "<div class='card'>Koi shop nahi hai.</div>";
+  } else if (sub === "riders") {
+    const res = await fetch(`${BASE_DB}/users.json`);
+    const users = (await res.json()) || {};
+    const riders = Object.values(users).filter(u => u.role === "delivery");
+    box.innerHTML = riders.map(r => `
+      <div class="card">
+        <b>🛵 ${r.name}</b> (${r.phone})<br>
+        <small>UPI: <b>${r.upi}</b></small>
+      </div>
+    `).join("") || "<div class='card'>Koi delivery man register nahi hai.</div>";
+  }
+}
+
+// ========== DIRECT ADMIN CHAT ==========
+async function initChatView() {
+  const adminSel = document.getElementById("adminChatSelector");
+  if (currentUser.role === "admin") {
+    document.getElementById("chatHeaderTitle").innerText = "💬 Users & Riders Chat Inbox";
+    adminSel.classList.remove("hidden");
+    const res = await fetch(`${BASE_DB}/chats.json`);
+    const chats = (await res.json()) || {};
+    const dd = document.getElementById("adminChatUserDropdown");
+    const keys = Object.keys(chats);
+    if (keys.length === 0) {
+      dd.innerHTML = "<option value=''>Abhi kisi user ka message nahi hai</option>";
+      document.getElementById("chatMessagesBox").innerHTML = "";
+      return;
+    }
+    dd.innerHTML = keys.map(k => {
+      const info = chats[k].meta || { name: k, role: "" };
+      return `<option value="${k}">${info.name} (${info.role} - ${k})</option>`;
+    }).join("");
+    loadAdminSelectedChat();
+  } else {
+    document.getElementById("chatHeaderTitle").innerText = "💬 Admin Support Chat";
+    adminSel.classList.add("hidden");
+    renderChatMessages(currentUser.phone);
+  }
+}
+
+function loadAdminSelectedChat() {
+  const targetPhone = document.getElementById("adminChatUserDropdown").value;
+  if (targetPhone) renderChatMessages(targetPhone);
+}
+
+async function renderChatMessages(threadPhone) {
+  const box = document.getElementById("chatMessagesBox");
+  const res = await fetch(`${BASE_DB}/chats/${threadPhone}/messages.json`);
+  const msgs = (await res.json()) || {};
+  const arr = Object.values(msgs);
+  if (arr.length === 0) {
+    box.innerHTML = "<small style='color:#64748b;text-align:center;margin-top:20px'>Admin ko message bhejne ke liye neeche likhein...</small>";
+    return;
+  }
+  box.innerHTML = arr.map(m => {
+    const isMe = m.senderRole === currentUser.role;
+    const t = new Date(m.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return `<div class="msg ${isMe ? 'msg-me' : 'msg-other'}">
+      ${m.text}
+      <span class="msg-time">${m.senderName} • ${t}</span>
+    </div>`;
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendChatMessage() {
+  const input = document.getElementById("chatInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  const threadPhone = currentUser.role === "admin"
+    ? document.getElementById("adminChatUserDropdown").value
+    : currentUser.phone;
+  if (!threadPhone) return;
+
+  if (currentUser.role !== "admin") {
+    await fetch(`${BASE_DB}/chats/${threadPhone}/meta.json`, {
+      method: "PUT",
+      body: JSON.stringify({ name: currentUser.name, role: currentUser.role })
+    });
+  }
+
+  await fetch(`${BASE_DB}/chats/${threadPhone}/messages.json`, {
+    method: "POST",
+    body: JSON.stringify({
+      text,
+      senderName: currentUser.name,
+      senderRole: currentUser.role,
+      time: Date.now()
+    })
+  });
+
+  input.value = "";
+  renderChatMessages(threadPhone);
+}
 </script>
 </body>
 </html>
