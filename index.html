@@ -3,8 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#155EEF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Kusmara Express - Local Delivery</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+// Auto-generate PWA Manifest & App Icon inside single HTML file
+(function() {
+  const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#155EEF"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="220" fill="#ffffff">KE</text></svg>`;
+  const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
+  const manifest = {
+    name: "Kusmara Express",
+    short_name: "KusmaraExp",
+    start_url: location.href,
+    display: "standalone",
+    background_color: "#f1f5f9",
+    theme_color: "#155EEF",
+    icons: [
+      { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+      { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+    ]
+  };
+  const link = document.createElement("link");
+  link.rel = "manifest";
+  link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+  document.head.appendChild(link);
+})();
+</script>
 <style>
 *{box-sizing:border-box;font-family:Inter,sans-serif;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#f1f5f9;padding-bottom:80px;color:#0f172a}
@@ -43,6 +69,7 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
 .pill{padding:7px 14px;border-radius:20px;border:1px solid #cbd5e1;background:white;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
 .pill.active{background:#155EEF;color:white;border-color:#155EEF}
 .copy-chip{background:#e2e8f0;border:none;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;margin-left:6px}
+.install-banner{background:linear-gradient(90deg,#155EEF,#1d4ed8);color:white;padding:10px 14px;margin:10px 12px 0;border-radius:14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
 </style>
 </head>
 <body>
@@ -52,8 +79,14 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
   <div id="topRoleBadge" style="font-size:11px;color:#16a34a;font-weight:800">● Live</div>
 </div>
 
+<!-- INSTALL APP BANNER -->
+<div id="installBanner" class="install-banner hidden">
+  <span>📲 Kusmara Express App Install Karein</span>
+  <button onclick="triggerPwaInstall()" style="background:white;color:#155EEF;border:none;padding:7px 14px;border-radius:10px;font-weight:800;cursor:pointer">Install</button>
+</div>
+
 <!-- ================= LOGIN / REGISTER ================= -->
-<div id="loginSection" class="card" style="margin-top:16px">
+<div id="loginSection" class="card" style="margin-top:14px">
   <div style="text-align:center;margin-bottom:10px">
     <b style="font-size:22px">Swagat Hai! 🛵</b><br>
     <small style="color:#64748b">Apna Role chunein aur Password se Login karein</small>
@@ -243,6 +276,26 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
 </div>
 
 <script>
+// Register inline Service Worker so Chrome allows native App Install
+let deferredPrompt = null;
+if ("serviceWorker" in navigator) {
+  const swCode = `self.addEventListener('fetch', e => {});`;
+  const swBlob = new Blob([swCode], { type: "application/javascript" });
+  navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+}
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById("installBanner").classList.remove("hidden");
+});
+async function triggerPwaInstall() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === "accepted") document.getElementById("installBanner").classList.add("hidden");
+  deferredPrompt = null;
+}
+
 const BASE_DB = "https://propertyg-469fd-default-rtdb.firebaseio.com/food_app";
 const ADMIN_NUM = "7037338540";
 const ADMIN_PASS = "propertyG@0420";
@@ -273,7 +326,6 @@ function copyText(txt) {
   alert("UPI ID Copy Ho Gayi: " + txt);
 }
 
-// APK WebView + Browser compatible UPI launcher
 function launchUpiIntent(upiId, payeeName, amount, note) {
   const isAndroid = /Android/i.test(navigator.userAgent);
   const cleanName = encodeURIComponent(payeeName || "KusmaraExpress");
@@ -452,7 +504,6 @@ function logout() {
   location.reload();
 }
 
-// ========== IMAGE COMPRESSOR ==========
 function compressImage(file) {
   return new Promise(res => {
     const img = new Image();
@@ -650,9 +701,7 @@ function calculateOrderBreakdown() {
     distKm = parseFloat(document.getElementById("manualDistSelect").value);
   }
 
-  // Rule: > 2 km = ₹50, else ₹30
   const deliveryCharge = distKm > 2 ? 50 : 30;
-  // Rule: Admin 20% commission on (Shop amount + Delivery charge)
   const adminComm = Math.round((itemTotal + deliveryCharge) * 0.20);
   const grandTotal = itemTotal + deliveryCharge + adminComm;
   currentGrandTotal = grandTotal;
