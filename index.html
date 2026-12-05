@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Kusmara Express - Local Delivery</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:Inter,sans-serif}
-body{margin:0;background:#f1f5f9;padding-bottom:78px;color:#0f172a}
+*{box-sizing:border-box;font-family:Inter,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f1f5f9;padding-bottom:80px;color:#0f172a}
 .header{background:white;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px #0000000a}
 .logo{color:#155EEF;font-weight:800;font-size:23px;line-height:1}
 .logo span{font-weight:600;font-size:11px;color:#64748b;display:block;margin-top:2px}
@@ -33,7 +34,7 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
 .nav-item.active{color:#155EEF;font-weight:800}
 .bill-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin:10px 0;font-size:13px}
 .bill-line{display:flex;justify-content:space-between;margin:5px 0}
-.chat-box{height:56vh;overflow-y:auto;padding:10px;background:#f8fafc;border-radius:14px;border:1px solid #e2e8f0;display:flex;flex-direction:column;gap:8px}
+.chat-box{height:54vh;overflow-y:auto;padding:10px;background:#f8fafc;border-radius:14px;border:1px solid #e2e8f0;display:flex;flex-direction:column;gap:8px}
 .msg{max-width:80%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.4;word-wrap:break-word}
 .msg-me{align-self:flex-end;background:#155EEF;color:white;border-bottom-right-radius:4px}
 .msg-other{align-self:flex-start;background:white;border:1px solid #e2e8f0;color:#0f172a;border-bottom-left-radius:4px}
@@ -41,6 +42,7 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
 .pill-tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 12px 2px}
 .pill{padding:7px 14px;border-radius:20px;border:1px solid #cbd5e1;background:white;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
 .pill.active{background:#155EEF;color:white;border-color:#155EEF}
+.copy-chip{background:#e2e8f0;border:none;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;margin-left:6px}
 </style>
 </head>
 <body>
@@ -129,11 +131,12 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
       <div class="bill-box" id="billSummaryBox"></div>
 
       <div style="background:#eff6ff;border:1px dashed #155EEF;padding:12px;border-radius:12px;text-align:center;margin:10px 0">
-        <div style="font-size:12px;color:#334155;font-weight:700">Payment UPI ID: <span style="color:#155EEF">7251968540@ybl</span></div>
-        <a id="upiPayLink" href="#" style="text-decoration:none;display:block;margin-top:8px">
-          <button type="button" class="btn btn-green">💳 UPI App se Pay Karein (₹<span id="payBtnAmt">0</span>)</button>
-        </a>
-        <small style="font-size:11px;color:#64748b;display:block;margin-top:5px">Payment karne ke baad neeche UTR / Transaction ID dalein</small>
+        <div style="font-size:12px;color:#334155;font-weight:700">
+          UPI ID: <span style="color:#155EEF" id="adminUpiText">7251968540@ybl</span>
+          <button type="button" class="copy-chip" onclick="copyText('7251968540@ybl')">Copy</button>
+        </div>
+        <button type="button" class="btn btn-green" style="margin-top:8px" onclick="openUpiPayment()">💳 UPI App se Pay Karein (₹<span id="payBtnAmt">0</span>)</button>
+        <small style="font-size:11px;color:#64748b;display:block;margin-top:5px">Pay karne ke baad neeche UTR / Ref Number dalein</small>
       </div>
 
       <input id="paymentUtr" placeholder="12-digit UPI UTR / Ref Number (ya COD likhein)">
@@ -192,7 +195,7 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
   <div id="adminSubContent"></div>
 </div>
 
-<!-- ================= ORDERS TAB (Customer / Shopkeeper) ================= -->
+<!-- ================= ORDERS TAB ================= -->
 <div id="ordersSection" class="hidden">
   <div style="padding:10px 16px 0;font-weight:800;font-size:16px">📦 Orders History & Live Tracking</div>
   <div id="ordersListArea"></div>
@@ -202,7 +205,6 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
 <div id="chatSection" class="hidden">
   <div class="card">
     <h3 id="chatHeaderTitle" style="margin:0 0 8px">💬 Admin se Direct Baat Karein</h3>
-    <!-- Admin user selector -->
     <div id="adminChatSelector" class="hidden" style="margin-bottom:10px">
       <select id="adminChatUserDropdown" onchange="loadAdminSelectedChat()"></select>
     </div>
@@ -252,13 +254,12 @@ let shopTempLat = null, shopTempLng = null;
 let custLat = null, custLng = null;
 let itemImgBase64 = "";
 let allShops = {};
-let allOrders = {};
 let activeShopId = null;
-let cart = {}; // { itemId: { name, price, qty } }
+let cart = {};
 let adminSubTab = "orders";
 let gpsWatchId = null;
+let currentGrandTotal = 0;
 
-// ========== INIT ==========
 window.onload = () => {
   const saved = JSON.parse(localStorage.getItem("ke_user") || "null");
   if (saved) {
@@ -266,6 +267,29 @@ window.onload = () => {
     enterApp();
   }
 };
+
+function copyText(txt) {
+  navigator.clipboard?.writeText(txt);
+  alert("UPI ID Copy Ho Gayi: " + txt);
+}
+
+// APK WebView + Browser compatible UPI launcher
+function launchUpiIntent(upiId, payeeName, amount, note) {
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const cleanName = encodeURIComponent(payeeName || "KusmaraExpress");
+  const cleanNote = encodeURIComponent(note || "OrderPayment");
+  if (isAndroid) {
+    window.location.href = `intent://pay?pa=${upiId}&pn=${cleanName}&am=${amount}&cu=INR&tn=${cleanNote}#Intent;scheme=upi;end`;
+  } else {
+    window.location.href = `upi://pay?pa=${upiId}&pn=${cleanName}&am=${amount}&cu=INR&tn=${cleanNote}`;
+  }
+}
+
+function openUpiPayment() {
+  if (currentGrandTotal <= 0) return;
+  const shopName = allShops[activeShopId]?.shopTitle || "KusmaraExpress";
+  launchUpiIntent(ADMIN_UPI, "Kusmara Express", currentGrandTotal, "Order_" + shopName);
+}
 
 function selectRole(role) {
   selectedRole = role;
@@ -280,6 +304,7 @@ function selectRole(role) {
 function captureShopGPS() {
   const btn = document.getElementById("shopGpsBtn");
   btn.innerText = "Location le rahe hain...";
+  if (!navigator.geolocation) return alert("Aapke device mein GPS support nahi hai");
   navigator.geolocation.getCurrentPosition(pos => {
     shopTempLat = pos.coords.latitude;
     shopTempLng = pos.coords.longitude;
@@ -287,8 +312,8 @@ function captureShopGPS() {
     document.getElementById("shopGpsText").innerText = `GPS: ${shopTempLat.toFixed(4)}, ${shopTempLng.toFixed(4)}`;
   }, () => {
     btn.innerText = "📍 Dukaan ki GPS Location Set Karein";
-    alert("Location permission allow karein taaki 2km distance sahi se calculate ho sake.");
-  }, { enableHighAccuracy: true });
+    alert("Phone ki Location (GPS) ON karein aur permission allow karein.");
+  }, { enableHighAccuracy: true, timeout: 10000 });
 }
 
 // ========== AUTH (NO OTP - PASSWORD ONLY) ==========
@@ -300,7 +325,6 @@ async function handleAuth() {
   if (!/^\d{10}$/.test(phone)) return alert("10 digit ka sahi Mobile Number dalein");
   if (pass.length < 4) return alert("Kam se kam 4 digit/letter ka Password dalein");
 
-  // Admin Login
   if (selectedRole === "admin") {
     if (phone !== ADMIN_NUM || pass !== ADMIN_PASS) return alert("Admin Mobile ya Password galat hai!");
     currentUser = { phone: ADMIN_NUM, name: "Admin (Owner)", role: "admin", upi: ADMIN_UPI };
@@ -309,7 +333,6 @@ async function handleAuth() {
     return;
   }
 
-  // Check existing user in Firebase
   const res = await fetch(`${BASE_DB}/users/${selectedRole}_${phone}.json`);
   const existing = await res.json();
 
@@ -328,7 +351,7 @@ async function handleAuth() {
       newUser.shopTitle = sTitle;
       newUser.shopCat = sCat;
       newUser.upi = sUpi;
-      newUser.lat = shopTempLat || 27.1450; // Default Kusmara coords fallback
+      newUser.lat = shopTempLat || 27.1450;
       newUser.lng = shopTempLng || 79.1850;
       await fetch(`${BASE_DB}/shops/${phone}.json`, {
         method: "PATCH",
@@ -424,7 +447,7 @@ async function updateMyUpi() {
 }
 
 function logout() {
-  if (gpsWatchId) navigator.geolocation.clearWatch(gpsWatchId);
+  if (gpsWatchId) clearInterval(gpsWatchId);
   localStorage.removeItem("ke_user");
   location.reload();
 }
@@ -587,6 +610,11 @@ function updateCart(itemId, delta) {
 function captureCustGPS() {
   const statusEl = document.getElementById("custGpsStatus");
   statusEl.innerText = "GPS Location pakad rahe hain...";
+  if (!navigator.geolocation) {
+    document.getElementById("manualDistBox").classList.remove("hidden");
+    recalcBill();
+    return;
+  }
   navigator.geolocation.getCurrentPosition(pos => {
     custLat = pos.coords.latitude;
     custLng = pos.coords.longitude;
@@ -596,10 +624,9 @@ function captureCustGPS() {
     statusEl.innerText = "⚠️ GPS band hai — Neeche se doori chunein:";
     document.getElementById("manualDistBox").classList.remove("hidden");
     recalcBill();
-  }, { enableHighAccuracy: true });
+  }, { enableHighAccuracy: true, timeout: 10000 });
 }
 
-// Haversine formula to calculate KM distance
 function getDistanceKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
   const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -628,6 +655,7 @@ function calculateOrderBreakdown() {
   // Rule: Admin 20% commission on (Shop amount + Delivery charge)
   const adminComm = Math.round((itemTotal + deliveryCharge) * 0.20);
   const grandTotal = itemTotal + deliveryCharge + adminComm;
+  currentGrandTotal = grandTotal;
 
   return { itemTotal, distKm: distKm.toFixed(2), deliveryCharge, adminComm, grandTotal };
 }
@@ -648,15 +676,12 @@ function recalcBill() {
   const b = calculateOrderBreakdown();
   document.getElementById("billSummaryBox").innerHTML = `
     <div class="bill-line"><span>Samaan ka Rate (Shop):</span><b>₹${b.itemTotal}</b></div>
-    <div class="bill-line"><span>Delivery Charge (${b.distKm > 2 ? '> 2km Gaon' : '≤ 2km Shahar'}):</span><b>₹${b.deliveryCharge}</b></div>
+    <div class="bill-line"><span>Delivery Charge (${parseFloat(b.distKm) > 2 ? '> 2km Gaon' : '≤ 2km Shahar'}):</span><b>₹${b.deliveryCharge}</b></div>
     <div class="bill-line"><span>Platform & Service Fee (20%):</span><b>₹${b.adminComm}</b></div>
     <hr style="border:none;border-top:1px solid #cbd5e1;margin:6px 0">
     <div class="bill-line" style="font-size:16px;color:#155EEF"><b>Total Pay Karna Hai:</b><b>₹${b.grandTotal}</b></div>
   `;
-
   document.getElementById("payBtnAmt").innerText = b.grandTotal;
-  const shopName = encodeURIComponent(allShops[activeShopId].shopTitle);
-  document.getElementById("upiPayLink").href = `upi://pay?pa=${ADMIN_UPI}&pn=KusmaraExpress&am=${b.grandTotal}&cu=INR&tn=Order_${shopName}`;
 }
 
 async function placeCustomerOrder() {
@@ -685,7 +710,7 @@ async function placeCustomerOrder() {
     grandTotal: b.grandTotal,
     distKm: b.distKm,
     utr,
-    status: "Pending", // Pending -> Accepted -> Picked -> Delivered
+    status: "Pending",
     riderName: "",
     riderPhone: "",
     riderUpi: "",
@@ -782,7 +807,7 @@ function startLiveDelivery(orderId) {
   };
   updatePos();
   if (gpsWatchId) clearInterval(gpsWatchId);
-  gpsWatchId = setInterval(updatePos, 10000); // Har 10 sec mein live location update
+  gpsWatchId = setInterval(updatePos, 10000);
   setTimeout(loadDeliveryOrders, 800);
 }
 
@@ -797,7 +822,7 @@ async function completeDelivery(orderId) {
   loadDeliveryOrders();
 }
 
-// ========== ORDERS VIEW (Customer & Shopkeeper) ==========
+// ========== ORDERS VIEW ==========
 async function loadUserOrders() {
   const area = document.getElementById("ordersListArea");
   area.innerHTML = "<div class='card' style='text-align:center;color:#64748b'>Orders load ho rahe hain...</div>";
@@ -837,7 +862,7 @@ async function loadUserOrders() {
   });
 }
 
-// ========== ADMIN PANEL (HISAAB, SHOPS, RIDERS) ==========
+// ========== ADMIN PANEL ==========
 async function switchAdminSub(sub) {
   adminSubTab = sub;
   ["orders","shops","riders"].forEach(s => {
@@ -853,9 +878,6 @@ async function switchAdminSub(sub) {
     if (entries.length === 0) { box.innerHTML = "<div class='card'>Koi order nahi hai.</div>"; return; }
     box.innerHTML = "";
     entries.forEach(([id, o]) => {
-      const payShopLink = `upi://pay?pa=${o.shopUpi}&pn=${encodeURIComponent(o.shopTitle)}&am=${o.itemTotal}&cu=INR`;
-      const payRiderLink = o.riderUpi ? `upi://pay?pa=${o.riderUpi}&pn=${encodeURIComponent(o.riderName)}&am=${o.deliveryCharge}&cu=INR` : "";
-
       box.innerHTML += `<div class="card">
         <div style="display:flex;justify-content:space-between">
           <b>${o.shopTitle} → ${o.customerName}</b>
@@ -863,14 +885,14 @@ async function switchAdminSub(sub) {
         </div>
         <small style="color:#64748b">Customer: ${o.customerPhone} • ${o.customerAddress} (${o.distKm} km)</small>
         <div class="bill-box">
-          <div class="bill-line"><span>Customer ne Pay kiya (UTR: ${o.utr}):</span><b>₹${o.grandTotal}</b></div>
+          <div class="bill-line"><span>Customer Paid (UTR: ${o.utr}):</span><b>₹${o.grandTotal}</b></div>
           <div class="bill-line"><span>1. Dukaandar (${o.shopUpi}):</span><b>₹${o.itemTotal}</b></div>
           <div class="bill-line"><span>2. Delivery Man (${o.riderUpi || 'Pending'}):</span><b>₹${o.deliveryCharge}</b></div>
           <div class="bill-line" style="color:#16a34a"><span>3. Aapka 20% Commission:</span><b>₹${o.adminComm}</b></div>
         </div>
         <div style="display:flex;gap:8px">
-          <a href="${payShopLink}" style="flex:1;text-decoration:none"><button class="btn-outline">Pay Shop ₹${o.itemTotal}</button></a>
-          ${payRiderLink ? `<a href="${payRiderLink}" style="flex:1;text-decoration:none"><button class="btn-outline">Pay Rider ₹${o.deliveryCharge}</button></a>` : ''}
+          <button class="btn-outline" onclick="launchUpiIntent('${o.shopUpi}','${o.shopTitle}',${o.itemTotal},'ShopPayout')">Pay Shop ₹${o.itemTotal}</button>
+          ${o.riderUpi ? `<button class="btn-outline" onclick="launchUpiIntent('${o.riderUpi}','${o.riderName}',${o.deliveryCharge},'RiderPayout')">Pay Rider ₹${o.deliveryCharge}</button>` : ''}
         </div>
       </div>`;
     });
