@@ -402,6 +402,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
     </div>
   </div>
   <div style="display:flex;align-items:center;gap:6px">
+    <button type="button" id="backToAdminBtn" class="hidden" onclick="returnToAdminAccount()" style="border:1.5px solid #16A34A;background:#dcfce7;color:#15803d;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer">🛡️ Admin</button>
     <button type="button" onclick="openPermissionModal()" style="border:1px solid #e2e8f0;background:rgba(255,255,255,0.9);border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer">🔔 Alerts</button>
     <div id="topRoleBadge" class="live-pill">● LIVE</div>
   </div>
@@ -1355,6 +1356,7 @@ async function handlePhonePassSubmit() {
 
   if (phone === ADMIN_NUM) {
     if (pass !== ADMIN_PASS) return alert("Galat Admin Password!");
+    localStorage.removeItem("ke_admin_backup");
     currentUser = { phone: ADMIN_NUM, name: "Admin (Aditya Yadav)", role: "admin", upi: ADMIN_UPI };
     localStorage.setItem("ke_user", JSON.stringify(currentUser));
     enterApp();
@@ -1545,6 +1547,40 @@ function enterApp() {
   if (currentUser.role === "shop") startShopOrderListener();
   if (currentUser.role === "delivery") startRiderOrderListener();
   switchTab("home");
+  syncImpersonateBadge();
+}
+
+// ========== ADMIN 1-CLICK OPEN USER ID & BACK TO ADMIN ==========
+function syncImpersonateBadge() {
+  const hasBackup = !!localStorage.getItem("ke_admin_backup");
+  const btn = document.getElementById("backToAdminBtn");
+  if (btn) btn.classList.toggle("hidden", !hasBackup || currentUser?.role === "admin");
+}
+
+async function adminImpersonateUser(userKey) {
+  if (!currentUser || currentUser.role !== "admin") return;
+  const res = await fetch(`${BASE_DB}/users/${userKey}.json`);
+  const targetUser = await res.json();
+  if (!targetUser) return alert("User data nahi mila!");
+
+  localStorage.setItem("ke_admin_backup", JSON.stringify(currentUser));
+  currentUser = targetUser;
+  localStorage.setItem("ke_user", JSON.stringify(currentUser));
+  if (shopPollInterval) clearInterval(shopPollInterval);
+  if (riderPollInterval) clearInterval(riderPollInterval);
+  enterApp();
+}
+
+function returnToAdminAccount() {
+  const backup = JSON.parse(localStorage.getItem("ke_admin_backup") || "null");
+  if (!backup) return;
+  currentUser = backup;
+  localStorage.setItem("ke_user", JSON.stringify(currentUser));
+  localStorage.removeItem("ke_admin_backup");
+  if (shopPollInterval) clearInterval(shopPollInterval);
+  if (riderPollInterval) clearInterval(riderPollInterval);
+  adminSubTab = "users";
+  enterApp();
 }
 
 function hideAllViews() {
@@ -1649,6 +1685,7 @@ function logout() {
   if (shopPollInterval) clearInterval(shopPollInterval);
   if (riderPollInterval) clearInterval(riderPollInterval);
   localStorage.removeItem("ke_user");
+  localStorage.removeItem("ke_admin_backup");
   location.reload();
 }
 
@@ -2689,12 +2726,15 @@ async function switchAdminSub(sub) {
     const res = await fetch(`${BASE_DB}/users.json`);
     const users = (await res.json()) || {};
     box.innerHTML = Object.entries(users).map(([key, u]) => `
-      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
-        <div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div style="flex:1">
           <b>${u.name}</b> <span class="badge">${u.role}</span><br>
           <small>Mobile: ${u.phone} • Pass: <b>${u.pass}</b>${u.gmail ? ' • Gmail: ' + u.gmail : ''}</small>
         </div>
-        <button onclick="adminResetUserPass('${key}')" style="background:var(--sw-orange-light);color:var(--sw-orange-dark);border:1px solid var(--sw-orange);padding:7px 10px;border-radius:10px;font-weight:800;font-size:11px;cursor:pointer">Set Pass</button>
+        <div style="display:flex;gap:6px">
+          <button onclick="adminImpersonateUser('${key}')" style="background:#dcfce7;color:#15803d;border:1px solid #16A34A;padding:7px 10px;border-radius:10px;font-weight:800;font-size:11px;cursor:pointer">Open ID</button>
+          <button onclick="adminResetUserPass('${key}')" style="background:var(--sw-orange-light);color:var(--sw-orange-dark);border:1px solid var(--sw-orange);padding:7px 10px;border-radius:10px;font-weight:800;font-size:11px;cursor:pointer">Set Pass</button>
+        </div>
       </div>
     `).join("") || "<div class='card'>Abhi koi user nahi hai.</div>";
   }
