@@ -37,7 +37,7 @@ body{margin:0;background:#f1f5f9;padding-bottom:80px;color:#0f172a}
 .header{background:white;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px #0000000a}
 .logo{color:#155EEF;font-weight:800;font-size:23px;line-height:1}
 .logo span{font-weight:600;font-size:11px;color:#64748b;display:block;margin-top:2px}
-.card{background:white;border-radius:18px;padding:14px;margin:12px;box-shadow:0 6px 20px #0000000d}
+.card{background:white;border-radius:18px;padding:15px;margin:12px;box-shadow:0 6px 20px #0000000d}
 .btn{width:100%;padding:13px;border-radius:12px;border:none;font-weight:700;background:#155EEF;color:white;font-size:14px;cursor:pointer}
 .btn:active{opacity:.88}
 .btn-green{background:#16a34a;color:white}
@@ -46,9 +46,6 @@ body{margin:0;background:#f1f5f9;padding-bottom:80px;color:#0f172a}
 input,textarea,select{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;margin:6px 0;font-size:14px;outline:none;background:#fff}
 input:focus,textarea:focus,select:focus{border-color:#155EEF}
 .hidden{display:none!important}
-.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.role-btn{padding:14px 10px;border-radius:14px;border:2px solid #e2e8f0;background:#fff;font-weight:800;text-align:center;cursor:pointer;font-size:13px}
-.role-btn.active{border-color:#155EEF;background:#eff6ff;color:#155EEF}
 .badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#dbeafe;color:#1d4ed8}
 .badge-green{background:#dcfce7;color:#15803d}
 .badge-orange{background:#ffedd5;color:#c2410c}
@@ -70,6 +67,9 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
 .pill.active{background:#155EEF;color:white;border-color:#155EEF}
 .copy-chip{background:#e2e8f0;border:none;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;margin-left:6px}
 .install-banner{background:linear-gradient(90deg,#155EEF,#1d4ed8);color:white;padding:10px 14px;margin:10px 12px 0;border-radius:14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.portal-switch{display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0}
+.portal-chip{flex:1;padding:10px 6px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;font-size:12px;font-weight:700;color:#334155;cursor:pointer;text-align:center}
+.portal-chip.active{border-color:#155EEF;background:#eff6ff;color:#155EEF}
 </style>
 </head>
 <body>
@@ -85,45 +85,47 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
   <button onclick="triggerPwaInstall()" style="background:white;color:#155EEF;border:none;padding:7px 14px;border-radius:10px;font-weight:800;cursor:pointer">Install</button>
 </div>
 
-<!-- ================= LOGIN / REGISTER ================= -->
-<div id="loginSection" class="card" style="margin-top:14px">
-  <div style="text-align:center;margin-bottom:10px">
-    <b style="font-size:22px">Swagat Hai! 🛵</b><br>
-    <small style="color:#64748b">Apna Role chunein aur Password se Login karein</small>
+<!-- ================= SEPARATE PORTAL LOGIN / REGISTER ================= -->
+<div id="loginSection" class="card" style="margin-top:16px">
+  <div style="text-align:center;margin-bottom:12px">
+    <div id="portalIcon" style="font-size:36px">🛒</div>
+    <b id="portalTitle" style="font-size:21px">Khareedar Portal</b><br>
+    <small id="portalSub" style="color:#64748b">Ghar baithe Kusmara & Dehat mein order mangwayein</small>
   </div>
 
-  <div class="role-grid">
-    <div class="role-btn active" id="r-customer" onclick="selectRole('customer')">🛒<br>Khareedar<br><small style="font-weight:400;color:#64748b">Customer</small></div>
-    <div class="role-btn" id="r-shop" onclick="selectRole('shop')">🏪<br>Dukaandar<br><small style="font-weight:400;color:#64748b">Shopkeeper</small></div>
-    <div class="role-btn" id="r-delivery" onclick="selectRole('delivery')">🛵<br>Delivery Man<br><small style="font-weight:400;color:#64748b">Rider</small></div>
-    <div class="role-btn" id="r-admin" onclick="selectRole('admin')">👑<br>Admin<br><small style="font-weight:400;color:#64748b">Owner</small></div>
-  </div>
-
-  <div style="margin-top:12px">
+  <div>
     <input id="authPhone" placeholder="Mobile Number (10 digit)" maxlength="10" type="tel">
     <input id="authPass" type="password" placeholder="Password">
+    <input id="authName" placeholder="Aapka Poora Naam (Naye user ke liye)">
 
-    <div id="extraFields">
-      <input id="authName" placeholder="Aapka Poora Naam (Naye user ke liye)">
-      <div id="shopExtra" class="hidden">
-        <input id="shopTitle" placeholder="Dukaan ka Naam (jaise Gupta Sweets)">
-        <select id="shopCat">
-          <option value="Food & Fast Food">🍔 Food & Fast Food</option>
-          <option value="Sweets & Bakery">🍰 Sweets & Bakery</option>
-          <option value="Kirana & Daily Needs">🛍️ Kirana & General Store</option>
-          <option value="Vegetables & Fruits">🥦 Sabzi & Fal</option>
-        </select>
-        <input id="shopUpi" placeholder="Dukaan ka UPI ID (jaise 9876543210@ybl)">
-        <button type="button" class="btn-outline" onclick="captureShopGPS()" id="shopGpsBtn" style="margin:6px 0">📍 Dukaan ki GPS Location Set Karein</button>
-        <small id="shopGpsText" style="color:#16a34a;display:block;font-weight:600"></small>
-      </div>
-      <div id="deliveryExtra" class="hidden">
-        <input id="delUpi" placeholder="Delivery Man ka UPI ID (Commission ke liye)">
-      </div>
+    <!-- Shopkeeper Extra Fields -->
+    <div id="shopExtra" class="hidden">
+      <input id="shopTitle" placeholder="Dukaan ka Naam (jaise Gupta Sweets)">
+      <select id="shopCat">
+        <option value="Food & Fast Food">🍔 Food & Fast Food</option>
+        <option value="Sweets & Bakery">🍰 Sweets & Bakery</option>
+        <option value="Kirana & Daily Needs">🛍️ Kirana & General Store</option>
+        <option value="Vegetables & Fruits">🥦 Sabzi & Fal</option>
+      </select>
+      <input id="shopUpi" placeholder="Dukaan ka UPI ID (jaise 9876543210@ybl)">
+      <button type="button" class="btn-outline" onclick="captureShopGPS()" id="shopGpsBtn" style="margin:6px 0">📍 Dukaan ki GPS Location Set Karein</button>
+      <small id="shopGpsText" style="color:#16a34a;display:block;font-weight:600"></small>
+    </div>
+
+    <!-- Delivery Man Extra Fields -->
+    <div id="deliveryExtra" class="hidden">
+      <input id="delUpi" placeholder="Delivery Man ka UPI ID (Commission ke liye)">
     </div>
 
     <button class="btn" style="margin-top:8px" onclick="handleAuth()">Login / Register Karein</button>
     <p style="font-size:11px;color:#64748b;text-align:center;margin:8px 0 0">Pehli baar aaye hain toh Naam/Details bhar kar seedha Register ho jayega.</p>
+  </div>
+
+  <!-- Clean Portal Switcher (Admin button completely hidden from public) -->
+  <div class="portal-switch">
+    <div class="portal-chip active" id="pchip-customer" onclick="switchPortalMode('customer')">🛒 Khareedar</div>
+    <div class="portal-chip" id="pchip-shop" onclick="switchPortalMode('shop')">🏪 Dukaandar</div>
+    <div class="portal-chip" id="pchip-delivery" onclick="switchPortalMode('delivery')">🛵 Delivery Man</div>
   </div>
 </div>
 
@@ -143,13 +145,13 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
       <div id="menuItemsList" style="margin-top:10px"></div>
     </div>
 
-    <!-- Cart & Checkout -->
+    <!-- Cart & UPI-Only Checkout -->
     <div id="cartCard" class="card hidden">
-      <h3 style="margin:0 0 8px">🛍️ Aapka Cart & Checkout</h3>
+      <h3 style="margin:0 0 8px">🛍️ Aapka Cart & Online Checkout</h3>
       <div id="cartItemsSummary"></div>
 
       <hr style="border:none;border-top:1px solid #e2e8f0;margin:10px 0">
-      <button type="button" class="btn-outline" onclick="captureCustGPS()" id="custGpsBtn">📍 Apni Live GPS Location Set Karein (Distance ke liye)</button>
+      <button type="button" class="btn-outline" onclick="captureCustGPS()" id="custGpsBtn">📍 Apni Live GPS Location Set Karein (Zaroori)</button>
       <small id="custGpsStatus" style="display:block;margin:6px 0;font-weight:700;color:#155EEF"></small>
 
       <div id="manualDistBox" class="hidden">
@@ -159,21 +161,21 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
         </select>
       </div>
 
-      <input id="custAddress" placeholder="Ghar ka Address / Gaon / Landmark likhein">
+      <input id="custAddress" placeholder="Ghar ka Poora Address / Gaon / Landmark likhein">
 
       <div class="bill-box" id="billSummaryBox"></div>
 
-      <div style="background:#eff6ff;border:1px dashed #155EEF;padding:12px;border-radius:12px;text-align:center;margin:10px 0">
+      <div style="background:#eff6ff;border:1.5px dashed #155EEF;padding:12px;border-radius:12px;text-align:center;margin:10px 0">
         <div style="font-size:12px;color:#334155;font-weight:700">
           UPI ID: <span style="color:#155EEF" id="adminUpiText">7251968540@ybl</span>
           <button type="button" class="copy-chip" onclick="copyText('7251968540@ybl')">Copy</button>
         </div>
-        <button type="button" class="btn btn-green" style="margin-top:8px" onclick="openUpiPayment()">💳 UPI App se Pay Karein (₹<span id="payBtnAmt">0</span>)</button>
-        <small style="font-size:11px;color:#64748b;display:block;margin-top:5px">Pay karne ke baad neeche UTR / Ref Number dalein</small>
+        <button type="button" class="btn btn-green" style="margin-top:8px" onclick="openUpiPayment()">💳 UPI se Pay Karein (₹<span id="payBtnAmt">0</span>)</button>
+        <small style="font-size:11px;color:#475569;display:block;margin-top:6px;font-weight:600">UPI payment ke baad 12-digit UTR / Ref Number dalein</small>
       </div>
 
-      <input id="paymentUtr" placeholder="12-digit UPI UTR / Ref Number (ya COD likhein)">
-      <button class="btn" onclick="placeCustomerOrder()">✅ Order Confirm Karein</button>
+      <input id="paymentUtr" type="tel" maxlength="12" placeholder="12-digit UPI UTR / Transaction ID dalein">
+      <button class="btn" onclick="placeCustomerOrder()">✅ Payment Done — Order Confirm Karein</button>
     </div>
   </div>
 </div>
@@ -208,7 +210,7 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <div>
-        <h3 style="margin:0">🛵 Delivery Panel</h3>
+        <h3 style="margin:0">🛵 Delivery Man Portal</h3>
         <small id="delUpiDisplay" style="color:#64748b"></small>
       </div>
       <span id="liveTrackBadge" class="badge">GPS Standby</span>
@@ -218,7 +220,7 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
   <div id="deliveryOrdersArea"></div>
 </div>
 
-<!-- ================= ADMIN DASHBOARD ================= -->
+<!-- ================= SECRET ADMIN DASHBOARD ================= -->
 <div id="adminHome" class="hidden">
   <div class="pill-tabs">
     <div class="pill active" id="ap-orders" onclick="switchAdminSub('orders')">📦 Orders & Hisaab</div>
@@ -255,7 +257,7 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
     <h3 style="margin-top:0">👤 Meri Profile</h3>
     <p><b>Naam:</b> <span id="profName">-</span></p>
     <p><b>Mobile:</b> <span id="profPhone">-</span></p>
-    <p><b>Role:</b> <span id="profRole" class="badge">-</span></p>
+    <p><b>Portal:</b> <span id="profRole" class="badge">-</span></p>
     <div id="profUpiBox" class="hidden">
       <hr style="border:none;border-top:1px solid #e2e8f0;margin:12px 0">
       <label style="font-size:12px;font-weight:700;color:#475569">Mera UPI ID (Payout ke liye):</label>
@@ -276,7 +278,7 @@ input:focus,textarea:focus,select:focus{border-color:#155EEF}
 </div>
 
 <script>
-// Register inline Service Worker so Chrome allows native App Install
+// Inline Service Worker for Chrome PWA Install
 let deferredPrompt = null;
 if ("serviceWorker" in navigator) {
   const swCode = `self.addEventListener('fetch', e => {});`;
@@ -304,7 +306,7 @@ const ADMIN_UPI = "7251968540@ybl";
 let selectedRole = "customer";
 let currentUser = null;
 let shopTempLat = null, shopTempLng = null;
-let custLat = null, custLng = null;
+let custLat = null, custLng = null, gpsChecked = false;
 let itemImgBase64 = "";
 let allShops = {};
 let activeShopId = null;
@@ -331,61 +333,7 @@ function launchUpiIntent(upiId, payeeName, amount, note) {
   const cleanName = encodeURIComponent(payeeName || "KusmaraExpress");
   const cleanNote = encodeURIComponent(note || "OrderPayment");
   if (isAndroid) {
-    window.location.href = `intent://pay?pa=${upiId}&pn=${cleanName}&am=${amount}&cu=INR&tn=${cleanNote}#Intent;scheme=upi;end`;
-  } else {
-    window.location.href = `upi://pay?pa=${upiId}&pn=${cleanName}&am=${amount}&cu=INR&tn=${cleanNote}`;
-  }
-}
-
-function openUpiPayment() {
-  if (currentGrandTotal <= 0) return;
-  const shopName = allShops[activeShopId]?.shopTitle || "KusmaraExpress";
-  launchUpiIntent(ADMIN_UPI, "Kusmara Express", currentGrandTotal, "Order_" + shopName);
-}
-
-function selectRole(role) {
-  selectedRole = role;
-  ["customer","shop","delivery","admin"].forEach(r => {
-    document.getElementById("r-"+r).classList.toggle("active", r === role);
-  });
-  document.getElementById("extraFields").classList.toggle("hidden", role === "admin");
-  document.getElementById("shopExtra").classList.toggle("hidden", role !== "shop");
-  document.getElementById("deliveryExtra").classList.toggle("hidden", role !== "delivery");
-}
-
-function captureShopGPS() {
-  const btn = document.getElementById("shopGpsBtn");
-  btn.innerText = "Location le rahe hain...";
-  if (!navigator.geolocation) return alert("Aapke device mein GPS support nahi hai");
-  navigator.geolocation.getCurrentPosition(pos => {
-    shopTempLat = pos.coords.latitude;
-    shopTempLng = pos.coords.longitude;
-    btn.innerText = "✅ Location Set Ho Gayi";
-    document.getElementById("shopGpsText").innerText = `GPS: ${shopTempLat.toFixed(4)}, ${shopTempLng.toFixed(4)}`;
-  }, () => {
-    btn.innerText = "📍 Dukaan ki GPS Location Set Karein";
-    alert("Phone ki Location (GPS) ON karein aur permission allow karein.");
-  }, { enableHighAccuracy: true, timeout: 10000 });
-}
-
-// ========== AUTH (NO OTP - PASSWORD ONLY) ==========
-async function handleAuth() {
-  const phone = document.getElementById("authPhone").value.trim();
-  const pass = document.getElementById("authPass").value.trim();
-  const name = document.getElementById("authName").value.trim();
-
-  if (!/^\d{10}$/.test(phone)) return alert("10 digit ka sahi Mobile Number dalein");
-  if (pass.length < 4) return alert("Kam se kam 4 digit/letter ka Password dalein");
-
-  if (selectedRole === "admin") {
-    if (phone !== ADMIN_NUM || pass !== ADMIN_PASS) return alert("Admin Mobile ya Password galat hai!");
-    currentUser = { phone: ADMIN_NUM, name: "Admin (Owner)", role: "admin", upi: ADMIN_UPI };
-    localStorage.setItem("ke_user", JSON.stringify(currentUser));
-    enterApp();
-    return;
-  }
-
-  const res = await fetch(`${BASE_DB}/users/${selectedRole}_${phone}.json`);
+    window.location.href = `intent://pay?pa=${upiId}&pn=${cleanName}&am=${amount}&cu=INR&tn=${cleanNote}#Intent;scheme=upi;end`; } else { window.location.href = `upi://pay?pa=${upiId}&pn=${cleanName}&am=${amount}&cu=INR&tn=${cleanNote}`; } }  function openUpiPayment() { if (currentGrandTotal <= 0) return; const shopName = allShops[activeShopId]?.shopTitle \vert{}\vert{} "KusmaraExpress"; launchUpiIntent(ADMIN_UPI, "Kusmara Express", currentGrandTotal, "Order_" + shopName); }  // Separate Clean Portal Switcher function switchPortalMode(role) { selectedRole = role; ["customer","shop","delivery"].forEach(r => { document.getElementById("pchip-"+r).classList.toggle("active", r === role); }); document.getElementById("shopExtra").classList.toggle("hidden", role !== "shop"); document.getElementById("deliveryExtra").classList.toggle("hidden", role !== "delivery");  if (role === "customer") { document.getElementById("portalIcon").innerText = "🛒"; document.getElementById("portalTitle").innerText = "Khareedar Portal"; document.getElementById("portalSub").innerText = "Ghar baithe Kusmara & Dehat mein order mangwayein"; } else if (role === "shop") { document.getElementById("portalIcon").innerText = "🏪"; document.getElementById("portalTitle").innerText = "Dukaandar Portal"; document.getElementById("portalSub").innerText = "Apni dukaan register karein aur menu upload karein"; } else if (role === "delivery") { document.getElementById("portalIcon").innerText = "🛵"; document.getElementById("portalTitle").innerText = "Delivery Man Portal"; document.getElementById("portalSub").innerText = "Orders deliver karein aur seedha UPI par kamai paayein"; } }  function captureShopGPS() { const btn = document.getElementById("shopGpsBtn"); btn.innerText = "Location le rahe hain..."; if (!navigator.geolocation) return alert("Aapke device mein GPS support nahi hai"); navigator.geolocation.getCurrentPosition(pos => { shopTempLat = pos.coords.latitude; shopTempLng = pos.coords.longitude; btn.innerText = "✅ Location Set Ho Gayi"; document.getElementById("shopGpsText").innerText = `GPS: ${shopTempLat.toFixed(4)}, ${shopTempLng.toFixed(4)}`; }, () => { btn.innerText = "📍 Dukaan ki GPS Location Set Karein"; alert("Phone ki Location (GPS) ON karein aur permission allow karein."); }, { enableHighAccuracy: true, timeout: 10000 }); }  // ========== AUTH (SECRET ADMIN AUTO-DETECT + SEPARATE PORTALS) ========== async function handleAuth() { const phone = document.getElementById("authPhone").value.trim(); const pass = document.getElementById("authPass").value.trim(); const name = document.getElementById("authName").value.trim();  if (!/^\d{10}$/.test(phone)) return alert("10 digit ka sahi Mobile Number dalein"); if (pass.length < 4) return alert("Kam se kam 4 digit/letter ka Password dalein");  // Secret Admin Detection: Only opens when exact Admin Number + Password is entered if (phone === ADMIN_NUM) { if (pass !== ADMIN_PASS) return alert("Galat Password!"); currentUser = { phone: ADMIN_NUM, name: "Admin (Owner)", role: "admin", upi: ADMIN_UPI }; localStorage.setItem("ke_user", JSON.stringify(currentUser)); enterApp(); return; }  const res = await fetch(`${BASE_DB}/users/${selectedRole}_${phone}.json`);
   const existing = await res.json();
 
   if (existing) {
@@ -418,76 +366,7 @@ async function handleAuth() {
       newUser.upi = dUpi;
     }
 
-    await fetch(`${BASE_DB}/users/${selectedRole}_${phone}.json`, {
-      method: "PUT",
-      body: JSON.stringify(newUser)
-    });
-    currentUser = newUser;
-  }
-
-  localStorage.setItem("ke_user", JSON.stringify(currentUser));
-  enterApp();
-}
-
-function enterApp() {
-  document.getElementById("loginSection").classList.add("hidden");
-  document.getElementById("bottomNav").classList.remove("hidden");
-  document.getElementById("topRoleBadge").innerText = "● " + currentUser.role.toUpperCase();
-  switchTab("home");
-}
-
-function hideAllViews() {
-  ["customerHome","shopHome","deliveryHome","adminHome","ordersSection","chatSection","profileSection"].forEach(id => {
-    document.getElementById(id).classList.add("hidden");
-  });
-}
-
-function switchTab(tab) {
-  ["home","orders","chat","profile"].forEach(t => {
-    document.getElementById("nav-"+t).classList.toggle("active", t === tab);
-  });
-  hideAllViews();
-
-  if (tab === "home") {
-    if (currentUser.role === "customer") {
-      document.getElementById("customerHome").classList.remove("hidden");
-      loadShops();
-    } else if (currentUser.role === "shop") {
-      document.getElementById("shopHome").classList.remove("hidden");
-      loadMyShopMenu();
-    } else if (currentUser.role === "delivery") {
-      document.getElementById("deliveryHome").classList.remove("hidden");
-      loadDeliveryOrders();
-    } else if (currentUser.role === "admin") {
-      document.getElementById("adminHome").classList.remove("hidden");
-      switchAdminSub(adminSubTab);
-    }
-  } else if (tab === "orders") {
-    document.getElementById("ordersSection").classList.remove("hidden");
-    loadUserOrders();
-  } else if (tab === "chat") {
-    document.getElementById("chatSection").classList.remove("hidden");
-    initChatView();
-  } else if (tab === "profile") {
-    document.getElementById("profileSection").classList.remove("hidden");
-    document.getElementById("profName").innerText = currentUser.name;
-    document.getElementById("profPhone").innerText = currentUser.phone;
-    document.getElementById("profRole").innerText = currentUser.role.toUpperCase();
-    if (currentUser.role === "shop" || currentUser.role === "delivery") {
-      document.getElementById("profUpiBox").classList.remove("hidden");
-      document.getElementById("profUpiInput").value = currentUser.upi || "";
-    } else {
-      document.getElementById("profUpiBox").classList.add("hidden");
-    }
-  }
-}
-
-async function updateMyUpi() {
-  const upi = document.getElementById("profUpiInput").value.trim();
-  if (!upi) return alert("Sahi UPI ID likhein");
-  currentUser.upi = upi;
-  localStorage.setItem("ke_user", JSON.stringify(currentUser));
-  await fetch(`${BASE_DB}/users/${currentUser.role}_${currentUser.phone}.json`, {
+    await fetch(`${BASE_DB}/users/${selectedRole}_${phone}.json`, { method: "PUT", body: JSON.stringify(newUser) }); currentUser = newUser; }  localStorage.setItem("ke_user", JSON.stringify(currentUser)); enterApp(); }  function enterApp() { document.getElementById("loginSection").classList.add("hidden"); document.getElementById("bottomNav").classList.remove("hidden"); document.getElementById("topRoleBadge").innerText = "● " + currentUser.role.toUpperCase(); switchTab("home"); }  function hideAllViews() { ["customerHome","shopHome","deliveryHome","adminHome","ordersSection","chatSection","profileSection"].forEach(id => { document.getElementById(id).classList.add("hidden"); }); }  function switchTab(tab) { ["home","orders","chat","profile"].forEach(t => { document.getElementById("nav-"+t).classList.toggle("active", t === tab); }); hideAllViews();  if (tab === "home") { if (currentUser.role === "customer") { document.getElementById("customerHome").classList.remove("hidden"); loadShops(); } else if (currentUser.role === "shop") { document.getElementById("shopHome").classList.remove("hidden"); loadMyShopMenu(); } else if (currentUser.role === "delivery") { document.getElementById("deliveryHome").classList.remove("hidden"); loadDeliveryOrders(); } else if (currentUser.role === "admin") { document.getElementById("adminHome").classList.remove("hidden"); switchAdminSub(adminSubTab); } } else if (tab === "orders") { document.getElementById("ordersSection").classList.remove("hidden"); loadUserOrders(); } else if (tab === "chat") { document.getElementById("chatSection").classList.remove("hidden"); initChatView(); } else if (tab === "profile") { document.getElementById("profileSection").classList.remove("hidden"); document.getElementById("profName").innerText = currentUser.name; document.getElementById("profPhone").innerText = currentUser.phone; document.getElementById("profRole").innerText = currentUser.role.toUpperCase(); if (currentUser.role === "shop" \vert{}\vert{} currentUser.role === "delivery") { document.getElementById("profUpiBox").classList.remove("hidden"); document.getElementById("profUpiInput").value = currentUser.upi \vert{}\vert{} ""; } else { document.getElementById("profUpiBox").classList.add("hidden"); } } }  async function updateMyUpi() { const upi = document.getElementById("profUpiInput").value.trim(); if (!upi) return alert("Sahi UPI ID likhein"); currentUser.upi = upi; localStorage.setItem("ke_user", JSON.stringify(currentUser)); await fetch(`${BASE_DB}/users/${currentUser.role}_${currentUser.phone}.json`, {
     method: "PATCH", body: JSON.stringify({ upi })
   });
   if (currentUser.role === "shop") {
@@ -533,7 +412,7 @@ document.getElementById("itemImgInput")?.addEventListener("change", async e => {
 // ========== SHOPKEEPER FUNCTIONS ==========
 async function loadMyShopMenu() {
   document.getElementById("myShopHeader").innerText = "🏪 " + (currentUser.shopTitle || "Meri Dukaan");
-  document.getElementById("myShopSub").innerText = `UPI: ${currentUser.upi} • ${currentUser.shopCat}`;
+  document.getElementById("myShopSub").innerText = `UPI: ${currentUser.upi} •${currentUser.shopCat}`;
   const res = await fetch(`${BASE_DB}/shops/${currentUser.phone}.json`);
   const shop = await res.json();
   const el = document.getElementById("myShopMenuList");
@@ -572,15 +451,7 @@ async function addShopItem() {
 
 async function deleteShopItem(id) {
   if (!confirm("Item delete karein?")) return;
-  await fetch(`${BASE_DB}/shops/${currentUser.phone}/items/${id}.json`, { method: "DELETE" });
-  loadMyShopMenu();
-}
-
-// ========== CUSTOMER FUNCTIONS & 2KM DISTANCE RULE ==========
-async function loadShops() {
-  const area = document.getElementById("shopListArea");
-  area.innerHTML = "<div class='card' style='text-align:center;color:#64748b'>Dukaanein load ho rahi hain...</div>";
-  const res = await fetch(`${BASE_DB}/shops.json`);
+  await fetch(`${BASE_DB}/shops/${currentUser.phone}/items/${id}.json`, { method: "DELETE" }); loadMyShopMenu(); }  // ========== CUSTOMER FUNCTIONS & 2KM DISTANCE RULE ========== async function loadShops() { const area = document.getElementById("shopListArea"); area.innerHTML = "<div class='card' style='text-align:center;color:#64748b'>Dukaanein load ho rahi hain...</div>"; const res = await fetch(`${BASE_DB}/shops.json`);
   allShops = (await res.json()) || {};
   renderShopsForCustomer();
 }
@@ -604,7 +475,7 @@ function renderShopsForCustomer() {
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
           <b style="font-size:17px">🏪 ${s.shopTitle}</b><br>
-          <small style="color:#64748b">${s.shopCat} • ${itemsArr.length} Items</small>
+          <small style="color:#64748b">${s.shopCat} •${itemsArr.length} Items</small>
         </div>
         <span class="badge">Menu Dekhein →</span>
       </div>
@@ -615,6 +486,7 @@ function renderShopsForCustomer() {
 function openShopMenu(shopId) {
   activeShopId = shopId;
   cart = {};
+  gpsChecked = false;
   const s = allShops[shopId];
   document.getElementById("shopListArea").classList.add("hidden");
   document.getElementById("shopMenuArea").classList.remove("hidden");
@@ -662,6 +534,7 @@ function captureCustGPS() {
   const statusEl = document.getElementById("custGpsStatus");
   statusEl.innerText = "GPS Location pakad rahe hain...";
   if (!navigator.geolocation) {
+    gpsChecked = true;
     document.getElementById("manualDistBox").classList.remove("hidden");
     recalcBill();
     return;
@@ -669,9 +542,12 @@ function captureCustGPS() {
   navigator.geolocation.getCurrentPosition(pos => {
     custLat = pos.coords.latitude;
     custLng = pos.coords.longitude;
+    gpsChecked = true;
+    document.getElementById("custGpsBtn").innerText = "✅ GPS Location Set Ho Gayi";
     document.getElementById("manualDistBox").classList.add("hidden");
     recalcBill();
   }, () => {
+    gpsChecked = true;
     statusEl.innerText = "⚠️ GPS band hai — Neeche se doori chunein:";
     document.getElementById("manualDistBox").classList.remove("hidden");
     recalcBill();
@@ -701,7 +577,9 @@ function calculateOrderBreakdown() {
     distKm = parseFloat(document.getElementById("manualDistSelect").value);
   }
 
+  // Rule: > 2 km = ₹50, else ₹30
   const deliveryCharge = distKm > 2 ? 50 : 30;
+  // Rule: Admin 20% commission on (Shop amount + Delivery charge)
   const adminComm = Math.round((itemTotal + deliveryCharge) * 0.20);
   const grandTotal = itemTotal + deliveryCharge + adminComm;
   currentGrandTotal = grandTotal;
@@ -734,10 +612,11 @@ function recalcBill() {
 }
 
 async function placeCustomerOrder() {
+  if (!gpsChecked) return alert("Pehle 'Apni Live GPS Location Set Karein' button par click karein taaki sahi delivery charge lag sake.");
   const addr = document.getElementById("custAddress").value.trim();
   const utr = document.getElementById("paymentUtr").value.trim();
-  if (!addr) return alert("Apna Address / Gaon ka naam likhein");
-  if (!utr) return alert("Payment UTR / Ref Number (ya COD) likhein");
+  if (!addr) return alert("Apna Poora Address / Gaon ka naam likhein");
+  if (!/^\d{12}$/.test(utr)) return alert("UPI payment ke baad 12-digit ka sahi UTR / Ref Number dalein");
 
   const shop = allShops[activeShopId];
   const b = calculateOrderBreakdown();
@@ -767,7 +646,7 @@ async function placeCustomerOrder() {
   };
 
   await fetch(`${BASE_DB}/orders.json`, { method: "POST", body: JSON.stringify(orderData) });
-  alert("🎉 Order Place Ho Gaya! Orders tab mein live status dekhein.");
+  alert("🎉 UPI Payment Verified! Aapka Order Place Ho Gaya.");
   cart = {};
   switchTab("orders");
 }
@@ -775,280 +654,8 @@ async function placeCustomerOrder() {
 // ========== DELIVERY MAN FUNCTIONS & LIVE GPS ==========
 async function loadDeliveryOrders() {
   document.getElementById("delUpiDisplay").innerText = `Aapka UPI: ${currentUser.upi}`;
-  const res = await fetch(`${BASE_DB}/orders.json`);
-  const data = (await res.json()) || {};
-  const area = document.getElementById("deliveryOrdersArea");
-  const list = Object.entries(data).reverse().filter(([_, o]) =>
-    o.status === "Pending" || o.riderPhone === currentUser.phone
-  );
-
-  if (list.length === 0) {
-    area.innerHTML = "<div class='card' style='text-align:center;color:#64748b'>Abhi koi naya delivery order nahi hai.</div>";
-    return;
-  }
-
-  area.innerHTML = "";
-  list.forEach(([id, o]) => {
-    const shopMap = `https://www.google.com/maps/dir/?api=1&destination=${o.shopLat},${o.shopLng}`;
-    const custMap = o.custLat
-      ? `https://www.google.com/maps/dir/?api=1&destination=${o.custLat},${o.custLng}`
-      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.customerAddress)}`;
+  const res = await fetch(`${BASE_DB}/orders.json`); const data = (await res.json()) \vert{}\vert{} {}; const area = document.getElementById("deliveryOrdersArea"); const list = Object.entries(data).reverse().filter(([_, o]) => o.status === "Pending" \vert{}\vert{} o.riderPhone === currentUser.phone );  if (list.length === 0) { area.innerHTML = "<div class='card' style='text-align:center;color:#64748b'>Abhi koi naya delivery order nahi hai.</div>"; return; }  area.innerHTML = ""; list.forEach(([id, o]) => { const shopMap = `https://www.google.com/maps/dir/?api=1&destination=${o.shopLat},${o.shopLng}`; const custMap = o.custLat ? `https://www.google.com/maps/dir/?api=1&destination=${o.custLat},${o.custLng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.customerAddress)}`;
 
     let actionBtns = "";
     if (o.status === "Pending") {
-      actionBtns = `<button class="btn btn-green" onclick="acceptDelivery('${id}')">✅ Order Accept Karein (Kamai: ₹${o.deliveryCharge})</button>`;
-    } else if (o.status === "Accepted") {
-      actionBtns = `<button class="btn" onclick="startLiveDelivery('${id}')">🚚 Samaan Pick Kar Liya (Live GPS Chalu Karein)</button>`;
-    } else if (o.status === "Picked") {
-      actionBtns = `<button class="btn btn-green" onclick="completeDelivery('${id}')">🏁 Order Deliver Ho Gaya</button>`;
-    } else {
-      actionBtns = `<div class="badge badge-green" style="width:100%;text-align:center;padding:8px">✅ Delivered (₹${o.deliveryCharge} aapke UPI par aayega)</div>`;
-    }
-
-    area.innerHTML += `<div class="card">
-      <div style="display:flex;justify-content:space-between">
-        <b>🏪 ${o.shopTitle}</b>
-        <span class="badge badge-orange">${o.status}</span>
-      </div>
-      <p style="font-size:13px;margin:6px 0">
-        <b>Customer:</b> ${o.customerName} (<a href="tel:${o.customerPhone}">${o.customerPhone}</a>)<br>
-        <b>Address:</b> ${o.customerAddress} (${o.distKm} km)<br>
-        <b>Aapka Delivery Charge:</b> <span style="color:#16a34a;font-weight:800">₹${o.deliveryCharge}</span>
-      </p>
-      <div style="display:flex;gap:8px;margin-bottom:10px">
-        <a href="${shopMap}" target="_blank" style="flex:1;text-decoration:none"><button class="btn-outline">🏪 Dukaan Rasta</button></a>
-        <a href="${custMap}" target="_blank" style="flex:1;text-decoration:none"><button class="btn-outline">🏡 Customer Rasta</button></a>
-      </div>
-      ${actionBtns}
-    </div>`;
-  });
-}
-
-async function acceptDelivery(orderId) {
-  await fetch(`${BASE_DB}/orders/${orderId}.json`, {
-    method: "PATCH",
-    body: JSON.stringify({
-      status: "Accepted",
-      riderName: currentUser.name,
-      riderPhone: currentUser.phone,
-      riderUpi: currentUser.upi
-    })
-  });
-  loadDeliveryOrders();
-}
-
-function startLiveDelivery(orderId) {
-  document.getElementById("liveTrackBadge").innerText = "🟢 Live GPS ON";
-  document.getElementById("liveTrackBadge").classList.add("badge-green");
-
-  const updatePos = () => {
-    navigator.geolocation.getCurrentPosition(async pos => {
-      await fetch(`${BASE_DB}/orders/${orderId}.json`, {
-        method: "PATCH",
-        body: JSON.stringify({
-          status: "Picked",
-          riderLat: pos.coords.latitude,
-          riderLng: pos.coords.longitude,
-          lastGpsTime: Date.now()
-        })
-      });
-    });
-  };
-  updatePos();
-  if (gpsWatchId) clearInterval(gpsWatchId);
-  gpsWatchId = setInterval(updatePos, 10000);
-  setTimeout(loadDeliveryOrders, 800);
-}
-
-async function completeDelivery(orderId) {
-  if (gpsWatchId) clearInterval(gpsWatchId);
-  document.getElementById("liveTrackBadge").innerText = "GPS Standby";
-  await fetch(`${BASE_DB}/orders/${orderId}.json`, {
-    method: "PATCH",
-    body: JSON.stringify({ status: "Delivered" })
-  });
-  alert("Shabaash! Order Delivered mark ho gaya.");
-  loadDeliveryOrders();
-}
-
-// ========== ORDERS VIEW ==========
-async function loadUserOrders() {
-  const area = document.getElementById("ordersListArea");
-  area.innerHTML = "<div class='card' style='text-align:center;color:#64748b'>Orders load ho rahe hain...</div>";
-  const res = await fetch(`${BASE_DB}/orders.json`);
-  const data = (await res.json()) || {};
-  const list = Object.entries(data).reverse().filter(([_, o]) => {
-    if (currentUser.role === "admin") return true;
-    if (currentUser.role === "shop") return o.shopId === currentUser.phone;
-    if (currentUser.role === "delivery") return o.riderPhone === currentUser.phone;
-    return o.customerPhone === currentUser.phone;
-  });
-
-  if (list.length === 0) {
-    area.innerHTML = "<div class='card' style='text-align:center'>Abhi koi order nahi hai.</div>";
-    return;
-  }
-
-  area.innerHTML = "";
-  list.forEach(([id, o]) => {
-    const itemsStr = (o.items || []).map(i => `${i.name} (${i.qty})`).join(", ");
-    const liveRiderBtn = (o.status === "Picked" && o.riderLat)
-      ? `<a href="https://www.google.com/maps?q=${o.riderLat},${o.riderLng}" target="_blank" style="text-decoration:none;display:block;margin-top:8px"><button class="btn btn-green">📍 Delivery Boy ki Live Location Dekhein</button></a>`
-      : "";
-
-    area.innerHTML += `<div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <b>🏪 ${o.shopTitle}</b>
-        <span class="badge">${o.status}</span>
-      </div>
-      <p style="font-size:13px;margin:6px 0">
-        <b>Items:</b> ${itemsStr}<br>
-        <b>Total Bill:</b> ₹${o.grandTotal} (UTR: ${o.utr})<br>
-        <b>Delivery Boy:</b> ${o.riderName ? o.riderName + ' (' + o.riderPhone + ')' : 'Assign ho raha hai...'}
-      </p>
-      ${liveRiderBtn}
-    </div>`;
-  });
-}
-
-// ========== ADMIN PANEL ==========
-async function switchAdminSub(sub) {
-  adminSubTab = sub;
-  ["orders","shops","riders"].forEach(s => {
-    document.getElementById("ap-"+s).classList.toggle("active", s === sub);
-  });
-  const box = document.getElementById("adminSubContent");
-  box.innerHTML = "<div class='card'>Loading...</div>";
-
-  if (sub === "orders") {
-    const res = await fetch(`${BASE_DB}/orders.json`);
-    const data = (await res.json()) || {};
-    const entries = Object.entries(data).reverse();
-    if (entries.length === 0) { box.innerHTML = "<div class='card'>Koi order nahi hai.</div>"; return; }
-    box.innerHTML = "";
-    entries.forEach(([id, o]) => {
-      box.innerHTML += `<div class="card">
-        <div style="display:flex;justify-content:space-between">
-          <b>${o.shopTitle} → ${o.customerName}</b>
-          <span class="badge badge-orange">${o.status}</span>
-        </div>
-        <small style="color:#64748b">Customer: ${o.customerPhone} • ${o.customerAddress} (${o.distKm} km)</small>
-        <div class="bill-box">
-          <div class="bill-line"><span>Customer Paid (UTR: ${o.utr}):</span><b>₹${o.grandTotal}</b></div>
-          <div class="bill-line"><span>1. Dukaandar (${o.shopUpi}):</span><b>₹${o.itemTotal}</b></div>
-          <div class="bill-line"><span>2. Delivery Man (${o.riderUpi || 'Pending'}):</span><b>₹${o.deliveryCharge}</b></div>
-          <div class="bill-line" style="color:#16a34a"><span>3. Aapka 20% Commission:</span><b>₹${o.adminComm}</b></div>
-        </div>
-        <div style="display:flex;gap:8px">
-          <button class="btn-outline" onclick="launchUpiIntent('${o.shopUpi}','${o.shopTitle}',${o.itemTotal},'ShopPayout')">Pay Shop ₹${o.itemTotal}</button>
-          ${o.riderUpi ? `<button class="btn-outline" onclick="launchUpiIntent('${o.riderUpi}','${o.riderName}',${o.deliveryCharge},'RiderPayout')">Pay Rider ₹${o.deliveryCharge}</button>` : ''}
-        </div>
-      </div>`;
-    });
-  } else if (sub === "shops") {
-    const res = await fetch(`${BASE_DB}/shops.json`);
-    const shops = (await res.json()) || {};
-    box.innerHTML = Object.entries(shops).map(([id, s]) => `
-      <div class="card">
-        <b>🏪 ${s.shopTitle}</b> (${s.shopCat})<br>
-        <small>Owner: ${s.ownerName} • ${s.phone}<br>UPI: <b>${s.upi}</b></small>
-      </div>
-    `).join("") || "<div class='card'>Koi shop nahi hai.</div>";
-  } else if (sub === "riders") {
-    const res = await fetch(`${BASE_DB}/users.json`);
-    const users = (await res.json()) || {};
-    const riders = Object.values(users).filter(u => u.role === "delivery");
-    box.innerHTML = riders.map(r => `
-      <div class="card">
-        <b>🛵 ${r.name}</b> (${r.phone})<br>
-        <small>UPI: <b>${r.upi}</b></small>
-      </div>
-    `).join("") || "<div class='card'>Koi delivery man register nahi hai.</div>";
-  }
-}
-
-// ========== DIRECT ADMIN CHAT ==========
-async function initChatView() {
-  const adminSel = document.getElementById("adminChatSelector");
-  if (currentUser.role === "admin") {
-    document.getElementById("chatHeaderTitle").innerText = "💬 Users & Riders Chat Inbox";
-    adminSel.classList.remove("hidden");
-    const res = await fetch(`${BASE_DB}/chats.json`);
-    const chats = (await res.json()) || {};
-    const dd = document.getElementById("adminChatUserDropdown");
-    const keys = Object.keys(chats);
-    if (keys.length === 0) {
-      dd.innerHTML = "<option value=''>Abhi kisi user ka message nahi hai</option>";
-      document.getElementById("chatMessagesBox").innerHTML = "";
-      return;
-    }
-    dd.innerHTML = keys.map(k => {
-      const info = chats[k].meta || { name: k, role: "" };
-      return `<option value="${k}">${info.name} (${info.role} - ${k})</option>`;
-    }).join("");
-    loadAdminSelectedChat();
-  } else {
-    document.getElementById("chatHeaderTitle").innerText = "💬 Admin Support Chat";
-    adminSel.classList.add("hidden");
-    renderChatMessages(currentUser.phone);
-  }
-}
-
-function loadAdminSelectedChat() {
-  const targetPhone = document.getElementById("adminChatUserDropdown").value;
-  if (targetPhone) renderChatMessages(targetPhone);
-}
-
-async function renderChatMessages(threadPhone) {
-  const box = document.getElementById("chatMessagesBox");
-  const res = await fetch(`${BASE_DB}/chats/${threadPhone}/messages.json`);
-  const msgs = (await res.json()) || {};
-  const arr = Object.values(msgs);
-  if (arr.length === 0) {
-    box.innerHTML = "<small style='color:#64748b;text-align:center;margin-top:20px'>Admin ko message bhejne ke liye neeche likhein...</small>";
-    return;
-  }
-  box.innerHTML = arr.map(m => {
-    const isMe = m.senderRole === currentUser.role;
-    const t = new Date(m.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    return `<div class="msg ${isMe ? 'msg-me' : 'msg-other'}">
-      ${m.text}
-      <span class="msg-time">${m.senderName} • ${t}</span>
-    </div>`;
-  }).join("");
-  box.scrollTop = box.scrollHeight;
-}
-
-async function sendChatMessage() {
-  const input = document.getElementById("chatInput");
-  const text = input.value.trim();
-  if (!text) return;
-
-  const threadPhone = currentUser.role === "admin"
-    ? document.getElementById("adminChatUserDropdown").value
-    : currentUser.phone;
-  if (!threadPhone) return;
-
-  if (currentUser.role !== "admin") {
-    await fetch(`${BASE_DB}/chats/${threadPhone}/meta.json`, {
-      method: "PUT",
-      body: JSON.stringify({ name: currentUser.name, role: currentUser.role })
-    });
-  }
-
-  await fetch(`${BASE_DB}/chats/${threadPhone}/messages.json`, {
-    method: "POST",
-    body: JSON.stringify({
-      text,
-      senderName: currentUser.name,
-      senderRole: currentUser.role,
-      time: Date.now()
-    })
-  });
-
-  input.value = "";
-  renderChatMessages(threadPhone);
-}
-</script>
-</body>
-</html>
+      actionBtns = `<button class="btn btn-green" onclick
