@@ -140,7 +140,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange)}
     <small id="portalSub" style="color:var(--sw-gray)">Ghar baithe garam khana aur kirana mangwayein</small>
   </div>
 
-  <div>
+  <!-- Normal Login / Register Box -->
+  <div id="normalAuthBox">
     <input id="authPhone" placeholder="Mobile Number (10 digit)" maxlength="10" type="tel">
     <input id="authPass" type="password" placeholder="Password">
     <input id="authName" placeholder="Aapka Poora Naam (Naye user ke liye)">
@@ -165,7 +166,23 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange)}
     </div>
 
     <button class="btn" style="margin-top:8px" onclick="handleAuth()">CONTINUE →</button>
-    <p style="font-size:11px;color:var(--sw-gray);text-align:center;margin:8px 0 0">Naye user hain toh Naam bhar kar seedha account ban jayega.</p>
+
+    <div style="text-align:center;margin-top:10px">
+      <button type="button" onclick="toggleForgotBox(true)" style="border:none;background:none;color:var(--sw-orange);font-weight:800;font-size:12px;cursor:pointer">🔑 Password Bhool Gaye? (Reset Karein)</button>
+    </div>
+  </div>
+
+  <!-- Forgot Password Box -->
+  <div id="forgotPassBox" class="hidden">
+    <div style="background:var(--sw-orange-light);padding:10px;border-radius:12px;font-size:12px;color:var(--sw-dark);margin-bottom:8px;font-weight:600">
+      Apna <b>Mobile Number</b> aur account wala <b>Poora Naam</b> daal kar naya password set karein:
+    </div>
+    <input id="fpPhone" placeholder="Registered Mobile Number (10 digit)" maxlength="10" type="tel">
+    <input id="fpName" placeholder="Account wala Poora Naam likhein">
+    <input id="fpNewPass" type="password" placeholder="Naya Password banayein (min 4 char)">
+    <button class="btn btn-green" style="margin-top:6px" onclick="resetForgottenPassword()">✅ Naya Password Save Karein</button>
+    <button type="button" onclick="askAdminResetWhatsApp()" class="btn-outline" style="margin-top:8px">💬 Naam Match Nahi Ho Raha? Admin ko Message Karein</button>
+    <button type="button" onclick="toggleForgotBox(false)" style="border:none;background:none;width:100%;color:var(--sw-gray);font-weight:700;margin-top:10px;font-size:12px;cursor:pointer">← Wapas Login par Jayein</button>
   </div>
 
   <!-- Separate Portals (Admin hidden from public) -->
@@ -308,6 +325,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange)}
     <div class="pill active" id="ap-orders" onclick="switchAdminSub('orders')">📦 Orders & Split</div>
     <div class="pill" id="ap-shops" onclick="switchAdminSub('shops')">🏪 Restaurants</div>
     <div class="pill" id="ap-riders" onclick="switchAdminSub('riders')">🛵 Delivery Fleet</div>
+    <div class="pill" id="ap-users" onclick="switchAdminSub('users')">🔑 All Users & Reset</div>
   </div>
   <div id="adminSubContent"></div>
 </div>
@@ -430,6 +448,7 @@ function openUpiPayment() {
 
 function switchPortalMode(role) {
   selectedRole = role;
+  toggleForgotBox(false);
   ["customer","shop","delivery"].forEach(r => {
     document.getElementById("pchip-"+r).classList.toggle("active", r === role);
   });
@@ -449,6 +468,47 @@ function switchPortalMode(role) {
     document.getElementById("portalTitle").innerText = "Delivery Partner Login";
     document.getElementById("portalSub").innerText = "Orders deliver karein aur seedha UPI par kamai paayein";
   }
+}
+
+// ========== FORGOT PASSWORD SYSTEM ==========
+function toggleForgotBox(showForgot) {
+  document.getElementById("normalAuthBox").classList.toggle("hidden", showForgot);
+  document.getElementById("forgotPassBox").classList.toggle("hidden", !showForgot);
+}
+
+async function resetForgottenPassword() {
+  const phone = document.getElementById("fpPhone").value.trim();
+  const name = document.getElementById("fpName").value.trim().toLowerCase();
+  const newPass = document.getElementById("fpNewPass").value.trim();
+
+  if (!/^\d{10}$/.test(phone)) return alert("10 digit ka sahi Mobile Number dalein");
+  if (name.length < 2) return alert("Account banate waqt jo Naam dala tha woh likhein");
+  if (newPass.length < 4) return alert("Kam se kam 4 digit/letter ka naya password dalein");
+
+  const res = await fetch(`${BASE_DB}/users/${selectedRole}_${phone}.json`);
+  const existing = await res.json();
+
+  if (!existing) {
+    return alert(`Is mobile number (${phone}) se ${selectedRole.toUpperCase()} portal mein koi account nahi mila.`);
+  }
+  if ((existing.name || "").trim().toLowerCase() !== name) {
+    return alert("Naam match nahi hua! Sahi naam likhein ya neeche Admin ko message karein.");
+  }
+
+  await fetch(`${BASE_DB}/users/${selectedRole}_${phone}.json`, {
+    method: "PATCH",
+    body: JSON.stringify({ pass: newPass })
+  });
+  alert("✅ Password Badal Gaya Hai! Ab naye password se login karein.");
+  document.getElementById("authPhone").value = phone;
+  document.getElementById("authPass").value = newPass;
+  toggleForgotBox(false);
+}
+
+function askAdminResetWhatsApp() {
+  const ph = document.getElementById("fpPhone").value.trim() || "Unknown";
+  const msg = encodeURIComponent(`Hello Admin, main Kusmara Express (${selectedRole}) ka password bhool gaya hoon. Mera Mobile: ${ph}. Please reset kar dein.`);
+  window.open(`https://wa.me/91${ADMIN_NUM}?text=${msg}`, "_blank");
 }
 
 function captureShopGPS() {
@@ -488,7 +548,7 @@ async function handleAuth() {
   const existing = await res.json();
 
   if (existing) {
-    if (existing.pass !== pass) return alert("Galat Password! Sahi password dalein.");
+    if (existing.pass !== pass) return alert("Galat Password! Bhool gaye hain toh neeche 'Password Bhool Gaye?' par click karein.");
     currentUser = existing;
   } else {
     if (name.length < 2) return alert("Naye account ke liye apna Naam likhein");
@@ -1065,7 +1125,7 @@ async function loadUserOrders() {
 // ========== SECRET ADMIN PANEL ==========
 async function switchAdminSub(sub) {
   adminSubTab = sub;
-  ["orders","shops","riders"].forEach(s => {
+  ["orders","shops","riders","users"].forEach(s => {
     document.getElementById("ap-"+s).classList.toggle("active", s === sub);
   });
   const box = document.getElementById("adminSubContent");
@@ -1115,7 +1175,30 @@ async function switchAdminSub(sub) {
         <small>UPI: <b>${r.upi}</b></small>
       </div>
     `).join("") || "<div class='card'>Koi delivery man register nahi hai.</div>";
+  } else if (sub === "users") {
+    const res = await fetch(`${BASE_DB}/users.json`);
+    const users = (await res.json()) || {};
+    box.innerHTML = Object.entries(users).map(([key, u]) => `
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <b>${u.name}</b> <span class="badge">${u.role}</span><br>
+          <small>Mobile: ${u.phone} • Pass: <b>${u.pass}</b></small>
+        </div>
+        <button onclick="adminResetUserPass('${key}')" style="background:var(--sw-orange-light);color:var(--sw-orange);border:1px solid var(--sw-orange);padding:7px 10px;border-radius:10px;font-weight:800;font-size:11px;cursor:pointer">Reset Pass</button>
+      </div>
+    `).join("") || "<div class='card'>Abhi koi user nahi hai.</div>";
   }
+}
+
+async function adminResetUserPass(userKey) {
+  const newP = prompt("Is user ke liye naya Password likhein (jaise 1234):");
+  if (!newP || newP.trim().length < 4) return alert("Kam se kam 4 digit ka password dalein");
+  await fetch(`${BASE_DB}/users/${userKey}.json`, {
+    method: "PATCH",
+    body: JSON.stringify({ pass: newP.trim() })
+  });
+  alert("Password Update Ho Gaya ✅");
+  switchAdminSub("users");
 }
 
 // ========== DIRECT ADMIN CHAT ==========
