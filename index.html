@@ -449,12 +449,13 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
   </div>
 </div>
 
-<!-- ================= 20-SEC SHOPKEEPER ORDER NOTIFICATION POPUP ================= -->
+<!-- ================= 60-SEC SHOPKEEPER ORDER NOTIFICATION POPUP ================= -->
 <div id="shopOrderModal" class="modal-overlay hidden">
   <div class="modal-card">
-    <div class="timer-ring" id="shopOrderCountdown">20</div>
-    <h3 style="margin:0 0 6px;color:var(--sw-orange)">🔔 Naya Order Aaya Hai!</h3>
+    <div class="timer-ring" id="shopOrderCountdown">60</div>
+    <h3 style="margin:0 0 6px;color:var(--sw-orange)">🔔 Naya Order Aaya Hai! (1 Min)</h3>
     <p id="shopOrderModalInfo" style="font-size:13px;color:var(--sw-dark);margin:6px 0 12px;line-height:1.5"></p>
+    <button type="button" class="btn-wa" style="margin-bottom:10px" onclick="openCurrentShopRequestWhatsApp()">📲 Dukaan WhatsApp par Message Bhejein</button>
     <div style="display:flex;gap:10px">
       <button type="button" class="btn btn-red" style="flex:1" onclick="respondIncomingOrder('Rejected')">❌ Reject</button>
       <button type="button" class="btn btn-green" style="flex:1" onclick="respondIncomingOrder('Accepted')">✅ Accept Order</button>
@@ -692,16 +693,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
 
       <div class="bill-box" id="billSummaryBox"></div>
 
-      <!-- Step 1: Send Order Approval Request to Shopkeeper (20s timer) -->
+      <!-- Step 1: Single Button -> Opens 60s Waiting Popup + Dukaan WhatsApp (wa.me) -->
       <div id="step1ApprovalBox">
-        <button type="button" class="btn" onclick="sendOrderApprovalRequest()">📩 Dukaandar ko Order Request Bhejein</button>
-        <small style="display:block;text-align:center;color:var(--sw-gray);margin-top:6px;font-size:11px">Dukaandar 20 second mein order accept karega, uske baad automatic Razorpay payment khulegi.</small>
+        <button type="button" class="btn btn-wa" onclick="sendOrderAndOpenShopWhatsApp()">📲 Order Request Bhejein + WhatsApp Alert (60s)</button>
+        <small style="display:block;text-align:center;color:var(--sw-gray);margin-top:6px;font-size:11px">Ek hi click mein 60-second popup aur dukaandar ke WhatsApp message khulega; accept hote hi Razorpay payment aayegi.</small>
       </div>
 
-      <!-- Waiting Spinner Box (20 seconds) -->
+      <!-- Waiting Spinner Box (60 seconds) -->
       <div id="waitingShopBox" class="hidden" style="background:var(--sw-orange-light);border:1.5px solid var(--sw-orange);padding:14px;border-radius:14px;text-align:center;margin:10px 0">
-        <b style="color:var(--sw-orange-dark);font-size:15px">⏳ Dukaandar ke Accept karne ka intezar... (<span id="custWaitTimer">20</span>s)</b>
+        <b style="color:var(--sw-orange-dark);font-size:15px">⏳ Dukaandar ke Accept karne ka intezar... (<span id="custWaitTimer">60</span>s)</b>
         <p style="font-size:12px;color:var(--sw-dark);margin:6px 0 0">Jaise hi dukaandar order uthayega, Razorpay payment window khul jayegi.</p>
+        <button type="button" class="btn-outline" style="margin-top:10px;padding:9px;font-size:12px" onclick="reopenLastShopWhatsApp()">📲 Dobara Dukaan WhatsApp par Message Bhejein</button>
       </div>
 
       <!-- Step 2: 100% Automatic Locked-Amount Razorpay Checkout -->
@@ -1123,7 +1125,7 @@ function openLegalPolicy(type) {
     titleEl.innerText = "📜 Terms & Conditions — Gangaji";
     bodyEl.innerHTML = `
       1. <b>Service Scope:</b> Gangaji (gangaji.xyz) ek local food, sweets, vegetables aur daily kirana delivery marketplace hai.<br>
-      2. <b>Order Confirmation:</b> Dukaandar ke 20-second acceptance aur customer ke online payment complete hone ke baad hi order final mana jata hai.<br>
+      2. <b>Order Confirmation:</b> Dukaandar ke 60-second acceptance aur customer ke online payment complete hone ke baad hi order final mana jata hai.<br>
       3. <b>Fair Usage:</b> Galat address ya fake order par account block kiya ja sakta hai.<br>
       4. <b>Jurisdiction:</b> Sabhi vivadon ka nyayik kshetra Mainpuri, Uttar Pradesh rahega.
     `;
@@ -1214,9 +1216,12 @@ let cart = {};
 let adminSubTab = "orders";
 let gpsWatchId = null;
 
-// Shopkeeper 20-sec Approval Poller & Audio
+// Shopkeeper 60-sec Approval Poller, WhatsApp Alert & Audio
 let shopPollInterval = null;
 let activeIncomingReqId = null;
+let activeIncomingReqData = null;
+let lastSentShopPhone = "";
+let lastSentReqPayload = null;
 let incomingCountdownTimer = null;
 let approvedReqId = null;
 let custWaitInterval = null;
@@ -1249,6 +1254,37 @@ function copyText(txt) {
 function makePhoneCall(num) {
   if (!num) return alert("Phone number uplabdh nahi hai");
   window.location.href = "tel:+91" + num.replace(/\D/g, "").slice(-10);
+}
+
+function sendOrderAlertToShopWhatsApp(shopPhone, reqData) {
+  const cleanPhone = String(shopPhone || "").replace(/\D/g, "").slice(-10);
+  if (!/^\d{10}$/.test(cleanPhone) || !reqData) return;
+
+  const itemsText = (reqData.items || [])
+    .map(i => `${i.name} × ${i.qty} (₹${i.price * i.qty})`)
+    .join(", ");
+  const shopName = allShops[shopPhone]?.shopTitle || "Dukaan";
+
+  const msg =
+    `🔔 *GANGAJI - NAYA ORDER ALERT (60s)*\n\n` +
+    `🏪 *Dukaan:* ${shopName}\n` +
+    `👤 *Customer:* ${reqData.customerName} (${reqData.customerPhone})\n` +
+    `📦 *Items:* ${itemsText}\n` +
+    `💰 *Samaan Total:* ₹${reqData.itemTotal}\n` +
+    `🏦 *Aapka Payout:* ₹${reqData.shopPayout}\n\n` +
+    `Kripya Gangaji app/website par 60 second ke andar order Accept karein.`;
+
+  window.open(`https://wa.me/91${cleanPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+function openCurrentShopRequestWhatsApp() {
+  if (!currentUser || !activeIncomingReqData) return;
+  sendOrderAlertToShopWhatsApp(currentUser.phone, activeIncomingReqData);
+}
+
+function reopenLastShopWhatsApp() {
+  if (!lastSentShopPhone || !lastSentReqPayload) return alert("Order request detail uplabdh nahi hai.");
+  sendOrderAlertToShopWhatsApp(lastSentShopPhone, lastSentReqPayload);
 }
 
 function sendOrderDetailsToAdminWhatsApp(o) {
@@ -1792,7 +1828,7 @@ function playBeepSound() {
   } catch (e) {}
 }
 
-// ========== SHOPKEEPER 20-SECOND ORDER POPUP + BACKGROUND NOTIFICATION ==========
+// ========== SHOPKEEPER 60-SECOND ORDER POPUP + BACKGROUND NOTIFICATION ==========
 function startShopOrderListener() {
   if (shopPollInterval) clearInterval(shopPollInterval);
   shopPollInterval = setInterval(async () => {
@@ -1803,7 +1839,7 @@ function startShopOrderListener() {
       if (!reqs) return;
       const now = Date.now();
       for (const [reqId, r] of Object.entries(reqs)) {
-        if (r.status === "Waiting" && (now - r.createdAt) < 22000) {
+        if (r.status === "Waiting" && (now - r.createdAt) < 62000) {
           showIncomingOrderPopup(reqId, r);
           break;
         }
@@ -1814,6 +1850,7 @@ function startShopOrderListener() {
 
 function showIncomingOrderPopup(reqId, reqData) {
   activeIncomingReqId = reqId;
+  activeIncomingReqData = reqData;
   const itemsText = (reqData.items || []).map(i => `${i.name} × ${i.qty}`).join(", ");
   document.getElementById("shopOrderModalInfo").innerHTML = `
     <b>Customer:</b> ${reqData.customerName}<br>
@@ -1823,11 +1860,11 @@ function showIncomingOrderPopup(reqId, reqData) {
   document.getElementById("shopOrderModal").classList.remove("hidden");
 
   sendSystemNotification(
-    "🔔 Gangaji: Naya Order Aaya Hai! (20s)",
+    "🔔 Gangaji: Naya Order Aaya Hai! (60s)",
     `${reqData.customerName}: ${itemsText} (Payout: ₹${reqData.shopPayout})`
   );
 
-  let left = Math.max(1, 20 - Math.floor((Date.now() - reqData.createdAt) / 1000));
+  let left = Math.max(1, 60 - Math.floor((Date.now() - reqData.createdAt) / 1000));
   document.getElementById("shopOrderCountdown").innerText = left;
   playBeepSound();
 
@@ -1835,7 +1872,7 @@ function showIncomingOrderPopup(reqId, reqData) {
   incomingCountdownTimer = setInterval(() => {
     left--;
     document.getElementById("shopOrderCountdown").innerText = left;
-    if (left % 3 === 0) playBeepSound();
+    if (left % 4 === 0) playBeepSound();
     if (left <= 0) {
       respondIncomingOrder("Expired");
     }
@@ -1848,6 +1885,7 @@ async function respondIncomingOrder(decision) {
   clearInterval(incomingCountdownTimer);
   document.getElementById("shopOrderModal").classList.add("hidden");
   activeIncomingReqId = null;
+  activeIncomingReqData = null;
 
   await fetch(`${BASE_DB}/order_requests/${currentUser.phone}/${reqId}.json`, {
     method: "PATCH",
@@ -2301,32 +2339,42 @@ function recalcBill() {
   document.getElementById("lockedAmtText").innerText = b.grandTotal;
 }
 
-async function sendOrderApprovalRequest() {
+async function sendOrderAndOpenShopWhatsApp() {
   if (!gpsChecked) return alert("Pehle Live GPS Location pakdein ya neeche Option 2 se Apna Area chunein.");
   const addr = document.getElementById("custAddress").value.trim();
   if (!addr) return alert("Apna Poora Address / Gaon ka naam likhein");
 
   const b = calculateOrderBreakdown();
-  const reqRes = await fetch(`${BASE_DB}/order_requests/${activeShopId}.json`, {
-    method: "POST",
-    body: JSON.stringify({
-      customerName: currentUser.name,
-      customerPhone: currentUser.phone,
-      items: Object.values(cart),
-      itemTotal: b.itemTotal,
-      shopPayout: b.shopPayout,
-      status: "Waiting",
-      createdAt: Date.now()
-    })
-  });
-  const reqData = await reqRes.json();
-  const reqId = reqData.name;
+  const reqPayload = {
+    customerName: currentUser.name,
+    customerPhone: currentUser.phone,
+    items: Object.values(cart),
+    itemTotal: b.itemTotal,
+    shopPayout: b.shopPayout,
+    status: "Waiting",
+    createdAt: Date.now()
+  };
 
+  lastSentShopPhone = activeShopId;
+  lastSentReqPayload = reqPayload;
+
+  // 1. Turant 60-second waiting popup/box dikhayein
   document.getElementById("step1ApprovalBox").classList.add("hidden");
   document.getElementById("waitingShopBox").classList.remove("hidden");
 
-  let sec = 20;
+  let sec = 60;
   document.getElementById("custWaitTimer").innerText = sec;
+
+  // 2. Usi button click par dukaan ke WhatsApp (wa.me) message kholein
+  sendOrderAlertToShopWhatsApp(activeShopId, reqPayload);
+
+  // 3. Request Firebase mein bhej kar 60-sec approval loop chalayein
+  const reqRes = await fetch(`${BASE_DB}/order_requests/${activeShopId}.json`, {
+    method: "POST",
+    body: JSON.stringify(reqPayload)
+  });
+  const reqData = await reqRes.json();
+  const reqId = reqData.name;
 
   if (custWaitInterval) clearInterval(custWaitInterval);
   custWaitInterval = setInterval(async () => {
@@ -2345,7 +2393,7 @@ async function sendOrderApprovalRequest() {
     } else if ((latest && (latest.status === "Rejected" || latest.status === "Expired")) || sec <= 0) {
       clearInterval(custWaitInterval);
       resetCheckoutApprovalUI();
-      alert("Dukaandar ne abhi order accept nahi kiya (20 sec samapt). Kripya dobara try karein ya doosri dukaan chunein.");
+      alert("Dukaandar ne 60 second mein order accept nahi kiya. Kripya dobara try karein ya doosri dukaan chunein.");
     }
   }, 1500);
 }
