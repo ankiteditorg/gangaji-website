@@ -498,7 +498,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
   </div>
 </div>
 
-<!-- ================= NUMBER + PASSWORD + GMAIL RECOVERY LOGIN / REGISTER ================= -->
+<!-- ================= ALL-IN-ONE PORTAL LOGIN / REGISTER SCREEN ================= -->
 <div id="loginSection" class="card" style="margin-top:16px">
   <div style="text-align:center;margin-bottom:12px">
     <div id="portalIcon" style="font-size:38px">🍔</div>
@@ -506,41 +506,18 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
     <small id="portalSub" style="color:var(--sw-gray)">Number aur Password daal kar turant ID banayein ya login karein</small>
   </div>
 
-  <!-- STEP A: Enter Phone + Password (Creates ID on 1st time, logs in on next time) -->
+  <!-- Main Login & Registration Form -->
   <div id="authMainBox">
     <input id="authPhone" placeholder="Mobile Number (10 digit)" maxlength="10" type="tel" oninput="onPhoneInputChange()">
     <input id="authPass" type="password" placeholder="Password (Naya ya Purana)">
 
-    <!-- Secret Admin Box (Only when 7251968540 is typed) -->
-    <div id="adminSecretBox" class="hidden">
-      <button type="button" class="btn btn-green" style="margin-top:6px" onclick="handlePhonePassSubmit()">🔐 ADMIN LOGIN →</button>
+    <!-- Common Name & Optional Gmail (Shown for Customer, Shopkeeper & Rider; hidden for Admin) -->
+    <div id="commonUserFields">
+      <input id="authName" placeholder="Aapka Poora Naam (Nayi ID ke liye)">
+      <input id="authGmail" type="email" placeholder="Gmail ID (Password bhoolne par reset ke liye)">
     </div>
 
-    <div id="publicAuthSubmitBox">
-      <button type="button" id="authSubmitBtn" class="btn" style="margin-top:6px" onclick="handlePhonePassSubmit()">🚀 CONTINUE / LOGIN →</button>
-    </div>
-
-    <!-- Shown ONLY if user enters a different password for an existing account (No blocking error!) -->
-    <div id="passwordMismatchResetBox" class="recovery-notice hidden">
-      <b style="color:var(--sw-orange-dark)">🔄 Naya Password Set Karna Hai?</b><br>
-      Is number par pehle se ID bani hui hai aur aapne alag password dala hai. Bina kisi error ke aap is password ko naya password bana sakte hain:
-      <button type="button" class="btn btn-green" style="margin-top:8px;padding:11px;font-size:13px" onclick="applyNewPasswordFromMismatch()">✅ Is Password Ko Naya Password Banayein</button>
-    </div>
-
-    <div style="text-align:center;margin-top:10px">
-      <button type="button" onclick="openGmailRecoveryBox()" style="border:none;background:none;color:var(--sw-orange-dark);font-weight:800;font-size:12px;cursor:pointer">📧 Password Kho Gaya? Gmail se Reset Karein</button>
-    </div>
-  </div>
-
-  <!-- STEP B: New User Profile Details (Shown only on first-time account creation) -->
-  <div id="newUserProfileBox" class="hidden">
-    <div class="recovery-notice" style="background:#dcfce7;border-color:#86efac;color:#15803d">
-      <b>✨ Nayi ID Ban Rahi Hai:</b> +91 <span id="newAccPhoneLabel"></span>
-    </div>
-    <input id="authName" placeholder="Aapka Poora Naam likhein (Zaroori)">
-    <input id="authGmail" type="email" placeholder="Apni Gmail ID likhein (Password bhoolne par kaam aayegi)">
-
-    <!-- Shopkeeper Extra Fields -->
+    <!-- Shopkeeper Fields (Always visible when Dukaandar portal is selected) -->
     <div id="shopExtra" class="hidden">
       <input id="shopTitle" placeholder="Restaurant / Dhaba / Dukaan ka Naam">
       <select id="shopCat">
@@ -584,7 +561,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
       </div>
     </div>
 
-    <!-- Delivery Man Extra Fields -->
+    <!-- Delivery Man Fields (Always visible when Delivery Man portal is selected) -->
     <div id="deliveryExtra" class="hidden">
       <input id="delUpi" placeholder="Delivery Partner ka UPI ID (Kamai ke liye)">
       <input id="delBikeNo" placeholder="Bike / Scooter Number (jaise UP84 AB 1234)" style="text-transform:uppercase">
@@ -599,11 +576,28 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
       <small id="delQrStatus" style="color:var(--sw-green);font-weight:700;display:block"></small>
     </div>
 
-    <button type="button" class="btn btn-green" style="margin-top:8px" onclick="completeNewUserRegistration()">🚀 ID BANAYEIN & ENTER KAREIN →</button>
-    <button type="button" onclick="backToAuthStepA()" style="border:none;background:none;width:100%;color:var(--sw-gray);font-weight:700;margin-top:8px;font-size:12px;cursor:pointer">← Wapas Jayein</button>
+    <!-- Secret Admin Button (Only when 7251968540 is typed) -->
+    <div id="adminSecretBox" class="hidden">
+      <button type="button" class="btn btn-green" style="margin-top:6px" onclick="handlePhonePassSubmit()">🔐 ADMIN LOGIN →</button>
+    </div>
+
+    <div id="publicAuthSubmitBox">
+      <button type="button" id="authSubmitBtn" class="btn" style="margin-top:6px" onclick="handlePhonePassSubmit()">🚀 CONTINUE / LOGIN →</button>
+    </div>
+
+    <!-- Shown ONLY if user enters a different password for an existing account (No blocking error!) -->
+    <div id="passwordMismatchResetBox" class="recovery-notice hidden">
+      <b style="color:var(--sw-orange-dark)">🔄 Naya Password Set Karna Hai?</b><br>
+      Is number par pehle se ID bani hui hai aur aapne alag password dala hai. Bina kisi error ke aap is password ko naya password bana sakte hain:
+      <button type="button" class="btn btn-green" style="margin-top:8px;padding:11px;font-size:13px" onclick="applyNewPasswordFromMismatch()">✅ Is Password Ko Naya Password Banayein</button>
+    </div>
+
+    <div style="text-align:center;margin-top:10px">
+      <button type="button" onclick="openGmailRecoveryBox()" style="border:none;background:none;color:var(--sw-orange-dark);font-weight:800;font-size:12px;cursor:pointer">📧 Password Kho Gaya? Gmail se Reset Karein</button>
+    </div>
   </div>
 
-  <!-- STEP C: Gmail Password Reset Box -->
+  <!-- Gmail Password Reset Box -->
   <div id="gmailRecoveryBox" class="hidden">
     <div class="recovery-notice">
       <b>📧 Gmail Se Password Reset Karein</b><br>
@@ -613,7 +607,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
     <input id="recGmail" type="email" placeholder="Registered Gmail ID (jaise name@gmail.com)">
     <input id="recNewPass" type="password" placeholder="Naya Password likhein (Kam se kam 4 akshar)">
     <button type="button" class="btn btn-green" style="margin-top:6px" onclick="resetPasswordViaGmail()">🔑 PASSWORD RESET KAREIN</button>
-    <button type="button" onclick="backToAuthStepA()" style="border:none;background:none;width:100%;color:var(--sw-orange-dark);font-weight:800;margin-top:10px;font-size:12px;cursor:pointer">← Wapas Login par Jayein</button>
+    <button type="button" onclick="backToAuthMain()" style="border:none;background:none;width:100%;color:var(--sw-orange-dark);font-weight:800;margin-top:10px;font-size:12px;cursor:pointer">← Wapas Login par Jayein</button>
   </div>
 
   <!-- Separate Portals (Admin hidden from public) -->
@@ -1204,8 +1198,6 @@ const RAZORPAY_KEY_ID = "rzp_live_U8Qhdf4QKBTwam";
 let selectedRole = "customer";
 let selectedCatFilter = "ALL";
 let currentUser = null;
-let pendingPhoneForReg = "";
-let pendingPassForReg = "";
 let pendingExistingUserForReset = null;
 let shopTempLat = null, shopTempLng = null, shopTempAreaName = "";
 let custLat = null, custLng = null, gpsChecked = false, custManualAreaName = "";
@@ -1302,7 +1294,7 @@ function showAdminQrModal(title, upiId, qrBase64, amount) {
 
 function switchPortalMode(role) {
   selectedRole = role;
-  backToAuthStepA();
+  backToAuthMain();
   ["customer","shop","delivery"].forEach(r => {
     document.getElementById("pchip-"+r).classList.toggle("active", r === role);
   });
@@ -1316,11 +1308,11 @@ function switchPortalMode(role) {
   } else if (role === "shop") {
     document.getElementById("portalIcon").innerText = "🏪";
     document.getElementById("portalTitle").innerText = "Restaurant / Dhaba Partner";
-    document.getElementById("portalSub").innerText = "Number aur Password se dukaan ID banayein ya login karein";
+    document.getElementById("portalSub").innerText = "Dukaan details, UPI QR aur Location ke saath join karein";
   } else if (role === "delivery") {
     document.getElementById("portalIcon").innerText = "🛵";
     document.getElementById("portalTitle").innerText = "Delivery Partner Login";
-    document.getElementById("portalSub").innerText = "Number aur Password se rider ID banayein ya login karein";
+    document.getElementById("portalSub").innerText = "Bike number, ID photo aur Bike photo ke saath join karein";
   }
 }
 
@@ -1332,18 +1324,24 @@ function onPhoneInputChange() {
   const isAdmin = ph === ADMIN_NUM;
   document.getElementById("adminSecretBox").classList.toggle("hidden", !isAdmin);
   document.getElementById("publicAuthSubmitBox").classList.toggle("hidden", isAdmin);
+  document.getElementById("commonUserFields").classList.toggle("hidden", isAdmin);
+  if (isAdmin) {
+    document.getElementById("shopExtra").classList.add("hidden");
+    document.getElementById("deliveryExtra").classList.add("hidden");
+  } else {
+    document.getElementById("shopExtra").classList.toggle("hidden", selectedRole !== "shop");
+    document.getElementById("deliveryExtra").classList.toggle("hidden", selectedRole !== "delivery");
+  }
 }
 
-function backToAuthStepA() {
+function backToAuthMain() {
   document.getElementById("authMainBox").classList.remove("hidden");
-  document.getElementById("newUserProfileBox").classList.add("hidden");
   document.getElementById("gmailRecoveryBox").classList.add("hidden");
   document.getElementById("passwordMismatchResetBox").classList.add("hidden");
 }
 
 function openGmailRecoveryBox() {
   document.getElementById("authMainBox").classList.add("hidden");
-  document.getElementById("newUserProfileBox").classList.add("hidden");
   document.getElementById("gmailRecoveryBox").classList.remove("hidden");
   const curPhone = document.getElementById("authPhone").value.trim();
   if (curPhone) document.getElementById("recPhone").value = curPhone;
@@ -1377,17 +1375,13 @@ async function handlePhonePassSubmit() {
         localStorage.setItem("ke_user", JSON.stringify(currentUser));
         enterApp();
       } else {
-        // Instead of blocking with a hard error, offer one-tap new password option + Gmail recovery
+        // Offer one-tap new password option without blocking with a hard error
         pendingExistingUserForReset = existing;
         document.getElementById("passwordMismatchResetBox").classList.remove("hidden");
       }
     } else {
-      // First time on this number -> open profile setup to create ID immediately
-      pendingPhoneForReg = phone;
-      pendingPassForReg = pass;
-      document.getElementById("newAccPhoneLabel").innerText = phone;
-      document.getElementById("authMainBox").classList.add("hidden");
-      document.getElementById("newUserProfileBox").classList.remove("hidden");
+      // First-time ID creation directly using the fields shown on the login screen
+      await createNewAccountDirectly(phone, pass);
     }
   } catch (e) {
     alert("Network issue aaya, dobara try karein.");
@@ -1397,64 +1391,10 @@ async function handlePhonePassSubmit() {
   }
 }
 
-async function applyNewPasswordFromMismatch() {
-  const newPass = document.getElementById("authPass").value.trim();
-  if (!pendingExistingUserForReset || !newPass) return;
-  const u = pendingExistingUserForReset;
-  const userKey = `${u.role}_${u.phone}`;
-
-  await fetch(`${BASE_DB}/users/${userKey}.json`, {
-    method: "PATCH",
-    body: JSON.stringify({ pass: newPass })
-  });
-
-  currentUser = { ...u, pass: newPass };
-  localStorage.setItem("ke_user", JSON.stringify(currentUser));
-  pendingExistingUserForReset = null;
-  document.getElementById("passwordMismatchResetBox").classList.add("hidden");
-  alert("✅ Naya Password Set Ho Gaya! Aap login ho rahe hain.");
-  enterApp();
-}
-
-async function resetPasswordViaGmail() {
-  const phone = document.getElementById("recPhone").value.trim();
-  const gmail = document.getElementById("recGmail").value.trim().toLowerCase();
-  const newPass = document.getElementById("recNewPass").value.trim();
-
-  if (!/^\d{10}$/.test(phone)) return alert("10 digit ka Mobile Number dalein");
-  if (!gmail.includes("@")) return alert("Sahi Gmail ID likhein");
-  if (newPass.length < 4) return alert("Naya password kam se kam 4 akshar ka likhein");
-
-  const res = await fetch(`${BASE_DB}/users/${selectedRole}_${phone}.json`);
-  const existing = await res.json();
-
-  if (!existing) {
-    return alert("Is number par koi ID nahi mili. Pehle wapas jaakar apna number aur password daal kar ID banayein.");
-  }
-
-  if (existing.gmail && existing.gmail.toLowerCase() !== gmail) {
-    return alert("Yeh Gmail ID is number ke saath registered nahi hai. Sahi Gmail dalein.");
-  }
-
-  await fetch(`${BASE_DB}/users/${selectedRole}_${phone}.json`, {
-    method: "PATCH",
-    body: JSON.stringify({ pass: newPass, gmail })
-  });
-
-  currentUser = { ...existing, pass: newPass, gmail };
-  localStorage.setItem("ke_user", JSON.stringify(currentUser));
-  alert("✅ Gmail verify hokar Naya Password Set Ho Gaya!");
-  enterApp();
-}
-
-async function completeNewUserRegistration() {
-  const phone = pendingPhoneForReg;
-  const pass = pendingPassForReg;
-  const name = document.getElementById("authName").value.trim();
+async function createNewAccountDirectly(phone, pass) {
+  const nameInput = document.getElementById("authName").value.trim();
+  const name = nameInput || (selectedRole === "shop" ? (document.getElementById("shopTitle").value.trim() || "Dukaan Owner") : selectedRole === "delivery" ? "Delivery Rider" : "Gangaji User");
   const gmail = document.getElementById("authGmail").value.trim().toLowerCase();
-
-  if (!phone || !pass) return alert("Mobile number aur password zaroori hai");
-  if (name.length < 2) return alert("Apna Poora Naam likhein");
 
   const newUser = {
     phone,
@@ -1514,6 +1454,56 @@ async function completeNewUserRegistration() {
   });
   currentUser = newUser;
   localStorage.setItem("ke_user", JSON.stringify(currentUser));
+  enterApp();
+}
+
+async function applyNewPasswordFromMismatch() {
+  const newPass = document.getElementById("authPass").value.trim();
+  if (!pendingExistingUserForReset || !newPass) return;
+  const u = pendingExistingUserForReset;
+  const userKey = `${u.role}_${u.phone}`;
+
+  await fetch(`${BASE_DB}/users/${userKey}.json`, {
+    method: "PATCH",
+    body: JSON.stringify({ pass: newPass })
+  });
+
+  currentUser = { ...u, pass: newPass };
+  localStorage.setItem("ke_user", JSON.stringify(currentUser));
+  pendingExistingUserForReset = null;
+  document.getElementById("passwordMismatchResetBox").classList.add("hidden");
+  alert("✅ Naya Password Set Ho Gaya! Aap login ho rahe hain.");
+  enterApp();
+}
+
+async function resetPasswordViaGmail() {
+  const phone = document.getElementById("recPhone").value.trim();
+  const gmail = document.getElementById("recGmail").value.trim().toLowerCase();
+  const newPass = document.getElementById("recNewPass").value.trim();
+
+  if (!/^\d{10}$/.test(phone)) return alert("10 digit ka Mobile Number dalein");
+  if (!gmail.includes("@")) return alert("Sahi Gmail ID likhein");
+  if (newPass.length < 4) return alert("Naya password kam se kam 4 akshar ka likhein");
+
+  const res = await fetch(`${BASE_DB}/users/${selectedRole}_${phone}.json`);
+  const existing = await res.json();
+
+  if (!existing) {
+    return alert("Is number par koi ID nahi mili. Pehle wapas jaakar apna number aur password daal kar ID banayein.");
+  }
+
+  if (existing.gmail && existing.gmail.toLowerCase() !== gmail) {
+    return alert("Yeh Gmail ID is number ke saath registered nahi hai. Sahi Gmail dalein.");
+  }
+
+  await fetch(`${BASE_DB}/users/${selectedRole}_${phone}.json`, {
+    method: "PATCH",
+    body: JSON.stringify({ pass: newPass, gmail })
+  });
+
+  currentUser = { ...existing, pass: newPass, gmail };
+  localStorage.setItem("ke_user", JSON.stringify(currentUser));
+  alert("✅ Gmail verify hokar Naya Password Set Ho Gaya!");
   enterApp();
 }
 
