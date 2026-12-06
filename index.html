@@ -343,7 +343,7 @@ input:focus,textarea:focus,select:focus{
   border-radius:14px;padding:11px;margin:8px 0;text-align:left;font-size:12px;line-height:1.45;
 }
 
-/* Wallet & OTP Styling */
+/* Wallet, Route Summary & OTP Styling */
 .wallet-card-hero{
   background:linear-gradient(135deg,#172033 0%,#2b3a55 100%);
   color:#fff;border-radius:20px;padding:16px;margin-bottom:10px;
@@ -351,6 +351,10 @@ input:focus,textarea:focus,select:focus{
 }
 .wallet-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .wallet-stat-box{background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.16);border-radius:13px;padding:10px;text-align:left}
+.route-info-box{
+  background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;
+  padding:10px 12px;margin:8px 0;font-size:12.5px;line-height:1.55;
+}
 .otp-chip-box{
   background:#fff7ed;border:1.5px dashed #f46b16;border-radius:12px;
   padding:8px 12px;margin:7px 0;display:flex;justify-content:space-between;align-items:center;
@@ -846,21 +850,21 @@ input:focus,textarea:focus,select:focus{
     </div>
   </div>
 
+  <!-- Detailed Order Requests Section (Kisne, Kahan, Kitna Kiya + 60s Accept/Reject + Pickup OTP) -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <h4 style="margin:0">📩 Order Requests (Kisne • Kahan • Kitna)</h4>
+      <button type="button" onclick="loadShopOrderRequests()" style="border:1px solid var(--sw-orange);background:var(--sw-orange-light);color:var(--sw-orange-dark);padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer">🔄 Refresh</button>
+    </div>
+    <small style="color:var(--sw-gray);display:block;margin-bottom:8px">Har request mein <b>Customer</b>, <b>Pata/Doori</b>, aur <b>Items/Amount</b> dikhega. <b>1 minute (60s)</b> ke baad <b>Request Time Out</b> aayega.</small>
+    <div id="shopRequestsListArea"><small style="color:var(--sw-gray)">Order requests load ho rahi hain...</small></div>
+  </div>
+
   <!-- Active Orders Pickup OTP Box for Shopkeeper -->
   <div class="card">
     <h4 style="margin:0 0 6px">🔐 Rider Pickup OTP (Active Orders)</h4>
     <small style="color:var(--sw-gray);display:block;margin-bottom:6px">Jab rider dukaan par saman lene aaye toh usko yeh 4-digit OTP batayein:</small>
     <div id="shopActivePickupOtpsArea"><small style="color:var(--sw-gray)">Abhi koi active pickup order nahi hai.</small></div>
-  </div>
-
-  <!-- Permanent Order Request Box -->
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <h4 style="margin:0">📩 Order Request <span class="badge">Permanent</span></h4>
-      <button type="button" onclick="loadShopOrderRequests()" style="border:1px solid var(--sw-orange);background:var(--sw-orange-light);color:var(--sw-orange-dark);padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer">🔄 Refresh</button>
-    </div>
-    <small style="color:var(--sw-gray);display:block;margin-bottom:6px">Order uthane ka samay <b>1 minute (60s)</b> hai; time nikalne par <b>Request Time Out</b> aayega aur order confirm nahi hoga.</small>
-    <div id="shopRequestsListArea"><small style="color:var(--sw-gray)">Order requests load ho rahi hain...</small></div>
   </div>
 
   <!-- Simple Open / Close Time (AM/PM) + Location + Add Item -->
@@ -943,6 +947,9 @@ input:focus,textarea:focus,select:focus{
       </div>
     </div>
   </div>
+
+  <!-- Dedicated Order Feed Section for Rider -->
+  <div style="padding:4px 16px 2px;font-weight:800;font-size:14.5px">📋 Order Feed (Kahan Ka • Kahan Se • Kahan Tak • Km)</div>
   <div id="deliveryOrdersArea"></div>
 </div>
 
@@ -1003,7 +1010,6 @@ input:focus,textarea:focus,select:focus{
 
 <!-- ================= PROFILE & WALLET TAB ================= -->
 <div id="profileSection" class="hidden">
-  <!-- Dynamic Wallet Card for Customer / Shop / Rider / Admin -->
   <div class="card" id="profileWalletSection">
     <div class="wallet-card-hero">
       <div style="display:flex;justify-content:space-between;align-items:center">
@@ -1024,7 +1030,6 @@ input:focus,textarea:focus,select:focus{
       </div>
     </div>
 
-    <!-- Customer Add Money to Wallet -->
     <div id="custAddMoneyBox" class="hidden" style="margin-top:8px">
       <div style="display:flex;gap:8px">
         <input id="custAddWalletAmt" type="number" placeholder="₹ Amount (jaise 200)" style="margin:0;flex:1">
@@ -1261,7 +1266,7 @@ function openLegalPolicy(type) {
     titleEl.innerText = "📜 Terms & Conditions — Gangaji";
     bodyEl.innerHTML = `
       1. <b>Service Scope:</b> Gangaji (gangaji.xyz) ek local food, sweets, vegetables aur daily kirana delivery marketplace hai.<br>
-      2. <b>Order Confirmation:</b> Dukaandar ke 60-second acceptance aur online payment complete hone ke baad hi order final mana jata hai; 1 minute nikalne par order expire/timeout hota hai.<br>
+      2. <b>Order Confirmation:</b> Dukaandar ke 60-second acceptance aur payment complete hone ke baad hi order final mana jata hai; 1 minute nikalne par order expire/timeout hota hai.<br>
       3. <b>Jurisdiction:</b> Sabhi vivadon ka nyayik kshetra Mainpuri, Uttar Pradesh rahega.
     `;
   } else if (type === "refund") {
@@ -1381,7 +1386,6 @@ let pendingRiderWaOrderData = null;
 let otpWrongAttempts = {};
 let otpCooldownUntil = {};
 
-// ========== 4-DIGIT OTP GENERATOR ==========
 function generate4DigitOtp() {
   return String(Math.floor(1000 + Math.random() * 9000));
 }
@@ -1512,7 +1516,6 @@ async function computeAllWeeklyLedgers() {
 
     adminCommissionTotal += admComm;
 
-    // Shop weekly ledger
     const sId = o.shopId || o.shopPhone;
     if (sId) {
       if (!shopLedger[sId]) shopLedger[sId] = { shopTitle: o.shopTitle || sId, upi: o.shopUpi || "", pending: 0, settled: 0, count: 0 };
@@ -1526,7 +1529,6 @@ async function computeAllWeeklyLedgers() {
       }
     }
 
-    // Rider weekly ledger
     if (o.riderPhone) {
       const rId = o.riderPhone;
       if (!riderLedger[rId]) riderLedger[rId] = { riderName: o.riderName || rId, upi: o.riderUpi || "", pending: 0, settled: 0, count: 0 };
@@ -1626,10 +1628,10 @@ function buildOrderAlertMessage(shopPhone, reqData) {
     `🔔 GANGAJI - NAYA ORDER ALERT (60s)\n\n` +
     `🏪 Dukaan: ${shopName} (${shopPhone})\n` +
     `👤 Customer: ${reqData.customerName} (${reqData.customerPhone})\n` +
+    `📍 Pata: ${reqData.customerAddress || "Order Request"} (${reqData.distKm || '-'} km)\n` +
     `📦 Items: ${itemsText}\n` +
     `💰 Samaan Total: ₹${reqData.itemTotal}\n` +
-    `🏦 Shop Payout: ₹${reqData.shopPayout}\n` +
-    `📍 Address: ${reqData.customerAddress || "Order Request"}`
+    `🏦 Shop Weekly Wallet: ₹${reqData.shopPayout}`
   );
 }
 
@@ -2380,7 +2382,7 @@ function startShopOrderListener() {
       const res = await fetch(`${BASE_DB}/order_requests/${currentUser.phone}.json`);
       const reqs = await res.json();
       if (!document.getElementById("shopHome").classList.contains("hidden")) {
-        if (reqs) renderShopRequestsList(reqs);
+        renderShopRequestsList(reqs || {});
         loadShopActivePickupOtps();
       }
       if (!reqs || activeIncomingReqId) return;
@@ -2440,10 +2442,11 @@ function renderShopRequestsList(reqs) {
         ${statusBadge}
       </div>
       <div style="margin-top:6px;font-size:13px;line-height:1.45">
-        <b>Customer:</b> ${r.customerName} (${r.customerPhone})<br>
-        <b>Kis Cheez Ki Request Aayi:</b><br>
+        <b>Kisne Kiya (Customer):</b> ${r.customerName} (${r.customerPhone}) <button type="button" class="copy-chip" onclick="makePhoneCall('${r.customerPhone}')">📞 Call</button><br>
+        <b>Kahan Ka Order:</b> ${r.customerAddress || 'Local Area'} ${r.distKm ? '('+r.distKm+' km)' : ''}<br>
+        <b>Kitna / Kya Manga:</b><br>
         <div style="background:#f8fafc;padding:7px 9px;border-radius:10px;border:1px solid #e2e8f0;margin:4px 0">${itemsListHtml}</div>
-        <b>Samaan Total:</b> ₹${r.itemTotal} • <b>Weekly Wallet Credit:</b> <span style="color:var(--sw-green);font-weight:800">₹${r.shopPayout}</span>
+        <b>Samaan Total:</b> ₹${r.itemTotal} • <b>Weekly Wallet Payout:</b> <span style="color:var(--sw-green);font-weight:800">₹${r.shopPayout}</span>
       </div>
       ${actionRow}
     </div>`;
@@ -2491,8 +2494,9 @@ function showIncomingOrderPopup(reqId, reqData) {
     .join("<br>") || "• Item detail uplabdh nahi";
 
   document.getElementById("shopOrderModalInfo").innerHTML = `
-    <b>Customer:</b> ${reqData.customerName}<br>
-    <b>Kis Cheez Ki Request Aayi:</b><br>
+    <b>Kisne Kiya:</b> ${reqData.customerName} (${reqData.customerPhone})<br>
+    <b>Kahan Ka Order:</b> ${reqData.customerAddress || 'Local Area'} ${reqData.distKm ? '('+reqData.distKm+' km)' : ''}<br>
+    <b>Kitna / Kya Manga:</b><br>
     <div style="background:#f8fafc;padding:8px;border-radius:10px;border:1px solid #e2e8f0;margin:4px 0">${itemsListHtml}</div>
     <b>Samaan Total:</b> ₹${reqData.itemTotal} (Wallet Credit: ₹${reqData.shopPayout})
   `;
@@ -2500,7 +2504,7 @@ function showIncomingOrderPopup(reqId, reqData) {
 
   sendSystemNotification(
     "🔔 Gangaji: Naya Order Aaya Hai! (60s)",
-    `${reqData.customerName}: ${(reqData.items || []).map(i => `${i.name} ×${i.qty}`).join(", ")} (Payout: ₹${reqData.shopPayout})`
+    `${reqData.customerName} (${reqData.customerAddress || 'Local'}): ₹${reqData.itemTotal}`
   );
 
   let left = Math.max(1, 60 - Math.floor((Date.now() - reqData.createdAt) / 1000));
@@ -2547,7 +2551,7 @@ async function respondIncomingOrder(decision) {
   loadShopOrderRequests();
 }
 
-// ========== DELIVERY RIDER LIVE/OFFLINE + GPS NAVIGATION + STRICT 2-STEP OTP ==========
+// ========== DELIVERY RIDER LIVE/OFFLINE + ROUTE DETAILS + GPS NAVIGATION + STRICT 2-STEP OTP ==========
 function syncRiderDutyUI() {
   const live = isRiderLiveNow();
   const badge = document.getElementById("riderOnlineBadge");
@@ -2608,15 +2612,17 @@ function showRiderOrderPopup(orderId, o) {
   activeRiderModalOrderId = orderId;
   const itemsText = (o.items || []).map(i => `${i.name} ×${i.qty}`).join(", ");
   document.getElementById("riderOrderModalInfo").innerHTML = `
-    🏪 <b>Pickup:</b> ${o.shopTitle} ${o.shopArea ? '('+o.shopArea+')' : ''}<br>
-    🏡 <b>Drop:</b> ${o.customerAddress} (${o.distKm} km)<br>
+    <b>Kahan Ka Order:</b> ${o.customerName} (${o.customerPhone})<br>
+    🏪 <b>Kahan Se Uthana:</b> ${o.shopTitle} ${o.shopArea ? '('+o.shopArea+')' : ''}<br>
+    🏡 <b>Kahan Pahunchana:</b> ${o.customerAddress}<br>
+    📏 <b>Kitna Km:</b> <b>${o.distKm} km</b><br>
     📦 <b>Items:</b> ${itemsText}<br>
     💰 <b>Weekly Wallet Kamai:</b> <span style="color:#16a34a;font-weight:800">₹${o.deliveryCharge}</span>
   `;
   document.getElementById("riderOrderModal").classList.remove("hidden");
 
   sendSystemNotification(
-    `🛵 Gangaji Delivery (Earn ₹${o.deliveryCharge})`,
+    `🛵 Gangaji Delivery (${o.distKm} km • Earn ₹${o.deliveryCharge})`,
     `Pickup: ${o.shopTitle} → Drop: ${o.customerAddress}`
   );
 
@@ -2701,7 +2707,6 @@ async function loadDeliveryOrders() {
 
   area.innerHTML = "";
   list.forEach(([id, o]) => {
-    // Bina-OTP direct GPS Map links for Shop & Customer
     const shopMap = (o.shopLat && o.shopLng)
       ? `https://www.google.com/maps/dir/?api=1&destination=${o.shopLat},${o.shopLng}`
       : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((o.shopTitle || '') + ' ' + (o.shopArea || ''))}`;
@@ -2709,6 +2714,7 @@ async function loadDeliveryOrders() {
       ? `https://www.google.com/maps/dir/?api=1&destination=${o.custLat},${o.custLng}`
       : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.customerAddress || '')}`;
     const shopPhone = o.shopPhone || o.shopId || "";
+    const itemsStr = (o.items || []).map(i => `${i.name} ×${i.qty}`).join(", ");
 
     let actionBtns = "";
     if (o.status === "Pending") {
@@ -2741,15 +2747,16 @@ async function loadDeliveryOrders() {
 
     area.innerHTML += `<div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <b>🏪 ${o.shopTitle}</b>
+        <b>📦 Order • ${o.distKm} km</b>
         <span class="badge">${o.status}</span>
       </div>
-      <p style="font-size:13px;margin:8px 0">
-        ${o.shopArea ? `<b>Shop GPS / Area:</b> ${o.shopArea}<br>` : ''}
-        <b>Customer:</b> ${o.customerName} (${o.customerPhone})<br>
-        <b>Drop Address:</b> ${o.customerAddress} (${o.distKm} km)<br>
-        <b>Weekly Wallet Earning:</b> <span style="color:var(--sw-green);font-weight:800">₹${o.deliveryCharge}</span>
-      </p>
+      <div class="route-info-box">
+        <b>1. Kahan Ka Order:</b> ${o.customerName} (${o.customerPhone})<br>
+        <b>2. Kahan Se Uthana:</b> 🏪 <b>${o.shopTitle}</b> ${o.shopArea ? `(${o.shopArea})` : ''}<br>
+        <b>3. Kahan Pahunchana:</b> 🏡 <b>${o.customerAddress}</b><br>
+        <b>4. Kitna Km:</b> <span class="badge badge-green">${o.distKm} km</span> • <b>Kamai:</b> <b style="color:var(--sw-green)">₹${o.deliveryCharge}</b><br>
+        <b>Items:</b> ${itemsStr}
+      </div>
       <div style="display:flex;gap:8px;margin-bottom:8px">
         <a href="${shopMap}" target="_blank" style="flex:1;text-decoration:none"><button type="button" class="btn-outline">🏪 Shop GPS Map</button></a>
         <a href="${custMap}" target="_blank" style="flex:1;text-decoration:none"><button type="button" class="btn-outline">🏡 Customer GPS Map</button></a>
@@ -2787,7 +2794,6 @@ async function acceptDelivery(orderId) {
     body: JSON.stringify(updateFields)
   });
 
-  // Start sharing rider's live GPS immediately while heading to shop
   startRiderGpsTrackingLoop(orderId);
   openRiderWhatsAppPopup(orderId, { ...o, ...updateFields });
 }
@@ -3304,6 +3310,7 @@ async function sendOrderAndOpenShopWhatsApp() {
     customerName: currentUser.name,
     customerPhone: currentUser.phone,
     customerAddress: fullAddr,
+    distKm: b.distKm,
     shopTitle: allShops[activeShopId]?.shopTitle || "Dukaan",
     items: Object.values(cart),
     itemTotal: b.itemTotal,
@@ -3346,7 +3353,6 @@ async function sendOrderAndOpenShopWhatsApp() {
       document.getElementById("waitingShopBox").classList.add("hidden");
       document.getElementById("step2PaymentBox").classList.remove("hidden");
 
-      // Show wallet pay button if customer has enough balance
       const cw = await getCustomerWalletData(currentUser.phone);
       const wBtn = document.getElementById("payWithWalletBtn");
       if (cw.balance >= b.grandTotal) {
@@ -3438,7 +3444,6 @@ async function finalizeConfirmedOrder(paymentRefId, payMethod = "Razorpay") {
   const shop = allShops[activeShopId];
   const b = calculateOrderBreakdown();
 
-  // Generate 2 distinct 4-digit OTPs: pickupOtp (for shop->rider) & deliveryOtp (for rider->customer)
   const pickupOtp = generate4DigitOtp();
   let deliveryOtp = generate4DigitOtp();
   if (deliveryOtp === pickupOtp) deliveryOtp = String((parseInt(pickupOtp, 10) + 1234) % 9000 + 1000);
@@ -3519,7 +3524,6 @@ async function loadUserOrders() {
       ? `<a href="https://www.google.com/maps?q=${o.riderLat},${o.riderLng}" target="_blank" style="text-decoration:none;display:block;margin-top:8px"><button class="btn btn-green">📍 Track Delivery Partner Live</button></a>`
       : "";
 
-    // Show role-specific OTP clearly
     let otpDisplayHtml = "";
     if (currentUser.role === "customer" && o.status !== "Delivered" && o.deliveryOtp) {
       otpDisplayHtml = `<div class="otp-chip-box">
