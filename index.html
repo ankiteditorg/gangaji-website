@@ -851,16 +851,17 @@ input:focus,textarea:focus,select:focus{
     </div>
   </div>
 
-  <!-- Latest Order Request Section (Hides old requests automatically, shows latest first) -->
+  <!-- Latest Order Request Section -->
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap">
       <h4 style="margin:0">📩 Nayi Order Request <span class="badge badge-green">Latest First</span></h4>
       <div style="display:flex;gap:6px">
+        <button type="button" onclick="clearOldShopRequests()" style="border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;padding:5px 9px;border-radius:10px;font-size:10.5px;font-weight:800;cursor:pointer">🧹 Clear Purani</button>
         <button type="button" id="toggleOldRequestsBtn" onclick="toggleOldShopRequests()" style="border:1px solid #cbd5e1;background:#fff;color:var(--sw-dark);padding:5px 9px;border-radius:10px;font-size:10.5px;font-weight:800;cursor:pointer">📜 Purani Dekhein</button>
         <button type="button" onclick="loadShopOrderRequests()" style="border:1px solid var(--sw-orange);background:var(--sw-orange-light);color:var(--sw-orange-dark);padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer">🔄 Refresh</button>
       </div>
     </div>
-    <small style="color:var(--sw-gray);display:block;margin-bottom:8px">Purani requests chhupi rahengi; nayi request aate hi sabse upar dikhegi. <b>1 minute (60s)</b> ke baad <b>Request Time Out</b> aayega.</small>
+    <small style="color:var(--sw-gray);display:block;margin-bottom:8px">Nayi request aate hi purani requests expire/hide ho jayengi aur nayi request sabse upar dikhegi. <b>1 minute (60s)</b> ke baad <b>Request Time Out</b> aayega.</small>
     <div id="shopRequestsListArea"><small style="color:var(--sw-gray)">Order requests load ho rahi hain...</small></div>
   </div>
 
@@ -2371,6 +2372,14 @@ async function loadShopActivePickupOtps() {
   `).join("");
 }
 
+function sortShopRequestEntries(reqs) {
+  return Object.entries(reqs || {}).sort((a, b) => {
+    const keyCmp = String(b[0]).localeCompare(String(a[0]));
+    if (keyCmp !== 0) return keyCmp;
+    return (b[1]?.createdAt || 0) - (a[1]?.createdAt || 0);
+  });
+}
+
 function isShopRequestTimedOut(reqData, nowTs = Date.now()) {
   if (!reqData) return true;
   if (reqData.status === "Expired" || reqData.status === "TimedOut") return true;
@@ -2385,6 +2394,21 @@ function toggleOldShopRequests() {
   loadShopOrderRequests();
 }
 
+async function clearOldShopRequests() {
+  if (!currentUser || currentUser.role !== "shop") return;
+  if (!confirm("Kya aap purani order requests hata kar sirf nayi request rakhna chahte hain?")) return;
+  const res = await fetch(`${BASE_DB}/order_requests/${currentUser.phone}.json`);
+  const reqs = (await res.json()) || {};
+  const entries = sortShopRequestEntries(reqs);
+  const keepId = entries[0]?.[0];
+  const dels = entries
+    .filter(([id]) => id !== keepId)
+    .map(([id]) => fetch(`${BASE_DB}/order_requests/${currentUser.phone}/${id}.json`, { method: "DELETE" }));
+  await Promise.all(dels);
+  showAllOldShopRequests = false;
+  loadShopOrderRequests();
+}
+
 function startShopOrderListener() {
   if (shopPollInterval) clearInterval(shopPollInterval);
   shopPollInterval = setInterval(async () => {
@@ -2392,13 +2416,17 @@ function startShopOrderListener() {
     try {
       const res = await fetch(`${BASE_DB}/order_requests/${currentUser.phone}.json`);
       const reqs = await res.json();
-      if (!reqs) return;
+      if (!reqs) {
+        if (!document.getElementById("shopHome").classList.contains("hidden")) {
+          renderShopRequestsList({});
+          loadShopActivePickupOtps();
+        }
+        return;
+      }
 
-      const entries = Object.entries(reqs);
-      entries.sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+      const entries = sortShopRequestEntries(reqs);
       const newestEntry = entries[0];
 
-      // Whenever a brand-new order request arrives, auto-hide older ones & show newest first
       if (newestEntry && newestEntry[0] !== latestSeenShopReqId) {
         latestSeenShopReqId = newestEntry[0];
         showAllOldShopRequests = false;
@@ -2413,11 +2441,8 @@ function startShopOrderListener() {
 
       if (activeIncomingReqId) return;
       const now = Date.now();
-      for (const [reqId, r] of entries) {
-        if (r.status === "Waiting" && !isShopRequestTimedOut(r, now)) {
-          showIncomingOrderPopup(reqId, r);
-          break;
-        }
+      if (newestEntry && newestEntry[1].status === "Waiting" && !isShopRequestTimedOut(newestEntry[1], now)) {
+        showIncomingOrderPopup(newestEntry[0], newestEntry[1]);
       }
     } catch (e) {}
   }, 1500);
@@ -2426,8 +2451,7 @@ function startShopOrderListener() {
 function renderShopRequestsList(reqs) {
   const area = document.getElementById("shopRequestsListArea");
   if (!area) return;
-  const entries = Object.entries(reqs || {});
-  entries.sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+  const entries = sortShopRequestEntries(reqs);
 
   if (entries.length === 0) {
     area.innerHTML = "<small style='color:var(--sw-gray)'>Abhi koi order request nahi aayi hai.</small>";
@@ -2435,7 +2459,6 @@ function renderShopRequestsList(reqs) {
   }
 
   const now = Date.now();
-  // Show only the latest request by default, hiding older ones unless toggled
   const visibleEntries = showAllOldShopRequests ? entries : entries.slice(0, 1);
   const hiddenOldCount = Math.max(0, entries.length - visibleEntries.length);
 
@@ -3332,6 +3355,20 @@ function recalcBill() {
   document.getElementById("lockedAmtText").innerText = b.grandTotal;
 }
 
+async function expireOlderWaitingRequests(shopPhone) {
+  try {
+    const res = await fetch(`${BASE_DB}/order_requests/${shopPhone}.json`);
+    const reqs = (await res.json()) || {};
+    const expCalls = Object.entries(reqs)
+      .filter(([_, r]) => r && r.status === "Waiting")
+      .map(([rId]) => fetch(`${BASE_DB}/order_requests/${shopPhone}/${rId}.json`, {
+        method: "PATCH",
+        body: JSON.stringify({ status: "Expired" })
+      }));
+    await Promise.all(expCalls);
+  } catch (e) {}
+}
+
 async function sendOrderAndOpenShopWhatsApp() {
   if (!gpsChecked) return alert("Pehle Live GPS Location pakdein ya neeche Option 2 se Apna Area chunein.");
   const addr = document.getElementById("custAddress").value.trim();
@@ -3342,6 +3379,8 @@ async function sendOrderAndOpenShopWhatsApp() {
     openLoginModal("Order Bhejne Ke Liye Login", "Apna Mobile Number aur Password dalein — order turant bhej diya jayega", "order");
     return;
   }
+
+  await expireOlderWaitingRequests(activeShopId);
 
   const b = calculateOrderBreakdown();
   const fullAddr = custManualAreaName ? `${addr} (${custManualAreaName})` : addr;
