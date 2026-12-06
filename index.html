@@ -14,13 +14,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
-// Brand Assets URLs (GitHub: ankiteditorg/gangaji-website -> main)
 const GH_RAW_BASE = "https://raw.githubusercontent.com/ankiteditorg/gangaji-website/main/";
 const LOGO_FILE_NAME = "Food delivery_20261206_122000_0000.png";
 const LOGO_IMG_URL = GH_RAW_BASE + encodeURIComponent(LOGO_FILE_NAME).replace(/%2F/g, "/");
 const MSME_CERT_IMG_URL = GH_RAW_BASE + "IMG_20261206_111518.jpg";
 
-// Auto-generate PWA Manifest with Gangaji Logo
 (function() {
   const manifest = {
     name: "Gangaji Delivery",
@@ -70,7 +68,6 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 
-/* Header */
 .header{
   background:rgba(255,255,255,0.88);
   backdrop-filter:blur(18px);
@@ -106,7 +103,6 @@ body{
   cursor:pointer;
 }
 
-/* Cards & Buttons */
 .card{
   background:var(--glass-bg);
   backdrop-filter:blur(18px);
@@ -161,7 +157,6 @@ input:focus,textarea:focus,select:focus{
 .hidden{display:none!important}
 .field-lbl{font-size:11.5px;font-weight:700;color:var(--sw-gray);display:block;margin-top:6px}
 
-/* Home Hero, Search & Strips */
 .sw-search-wrap{
   background:rgba(255,255,255,0.78);
   backdrop-filter:blur(16px);
@@ -236,7 +231,6 @@ input:focus,textarea:focus,select:focus{
 }
 .cat-label{font-size:11px;font-weight:800;color:var(--sw-dark)}
 
-/* Restaurant Card + Menu Chips on Home */
 .shop-card{
   background:var(--glass-bg);
   backdrop-filter:blur(16px);
@@ -268,7 +262,6 @@ input:focus,textarea:focus,select:focus{
 }
 .mini-dish-chip img{width:100%;height:66px;object-fit:cover;border-radius:11px;display:block;margin-bottom:5px}
 
-/* Full Menu Item Card */
 .menu-item{
   display:flex;justify-content:space-between;gap:12px;
   padding:13px;margin:10px 0;
@@ -344,7 +337,6 @@ input:focus,textarea:focus,select:focus{
   border-radius:14px;padding:11px;margin:8px 0;text-align:left;font-size:12px;line-height:1.45;
 }
 
-/* Wallet, Route Summary & OTP Styling */
 .wallet-card-hero{
   background:linear-gradient(135deg,#172033 0%,#2b3a55 100%);
   color:#fff;border-radius:20px;padding:16px;margin-bottom:10px;
@@ -365,7 +357,6 @@ input:focus,textarea:focus,select:focus{
   background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:11px;margin-top:8px;
 }
 
-/* Modals & Login Card */
 .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.68);backdrop-filter:blur(10px);z-index:99;display:flex;align-items:center;justify-content:center;padding:14px}
 .modal-card{
   background:linear-gradient(180deg,#ffffff 0%,#fffaf5 100%);
@@ -396,7 +387,6 @@ input:focus,textarea:focus,select:focus{
 .time-picker-row{display:grid;grid-template-columns:1.2fr 1.2fr 0.9fr;gap:6px;margin-top:4px}
 .time-picker-row input,.time-picker-row select{margin:0;padding:9px 8px;font-size:12.5px}
 
-/* COMPACT SINGLE-SLOT LEGAL & TRUST FOOTER */
 .compact-footer{
   background:rgba(255,255,255,0.82);
   backdrop-filter:blur(12px);
@@ -426,7 +416,6 @@ input:focus,textarea:focus,select:focus{
 </head>
 <body oncontextmenu="return false;">
 
-<!-- HEADER -->
 <div class="header">
   <div class="brand-logo-wrap" onclick="switchTab('home')">
     <div class="brand-3d-icon">
@@ -444,13 +433,11 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- INSTALL APP BANNER -->
 <div id="installBanner" class="install-banner hidden">
   <span>📲 Gangaji Official App Install Karein</span>
   <button onclick="triggerPwaInstall()" style="background:#fff;color:var(--sw-orange-dark);border:none;padding:6px 12px;border-radius:9px;font-weight:800;cursor:pointer">Install</button>
 </div>
 
-<!-- ================= STARTUP PERMISSION MODAL ================= -->
 <div id="permissionModal" class="modal-overlay hidden">
   <div class="modal-card">
     <div class="gj-login-logo-frame" style="margin:0 auto 8px">
@@ -478,7 +465,6 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- ================= LEGAL & PRIVACY POLICY MODAL ================= -->
 <div id="legalPolicyModal" class="modal-overlay hidden">
   <div class="modal-card">
     <h3 id="legalModalTitle" style="margin:0 0 5px;font-size:16px">📜 Privacy Policy</h3>
@@ -487,7 +473,6 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- ================= 60-SEC SHOPKEEPER ORDER NOTIFICATION POPUP ================= -->
 <div id="shopOrderModal" class="modal-overlay hidden">
   <div class="modal-card">
     <div class="timer-ring" id="shopOrderCountdown">60</div>
@@ -502,7 +487,6 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- ================= 60-SEC RIDER ORDER PICKUP POPUP ================= -->
 <div id="riderOrderModal" class="modal-overlay hidden">
   <div class="modal-card" style="border-color:var(--sw-green)">
     <div class="timer-ring" id="riderOrderCountdown" style="border-color:var(--sw-green);color:var(--sw-green);background:#e6f6e6">60</div>
@@ -515,7 +499,6 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- ================= MANDATORY RIDER WHATSAPP REPORT POPUP ================= -->
 <div id="riderWhatsAppModal" class="modal-overlay hidden">
   <div class="modal-card" style="border-color:#25D366">
     <div style="font-size:40px;margin-bottom:5px">📲</div>
@@ -525,7 +508,6 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- ================= ADMIN QR CODE POPUP MODAL ================= -->
 <div id="adminQrModal" class="modal-overlay hidden">
   <div class="modal-card">
     <h3 id="qrModalTitle" style="margin:0 0 4px">📷 Payment QR Code</h3>
@@ -538,7 +520,6 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- ================= PREMIUM ON-DEMAND LOGIN / REGISTER MODAL ================= -->
 <div id="loginModalOverlay" class="modal-overlay hidden">
   <div class="modal-card" style="text-align:left">
     <div class="gj-login-topbar">
@@ -555,7 +536,6 @@ input:focus,textarea:focus,select:focus{
       <button type="button" id="closeLoginModalBtn" onclick="closeLoginModal()" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;font-weight:900;cursor:pointer;flex-shrink:0">✕</button>
     </div>
 
-    <!-- Main Login & Registration Form -->
     <div id="authMainBox">
       <input id="authPhone" placeholder="Mobile Number (10 digit)" maxlength="10" type="tel" oninput="onPhoneInputChange()">
       <input id="authPass" type="password" placeholder="Password (Naya ya Purana)">
@@ -565,7 +545,6 @@ input:focus,textarea:focus,select:focus{
         <input id="authGmail" type="email" placeholder="Email / Gmail ID (Order alert & reset ke liye)">
       </div>
 
-      <!-- Shopkeeper Fields -->
       <div id="shopExtra" class="hidden">
         <input id="shopTitle" placeholder="Restaurant / Dhaba / Dukaan ka Naam">
         <select id="shopCat">
@@ -616,7 +595,6 @@ input:focus,textarea:focus,select:focus{
         </div>
       </div>
 
-      <!-- Delivery Man Fields -->
       <div id="deliveryExtra" class="hidden">
         <input id="delUpi" placeholder="Delivery Partner ka UPI ID">
         <input id="delBikeNo" placeholder="Bike / Scooter Number (jaise UP84 AB 1234)" style="text-transform:uppercase">
@@ -631,7 +609,6 @@ input:focus,textarea:focus,select:focus{
         <small id="delQrStatus" style="color:var(--sw-green);font-weight:700;display:block"></small>
       </div>
 
-      <!-- Secret Admin Button -->
       <div id="adminSecretBox" class="hidden">
         <button type="button" class="btn btn-green" style="margin-top:6px" onclick="handlePhonePassSubmit()">🔐 ADMIN LOGIN →</button>
         <button type="button" id="exitAdminRouteBtn" class="hidden" onclick="exitAdminRouteMode()" style="border:none;background:none;width:100%;color:var(--sw-orange-dark);font-weight:800;margin-top:6px;font-size:12px;cursor:pointer">← Home Page par Wapas Jayein</button>
@@ -652,7 +629,6 @@ input:focus,textarea:focus,select:focus{
       </div>
     </div>
 
-    <!-- Gmail Password Reset Box -->
     <div id="gmailRecoveryBox" class="hidden">
       <div class="recovery-notice">
         <b>📧 Gmail Se Password Reset Karein</b><br>
@@ -665,7 +641,6 @@ input:focus,textarea:focus,select:focus{
       <button type="button" onclick="backToAuthMain()" style="border:none;background:none;width:100%;color:var(--sw-orange-dark);font-weight:800;margin-top:8px;font-size:12px;cursor:pointer">← Wapas Login par Jayein</button>
     </div>
 
-    <!-- Portal Switcher -->
     <div class="portal-switch" id="publicPortalSwitchBar">
       <div class="portal-chip active" id="pchip-customer" onclick="switchPortalMode('customer')">🛒 Khareedar</div>
       <div class="portal-chip" id="pchip-shop" onclick="switchPortalMode('shop')">🏪 Dukaandar</div>
@@ -674,7 +649,6 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- ================= PREMIUM CUSTOMER HOME (OPENS DIRECTLY ON WEBSITE LOAD) ================= -->
 <div id="customerHome">
   <div id="browseShopsView">
     <div class="sw-search-wrap">
@@ -737,7 +711,6 @@ input:focus,textarea:focus,select:focus{
     <div id="shopListArea"></div>
   </div>
 
-  <!-- Selected Restaurant Full Menu -->
   <div id="shopMenuArea" class="hidden">
     <div class="card" style="margin-bottom:8px">
       <button onclick="backToShops()" style="border:none;background:none;color:var(--sw-orange-dark);font-weight:800;padding:0;margin-bottom:8px;cursor:pointer;font-size:13px">← Back to All Restaurants</button>
@@ -753,7 +726,6 @@ input:focus,textarea:focus,select:focus{
       <div id="menuItemsList"></div>
     </div>
 
-    <!-- Cart & Step-by-Step Shop Approval -> Automatic Razorpay / Wallet Payment -->
     <div id="cartCard" class="card hidden">
       <h3 style="margin:0 0 8px">🧾 Bill Details & Order Request</h3>
       <div id="cartItemsSummary"></div>
@@ -814,9 +786,7 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- ================= SHOPKEEPER DASHBOARD ================= -->
 <div id="shopHome" class="hidden">
-  <!-- Single Toggle Button for Live Dukaan / Close Rakhein -->
   <div class="card" style="text-align:center">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <div style="text-align:left">
@@ -829,7 +799,6 @@ input:focus,textarea:focus,select:focus{
     <small id="shopTimingSummaryText" style="display:block;color:var(--sw-gray);margin-top:6px;font-weight:700"></small>
   </div>
 
-  <!-- Dukaandar Weekly Wallet Summary -->
   <div class="card">
     <div class="wallet-card-hero" style="margin-bottom:0">
       <div style="display:flex;justify-content:space-between;align-items:center">
@@ -851,7 +820,6 @@ input:focus,textarea:focus,select:focus{
     </div>
   </div>
 
-  <!-- Latest Order Request Section -->
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap">
       <h4 style="margin:0">📩 Nayi Order Request <span class="badge badge-green">Latest First</span></h4>
@@ -865,14 +833,12 @@ input:focus,textarea:focus,select:focus{
     <div id="shopRequestsListArea"><small style="color:var(--sw-gray)">Order requests load ho rahi hain...</small></div>
   </div>
 
-  <!-- Active Orders Pickup OTP Box for Shopkeeper -->
   <div class="card">
     <h4 style="margin:0 0 6px">🔐 Rider Pickup OTP (Active Orders)</h4>
     <small style="color:var(--sw-gray);display:block;margin-bottom:6px">Jab rider dukaan par saman lene aaye toh usko yeh 4-digit OTP batayein:</small>
     <div id="shopActivePickupOtpsArea"><small style="color:var(--sw-gray)">Abhi koi active pickup order nahi hai.</small></div>
   </div>
 
-  <!-- Simple Open / Close Time (AM/PM) + Location + Add Item -->
   <div class="card">
     <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:12px">
       <b style="font-size:12px">🌅 Subah / Din Mein Khulne Ka Time (AM/PM):</b>
@@ -924,7 +890,6 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- ================= DELIVERY MAN DASHBOARD ================= -->
 <div id="deliveryHome" class="hidden">
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
@@ -956,7 +921,6 @@ input:focus,textarea:focus,select:focus{
   <div id="deliveryOrdersArea"></div>
 </div>
 
-<!-- ================= SECRET ADMIN DASHBOARD ================= -->
 <div id="adminHome" class="hidden">
   <div class="pill-tabs">
     <div class="pill active" id="ap-orders" onclick="switchAdminSub('orders')">📦 Orders & Weekly Pay</div>
@@ -968,13 +932,11 @@ input:focus,textarea:focus,select:focus{
   <div id="adminSubContent"></div>
 </div>
 
-<!-- ================= ORDERS TAB (LIVE TRACKER + CUSTOMER DELIVERY OTP) ================= -->
 <div id="ordersSection" class="hidden">
   <div style="padding:12px 16px 2px;font-weight:800;font-size:16px">📦 Live Orders & Delivery OTP</div>
   <div id="ordersListArea"></div>
 </div>
 
-<!-- ================= HELP, CUSTOMER SUPPORT & EMAIL REPORT SECTION ================= -->
 <div id="chatSection" class="hidden">
   <div class="card">
     <h3 style="margin:0 0 4px">🎧 Gangaji 24×7 Help & Support</h3>
@@ -1011,7 +973,6 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- ================= PROFILE & WALLET TAB ================= -->
 <div id="profileSection" class="hidden">
   <div class="card" id="profileWalletSection">
     <div class="wallet-card-hero">
@@ -1069,7 +1030,6 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- ================= COMPACT SINGLE-SLOT LEGAL, MSME & TRUST FOOTER ================= -->
 <footer class="compact-footer">
   <b>🛡️ Gangaji (www.gangaji.xyz)</b> • Owner: Aditya Yadav • 🏛️ MSME Udyam Reg. (Micro, Mainpuri/Agra UP) • 💳 Razorpay SSL Secured<br>
   <span class="flink" onclick="openLegalPolicy('privacy')">Privacy Policy</span> •
@@ -1081,7 +1041,6 @@ input:focus,textarea:focus,select:focus{
   <a href="mailto:adityaydvksm@gmail.com">adityaydvksm@gmail.com</a>
 </footer>
 
-<!-- ================= BOTTOM NAVIGATION ================= -->
 <div id="bottomNav" class="bottom">
   <div class="nav-item active" id="nav-home" onclick="switchTab('home')">🍊<br>Gangaji</div>
   <div class="nav-item" id="nav-orders" onclick="switchTab('orders')">📦<br>Orders</div>
@@ -1090,7 +1049,6 @@ input:focus,textarea:focus,select:focus{
 </div>
 
 <script>
-// ========== APPLY BRAND LOGO ==========
 function applyBrandAndCertificateAssets() {
   ["headerLogoImg", "permModalLogoImg", "loginPortalLogoImg"].forEach(id => {
     const el = document.getElementById(id);
@@ -1106,7 +1064,6 @@ if (document.readyState === "loading") {
   applyBrandAndCertificateAssets();
 }
 
-// ========== FIREBASE INITIALIZATION ==========
 const firebaseConfig = {
   apiKey: "AIzaSyBREII8XJ10px5jsl-hGDF8440rOBDCv_A",
   authDomain: "propertyg-469fd.firebaseapp.com",
@@ -1124,7 +1081,6 @@ try {
   fbAuth = firebase.auth();
 } catch (e) {}
 
-// ========== SERVICE WORKER + WAKE LOCK + NOTIFICATIONS ==========
 let deferredPrompt = null;
 let swRegistration = null;
 let wakeLockObj = null;
@@ -1251,7 +1207,6 @@ async function requestAllAppPermissions() {
   setTimeout(closePermissionModal, 500);
 }
 
-// ========== LEGAL POLICIES & MSME DISCLOSURE MODAL ==========
 function openLegalPolicy(type) {
   const titleEl = document.getElementById("legalModalTitle");
   const bodyEl = document.getElementById("legalModalContent");
@@ -1341,7 +1296,6 @@ async function sendEmailProblemReport() {
   window.location.href = `mailto:adityaydvksm@gmail.com?subject=${subject}&body=${body}`;
 }
 
-// ========== CONFIG & RAZORPAY LIVE CREDENTIALS ==========
 const BASE_DB = "https://propertyg-469fd-default-rtdb.firebaseio.com/food_app";
 const ADMIN_NUM = "7251968540";
 const ADMIN_PASS = "042004";
@@ -1367,7 +1321,6 @@ let cart = {};
 let adminSubTab = "orders";
 let gpsWatchId = null;
 
-// Shopkeeper 60-sec Approval Poller, WhatsApp + Mail Alert & Audio
 let shopPollInterval = null;
 let activeIncomingReqId = null;
 let activeIncomingReqData = null;
@@ -1379,7 +1332,6 @@ let custWaitInterval = null;
 let showAllOldShopRequests = false;
 let latestSeenShopReqId = "";
 
-// Rider 60-sec (1-min) Order Pickup Popup & Mandatory WhatsApp Popup
 let riderPollInterval = null;
 let activeRiderModalOrderId = null;
 let riderModalCountdownTimer = null;
@@ -1387,7 +1339,6 @@ let ignoredRiderOrders = {};
 let pendingRiderWaOrderId = null;
 let pendingRiderWaOrderData = null;
 
-// OTP anti-brute-force attempt tracker
 let otpWrongAttempts = {};
 let otpCooldownUntil = {};
 
@@ -1395,7 +1346,6 @@ function generate4DigitOtp() {
   return String(Math.floor(1000 + Math.random() * 9000));
 }
 
-// ========== AM/PM TIME CONVERTER & LIVE STATUS HELPERS ==========
 function to24HrFrom12(hrVal, minVal, ampm) {
   let h = parseInt(hrVal, 10);
   let m = parseInt(minVal || 0, 10);
@@ -1454,7 +1404,6 @@ function isRiderLiveNow() {
   return true;
 }
 
-// ========== WEEKLY WALLET SYSTEM (CUSTOMER, SHOP, RIDER, ADMIN) ==========
 async function getCustomerWalletData(phone) {
   const res = await fetch(`${BASE_DB}/wallets/customer_${phone}.json`);
   const data = (await res.json()) || {};
@@ -1622,7 +1571,6 @@ async function renderProfileWallet() {
   }
 }
 
-// ========== ORDER ALERTS: WHATSAPP + EMAIL + SYSTEM NOTIFICATION ==========
 function buildOrderAlertMessage(shopPhone, reqData) {
   const itemsText = (reqData.items || [])
     .map(i => `${i.name} × ${i.qty} (₹${i.price * i.qty})`)
@@ -1677,7 +1625,6 @@ function reopenLastShopEmail() {
   sendOrderAlertToEmail(lastSentShopPhone, lastSentReqPayload);
 }
 
-// ========== ROUTE & MODAL HANDLERS ==========
 function isAdminRouteRequested() {
   const path = (location.pathname || "").toLowerCase();
   const hash = (location.hash || "").toLowerCase();
@@ -2303,7 +2250,6 @@ function playBeepSound() {
   } catch (e) {}
 }
 
-// ========== SHOPKEEPER LIVE/CLOSE TOGGLE, TIMING, PICKUP OTP & LATEST REQUEST FOCUS ==========
 function updateShopToggleVisual(shopObj) {
   const live = isShopLiveNow(shopObj);
   const badge = document.getElementById("shopLiveStatusBadge");
@@ -2374,9 +2320,9 @@ async function loadShopActivePickupOtps() {
 
 function sortShopRequestEntries(reqs) {
   return Object.entries(reqs || {}).sort((a, b) => {
-    const keyCmp = String(b[0]).localeCompare(String(a[0]));
-    if (keyCmp !== 0) return keyCmp;
-    return (b[1]?.createdAt || 0) - (a[1]?.createdAt || 0);
+    const tDiff = (b[1]?.createdAt || 0) - (a[1]?.createdAt || 0);
+    if (tDiff !== 0) return tDiff;
+    return String(b[0]).localeCompare(String(a[0]));
   });
 }
 
@@ -2396,16 +2342,28 @@ function toggleOldShopRequests() {
 
 async function clearOldShopRequests() {
   if (!currentUser || currentUser.role !== "shop") return;
-  if (!confirm("Kya aap purani order requests hata kar sirf nayi request rakhna chahte hain?")) return;
   const res = await fetch(`${BASE_DB}/order_requests/${currentUser.phone}.json`);
   const reqs = (await res.json()) || {};
   const entries = sortShopRequestEntries(reqs);
-  const keepId = entries[0]?.[0];
-  const dels = entries
-    .filter(([id]) => id !== keepId)
-    .map(([id]) => fetch(`${BASE_DB}/order_requests/${currentUser.phone}/${id}.json`, { method: "DELETE" }));
-  await Promise.all(dels);
+  const now = Date.now();
+
+  const toDelete = entries.filter(([_, r]) => {
+    const isActiveWaiting = r && r.status === "Waiting" && !isShopRequestTimedOut(r, now);
+    return !isActiveWaiting;
+  });
+
+  if (toDelete.length === 0) {
+    return alert("Abhi koi purani ya expired request nahi hai.");
+  }
+
+  await Promise.all(
+    toDelete.map(([id]) => fetch(`${BASE_DB}/order_requests/${currentUser.phone}/${id}.json`, { method: "DELETE" }))
+  );
+
   showAllOldShopRequests = false;
+  const tBtn = document.getElementById("toggleOldRequestsBtn");
+  if (tBtn) tBtn.innerText = "📜 Purani Dekhein";
+  alert(`✅ ${toDelete.length} purani request clear ho gayi!`);
   loadShopOrderRequests();
 }
 
@@ -2454,7 +2412,7 @@ function renderShopRequestsList(reqs) {
   const entries = sortShopRequestEntries(reqs);
 
   if (entries.length === 0) {
-    area.innerHTML = "<small style='color:var(--sw-gray)'>Abhi koi order request nahi aayi hai.</small>";
+    area.innerHTML = "<small style='color:var(--sw-gray)'>Abhi koi nayi order request nahi aayi hai.</small>";
     return;
   }
 
@@ -2613,7 +2571,6 @@ async function respondIncomingOrder(decision) {
   loadShopOrderRequests();
 }
 
-// ========== DELIVERY RIDER LIVE/OFFLINE + ROUTE DETAILS + GPS NAVIGATION + STRICT 2-STEP OTP ==========
 function syncRiderDutyUI() {
   const live = isRiderLiveNow();
   const badge = document.getElementById("riderOnlineBadge");
@@ -3093,7 +3050,6 @@ async function deleteShopItem(id) {
   loadMyShopMenu();
 }
 
-// ========== CUSTOMER HOME: SHOW ALL LIVE/OPEN RESTAURANTS & THEIR MENU ==========
 async function loadShops() {
   const area = document.getElementById("shopListArea");
   area.innerHTML = "<div class='card' style='text-align:center;color:var(--sw-gray)'>Live restaurants & menu load ho rahe hain...</div>";
@@ -3416,6 +3372,8 @@ async function sendOrderAndOpenShopWhatsApp() {
   });
   const reqData = await reqRes.json();
   const reqId = reqData.name;
+  latestSeenShopReqId = reqId;
+  showAllOldShopRequests = false;
 
   if (custWaitInterval) clearInterval(custWaitInterval);
   custWaitInterval = setInterval(async () => {
@@ -3572,7 +3530,6 @@ async function finalizeConfirmedOrder(paymentRefId, payMethod = "Razorpay") {
   switchTab("orders");
 }
 
-// ========== VISUAL ORDER TRACKER + CUSTOMER DELIVERY OTP ==========
 async function loadUserOrders() {
   const area = document.getElementById("ordersListArea");
   area.innerHTML = "<div class='card' style='text-align:center;color:var(--sw-gray)'>Orders load ho rahe hain...</div>";
@@ -3649,7 +3606,6 @@ async function loadUserOrders() {
   });
 }
 
-// ========== SECRET ADMIN PANEL (WEEKLY WALLETS + PAYOUTS + SHOP/MENU EDIT/DELETE/ADD) ==========
 let cachedAdminOrders = {};
 let cachedAdminShops = {};
 let cachedAdminUsers = {};
@@ -4005,7 +3961,6 @@ async function adminResetUserPass(userKey) {
   switchAdminSub("users");
 }
 
-// ========== DIRECT ADMIN CHAT ==========
 async function initChatView() {
   const adminSel = document.getElementById("adminChatSelector");
   if (currentUser.role === "admin") {
