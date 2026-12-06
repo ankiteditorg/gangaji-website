@@ -1193,6 +1193,13 @@ function applyBrandAndCertificateAssets() {
     }
   });
 }
+// Apply the existing Gangaji brand assets after the logo elements exist.
+// Keep the original hosted logo URL and all existing data/auth logic unchanged.
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", applyBrandAndCertificateAssets, { once: true });
+} else {
+  applyBrandAndCertificateAssets();
+}
 
 // ========== FIREBASE INITIALIZATION ==========
 const firebaseConfig = {
@@ -2719,9 +2726,4 @@ function renderShopsForCustomer() {
   const sortMode = document.getElementById("gjShopSort")?.value || "recommended";
   entries.sort((a,b) => {
     const aItems=Object.values(a[1].items||{}), bItems=Object.values(b[1].items||{});
-    if(sortMode==="az") return String(a[1].shopTitle||"").localeCompare(String(b[1].shopTitle||""));
-    if(sortMode==="price") return (Math.min(...aItems.map(x=>Number(x.price)||Infinity),Infinity))-(Math.min(...bItems.map(x=>Number(x.price)||Infinity),Infinity));
-    if(sortMode==="menu") return bItems.length-aItems.length;
-    return 0;
-  });
-  area.innerHTML
+    if(sortMode==="az") 
