@@ -14,7 +14,7 @@
 <script>
 // Brand Assets URLs (GitHub: ankiteditorg/gangaji-website -> main)
 const GH_RAW_BASE = "https://raw.githubusercontent.com/ankiteditorg/gangaji-website/main/";
-const LOGO_FILE_NAME = "Food delivery_20261206_122500.png"; // Agar file ka poora naam alag ho toh yahan exact naam likhein
+const LOGO_FILE_NAME = "Food delivery_20261206_122000_0000.png";
 const LOGO_IMG_URL = GH_RAW_BASE + encodeURIComponent(LOGO_FILE_NAME).replace(/%2F/g, "/");
 const MSME_CERT_IMG_URL = GH_RAW_BASE + "IMG_20261206_111518.jpg";
 
@@ -608,9 +608,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
       <small id="delQrStatus" style="color:var(--sw-green);font-weight:700;display:block"></small>
     </div>
 
-    <!-- Secret Admin Button (Only when 7251968540 is typed) -->
+    <!-- Secret Admin Button (Only when 7251968540 or /admin is used) -->
     <div id="adminSecretBox" class="hidden">
       <button type="button" class="btn btn-green" style="margin-top:6px" onclick="handlePhonePassSubmit()">🔐 ADMIN LOGIN →</button>
+      <button type="button" id="exitAdminRouteBtn" class="hidden" onclick="exitAdminRouteMode()" style="border:none;background:none;width:100%;color:var(--sw-orange-dark);font-weight:800;margin-top:8px;font-size:12px;cursor:pointer">← Normal Login par Wapas Jayein</button>
     </div>
 
     <div id="publicAuthSubmitBox">
@@ -643,7 +644,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
   </div>
 
   <!-- Separate Portals (Admin hidden from public) -->
-  <div class="portal-switch">
+  <div class="portal-switch" id="publicPortalSwitchBar">
     <div class="portal-chip active" id="pchip-customer" onclick="switchPortalMode('customer')">🛒 Khareedar</div>
     <div class="portal-chip" id="pchip-shop" onclick="switchPortalMode('shop')">🏪 Dukaandar</div>
     <div class="portal-chip" id="pchip-delivery" onclick="switchPortalMode('delivery')">🛵 Delivery Man</div>
@@ -1321,9 +1322,41 @@ let ignoredRiderOrders = {};
 let pendingRiderWaOrderId = null;
 let pendingRiderWaOrderData = null;
 
+function isAdminRouteRequested() {
+  const path = (location.pathname || "").toLowerCase();
+  const hash = (location.hash || "").toLowerCase();
+  const search = (location.search || "").toLowerCase();
+  return path === "/admin" || path.endsWith("/admin") || hash === "#admin" || search.includes("admin");
+}
+
+function activateAdminRouteLoginUI() {
+  document.getElementById("authPhone").value = ADMIN_NUM;
+  document.getElementById("portalTitle").innerText = "🛡️ Gangaji Admin Panel";
+  document.getElementById("portalSub").innerText = "Admin Password daal kar Dashboard kholein";
+  document.getElementById("publicPortalSwitchBar").classList.add("hidden");
+  document.getElementById("exitAdminRouteBtn").classList.remove("hidden");
+  onPhoneInputChange();
+}
+
+function exitAdminRouteMode() {
+  document.getElementById("authPhone").value = "";
+  document.getElementById("authPass").value = "";
+  document.getElementById("publicPortalSwitchBar").classList.remove("hidden");
+  document.getElementById("exitAdminRouteBtn").classList.add("hidden");
+  try { history.replaceState(null, "", "/"); } catch (e) {}
+  switchPortalMode("customer");
+  onPhoneInputChange();
+}
+
 window.onload = () => {
   applyBrandAndCertificateAssets();
   const saved = JSON.parse(localStorage.getItem("ke_user") || "null");
+  if (isAdminRouteRequested() && (!saved || saved.role !== "admin")) {
+    localStorage.removeItem("ke_user");
+    currentUser = null;
+    activateAdminRouteLoginUI();
+    return;
+  }
   if (saved) {
     currentUser = saved;
     enterApp();
@@ -2224,7 +2257,7 @@ async function loadMyShopMenu() {
         <span style="font-weight:800">₹${it.price}</span>
       </div>
       <div style="text-align:right">
-        <img class="item-photo" style="width:74px;height:74px;margin-bottom:6px" src="${it.photo || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300'}">
+        <img class="item-photo" style="width:74px;height:74px;margin-bottom:6px" src="${it.photo || LOGO_IMG_URL}">
         <button onclick="deleteShopItem('${id}')" style="background:#fee2e2;color:#b91c1c;border:none;padding:5px 10px;border-radius:8px;font-weight:800;font-size:11px;cursor:pointer">Delete</button>
       </div>
     </div>`;
