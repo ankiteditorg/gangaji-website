@@ -52,10 +52,9 @@ const MSME_CERT_IMG_URL = GH_RAW_BASE + "IMG_20261206_111518.jpg";
 *{box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 input,textarea,select{user-select:text;-webkit-user-select:text}
 
-/* Blurry Animated Ambient Background */
 body{
   margin:0;
-  padding-bottom:94px;
+  padding-bottom:84px;
   color:var(--sw-dark);
   min-height:100vh;
   background:linear-gradient(135deg,#FFF4E6 0%,#F3E8FF 45%,#E0F2FE 100%);
@@ -71,24 +70,15 @@ body::before,body::after{
   z-index:-1;
   pointer-events:none;
 }
-body::before{
-  width:280px;height:280px;
-  background:rgba(252,128,25,0.28);
-  top:-60px;left:-60px;
-}
-body::after{
-  width:310px;height:310px;
-  background:rgba(59,130,246,0.22);
-  bottom:40px;right:-70px;
-}
+body::before{width:280px;height:280px;background:rgba(252,128,25,0.28);top:-60px;left:-60px}
+body::after{width:310px;height:310px;background:rgba(59,130,246,0.22);bottom:40px;right:-70px}
 
-/* 3D Frosted Glass Header */
 .header{
-  background:rgba(255,255,255,0.76);
+  background:rgba(255,255,255,0.78);
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
   border-bottom:1px solid var(--glass-border);
-  padding:12px 16px;
+  padding:10px 14px;
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -97,205 +87,166 @@ body::after{
   z-index:40;
   box-shadow:0 8px 24px rgba(30,34,53,0.08);
 }
-.brand-logo-wrap{display:flex;align-items:center;gap:10px}
+.brand-logo-wrap{display:flex;align-items:center;gap:9px;cursor:pointer}
 .brand-3d-icon{
-  width:42px;height:42px;border-radius:13px;
+  width:40px;height:40px;border-radius:12px;
   background:#ffffff;
   overflow:hidden;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 6px 14px rgba(252,128,25,0.30), inset 0 2px 3px rgba(255,255,255,0.5);
+  box-shadow:0 6px 14px rgba(252,128,25,0.28);
   border:1.5px solid rgba(252,128,25,0.35);
 }
 .brand-3d-icon img{width:100%;height:100%;object-fit:contain;display:block}
-.loc-title{font-weight:800;font-size:18px;color:var(--sw-dark);letter-spacing:-0.3px}
-.loc-sub{font-size:11px;color:var(--sw-gray);font-weight:700;margin-top:1px}
+.loc-title{font-weight:800;font-size:17px;color:var(--sw-dark);letter-spacing:-0.3px}
+.loc-sub{font-size:10.5px;color:var(--sw-gray);font-weight:700;margin-top:1px}
 .live-pill{
   background:linear-gradient(145deg,#FFF3E8,#FFE2C6);
   color:var(--sw-orange-dark);
-  padding:5px 11px;border-radius:20px;font-size:11px;font-weight:800;
+  padding:5px 10px;border-radius:20px;font-size:10.5px;font-weight:800;
   box-shadow:0 3px 8px rgba(252,128,25,0.18);
   border:1px solid rgba(252,128,25,0.25);
+  cursor:pointer;
 }
 
-/* 3D Glass Cards & 3D Tactile Touch Buttons */
 .card{
   background:var(--glass-bg);
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
   border:1.5px solid var(--glass-border);
-  border-radius:22px;
-  padding:16px;
-  margin:13px;
-  box-shadow:
-    0 12px 28px rgba(30,34,53,0.08),
-    0 2px 6px rgba(30,34,53,0.04),
-    inset 0 1px 1px rgba(255,255,255,0.9);
-  transition:transform .18s ease, box-shadow .18s ease;
+  border-radius:20px;
+  padding:14px;
+  margin:12px;
+  box-shadow:0 10px 24px rgba(30,34,53,0.07), inset 0 1px 1px rgba(255,255,255,0.9);
 }
 .btn{
-  width:100%;padding:14px;border-radius:14px;border:none;font-weight:800;
+  width:100%;padding:13px;border-radius:14px;border:none;font-weight:800;
   background:linear-gradient(145deg,#FF9233,#E86500);
   color:#fff;font-size:14px;cursor:pointer;letter-spacing:.3px;
-  box-shadow:0 6px 0 #B84D00, 0 12px 20px rgba(252,128,25,0.32);
+  box-shadow:0 5px 0 #B84D00, 0 10px 18px rgba(252,128,25,0.30);
   transition:transform .1s ease, box-shadow .1s ease;
   margin-bottom:4px;
 }
-.btn:active{
-  transform:translateY(4px) scale(0.985);
-  box-shadow:0 2px 0 #B84D00, 0 5px 10px rgba(252,128,25,0.25);
-}
-.btn-green{
-  background:linear-gradient(145deg,#22C55E,#15803D);
-  box-shadow:0 6px 0 #0F5C2B, 0 12px 20px rgba(22,163,74,0.30);
-}
-.btn-green:active{box-shadow:0 2px 0 #0F5C2B, 0 5px 10px rgba(22,163,74,0.22)}
-.btn-blue{
-  background:linear-gradient(145deg,#2563EB,#1D4ED8);
-  box-shadow:0 6px 0 #1E3A8A, 0 12px 20px rgba(37,99,235,0.28);
-}
-.btn-red{
-  background:linear-gradient(145deg,#EF4444,#DC2626);
-  box-shadow:0 6px 0 #991B1B, 0 12px 20px rgba(220,38,38,0.28);
-}
+.btn:active{transform:translateY(3px) scale(0.985);box-shadow:0 2px 0 #B84D00}
+.btn-green{background:linear-gradient(145deg,#22C55E,#15803D);box-shadow:0 5px 0 #0F5C2B, 0 10px 18px rgba(22,163,74,0.28)}
+.btn-green:active{box-shadow:0 2px 0 #0F5C2B}
+.btn-blue{background:linear-gradient(145deg,#2563EB,#1D4ED8);box-shadow:0 5px 0 #1E3A8A, 0 10px 18px rgba(37,99,235,0.26)}
+.btn-red{background:linear-gradient(145deg,#EF4444,#DC2626);box-shadow:0 5px 0 #991B1B, 0 10px 18px rgba(220,38,38,0.26)}
 .btn-wa{
   background:linear-gradient(145deg,#25D366,#16A34A);
   color:#fff;padding:13px;border-radius:14px;border:none;font-weight:800;font-size:14px;cursor:pointer;width:100%;
   box-shadow:0 5px 0 #117A37, 0 10px 18px rgba(37,211,102,0.30);
-  transition:transform .1s ease, box-shadow .1s ease;
 }
-.btn-wa:active{transform:translateY(3px);box-shadow:0 2px 0 #117A37}
 .btn-outline{
   border:1.5px solid var(--sw-orange);color:var(--sw-orange-dark);
-  background:rgba(255,255,255,0.85);padding:11px;border-radius:13px;font-weight:800;font-size:13px;cursor:pointer;width:100%;
-  box-shadow:0 4px 10px rgba(252,128,25,0.12);
-  transition:transform .12s ease;
+  background:rgba(255,255,255,0.88);padding:10px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;width:100%;
 }
-.btn-outline:active{transform:scale(0.97)}
 .btn-call{
   border:1.5px solid #2563EB;color:#1D4ED8;background:rgba(239,246,255,0.9);
-  padding:11px;border-radius:13px;font-weight:800;font-size:13px;cursor:pointer;width:100%;
-  box-shadow:0 4px 10px rgba(37,99,235,0.12);
-  transition:transform .12s ease;
+  padding:10px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;width:100%;
 }
-.btn-call:active{transform:scale(0.97)}
 
 input,textarea,select{
-  width:100%;padding:13px 14px;
+  width:100%;padding:12px 13px;
   border:1.5px solid rgba(203,213,225,0.85);
-  border-radius:14px;margin:6px 0;font-size:14px;outline:none;
-  background:rgba(255,255,255,0.88);color:var(--sw-dark);
-  box-shadow:inset 0 2px 5px rgba(15,23,42,0.04);
+  border-radius:13px;margin:5px 0;font-size:14px;outline:none;
+  background:rgba(255,255,255,0.9);color:var(--sw-dark);
 }
 input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background:#fff}
 .hidden{display:none!important}
-.field-lbl{font-size:12px;font-weight:700;color:var(--sw-gray);display:block;margin-top:6px}
+.field-lbl{font-size:11.5px;font-weight:700;color:var(--sw-gray);display:block;margin-top:6px}
 
-/* Glass Search & 3D Category Bubbles */
 .sw-search-wrap{
   background:rgba(255,255,255,0.68);
   backdrop-filter:blur(14px);
-  padding:10px 14px 14px;
-  border-bottom-left-radius:24px;
-  border-bottom-right-radius:24px;
-  box-shadow:0 6px 18px rgba(30,34,53,0.05);
+  padding:10px 14px 12px;
+  border-bottom-left-radius:22px;
+  border-bottom-right-radius:22px;
 }
 .sw-search{
-  background:rgba(255,255,255,0.92);
+  background:rgba(255,255,255,0.95);
   border:1.5px solid rgba(226,232,240,0.9);
-  border-radius:14px;padding:12px 14px;font-weight:600;margin:0;
-  box-shadow:0 4px 12px rgba(0,0,0,0.04);
+  border-radius:14px;padding:11px 14px;font-weight:600;margin:0;
 }
-.cat-row{display:flex;gap:14px;overflow-x:auto;padding:14px 14px 8px;scrollbar-width:none}
+.cat-row{display:flex;gap:12px;overflow-x:auto;padding:12px 14px 6px;scrollbar-width:none}
 .cat-row::-webkit-scrollbar{display:none}
-.cat-bubble{text-align:center;min-width:70px;cursor:pointer;transition:transform .15s ease}
-.cat-bubble:active{transform:scale(0.92)}
+.cat-bubble{text-align:center;min-width:66px;cursor:pointer}
 .cat-circle{
-  width:64px;height:64px;border-radius:50%;
+  width:58px;height:58px;border-radius:50%;
   background:linear-gradient(145deg,#ffffff,#f1f5f9);
-  display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 6px;
-  box-shadow:0 8px 16px rgba(30,34,53,0.10), inset 0 2px 3px #fff;
+  display:flex;align-items:center;justify-content:center;font-size:25px;margin:0 auto 5px;
+  box-shadow:0 6px 14px rgba(30,34,53,0.10);
   border:2px solid rgba(255,255,255,0.9);
-  transition:.2s;
 }
 .cat-bubble.active .cat-circle{
   border-color:var(--sw-orange);
   background:linear-gradient(145deg,#FFF4E8,#FFD9B3);
-  transform:translateY(-3px);
-  box-shadow:0 10px 20px rgba(252,128,25,0.28);
+  transform:translateY(-2px);
 }
 .cat-label{font-size:11px;font-weight:800;color:var(--sw-dark)}
 
-/* 3D Restaurant Card */
+/* Restaurant Card + Inline Menu Preview on Home */
 .shop-card{
   background:var(--glass-bg);
   backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);
   border:1.5px solid var(--glass-border);
   border-radius:20px;margin:12px;overflow:hidden;
-  box-shadow:0 10px 24px rgba(30,34,53,0.08), 0 2px 6px rgba(30,34,53,0.04);
-  cursor:pointer;display:flex;gap:13px;padding:12px;align-items:center;
-  transition:transform .15s ease, box-shadow .15s ease;
+  box-shadow:0 10px 24px rgba(30,34,53,0.08);
+  padding:13px;
 }
-.shop-card:active{transform:scale(0.975);box-shadow:0 4px 12px rgba(30,34,53,0.06)}
+.shop-head-row{display:flex;gap:12px;align-items:center;cursor:pointer}
 .shop-thumb{
-  width:88px;height:96px;border-radius:16px;object-fit:cover;
+  width:78px;height:82px;border-radius:15px;object-fit:cover;
   background:var(--sw-orange-light);flex-shrink:0;
-  box-shadow:0 8px 16px rgba(0,0,0,0.16);
+  box-shadow:0 6px 14px rgba(0,0,0,0.14);
 }
-.rating-badge{display:inline-flex;align-items:center;gap:3px;background:var(--sw-green);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:7px;box-shadow:0 3px 8px rgba(22,163,74,0.25)}
+.rating-badge{display:inline-flex;align-items:center;gap:3px;background:var(--sw-green);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:7px}
 
-/* 3D Menu Item Card with Realistic Floor Shadow Under Every Item */
+.home-mini-menu{
+  display:flex;gap:10px;overflow-x:auto;padding-top:10px;margin-top:10px;
+  border-top:1px dashed rgba(203,213,225,0.8);scrollbar-width:none;
+}
+.home-mini-menu::-webkit-scrollbar{display:none}
+.mini-dish-chip{
+  min-width:118px;max-width:118px;
+  background:rgba(255,255,255,0.92);
+  border:1px solid #e2e8f0;
+  border-radius:14px;padding:7px;text-align:center;flex-shrink:0;cursor:pointer;
+  box-shadow:0 4px 10px rgba(30,34,53,0.06);
+}
+.mini-dish-chip img{width:100%;height:64px;object-fit:cover;border-radius:10px;display:block;margin-bottom:5px}
+
+/* Full Menu Item Card */
 .menu-item{
   display:flex;justify-content:space-between;gap:12px;
-  padding:14px;
-  margin:12px 0;
-  background:rgba(255,255,255,0.88);
+  padding:13px;margin:10px 0;
+  background:rgba(255,255,255,0.9);
   border:1px solid rgba(255,255,255,0.95);
   border-radius:18px;
-  position:relative;
-  box-shadow:
-    0 12px 22px -6px rgba(30,34,53,0.16),
-    0 4px 8px -2px rgba(252,128,25,0.08),
-    inset 0 1px 1px #fff;
-  transition:transform .15s ease;
+  box-shadow:0 10px 20px -6px rgba(30,34,53,0.14);
 }
-.menu-item::after{
-  content:'';
-  position:absolute;
-  left:10%;right:10%;bottom:-7px;height:8px;
-  background:radial-gradient(ellipse at center, rgba(30,34,53,0.22) 0%, rgba(30,34,53,0) 75%);
-  border-radius:50%;
-  pointer-events:none;
-}
-.menu-item:active{transform:scale(0.985)}
 .veg-dot{width:14px;height:14px;border:1.5px solid var(--sw-green);display:inline-flex;align-items:center;justify-content:center;border-radius:3px;margin-bottom:4px}
 .veg-dot span{width:7px;height:7px;background:var(--sw-green);border-radius:50%}
-.item-right{position:relative;width:106px;flex-shrink:0;text-align:center}
-.item-photo{
-  width:106px;height:94px;border-radius:15px;object-fit:cover;background:#f1f5f9;display:block;
-  box-shadow:0 10px 18px -4px rgba(15,23,42,0.28);
-  border:1.5px solid #fff;
-}
+.item-right{position:relative;width:104px;flex-shrink:0;text-align:center}
+.item-photo{width:104px;height:90px;border-radius:14px;object-fit:cover;background:#f1f5f9;display:block;border:1.5px solid #fff}
 .add-box{
-  position:relative;margin:-16px auto 0;width:86px;background:#fff;
+  position:relative;margin:-15px auto 0;width:84px;background:#fff;
   border:1.5px solid #e2e8f0;border-radius:10px;
-  box-shadow:0 5px 12px rgba(0,0,0,0.14);
-  display:flex;align-items:center;justify-content:space-around;height:33px;font-weight:800;color:var(--sw-green);font-size:14px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.12);
+  display:flex;align-items:center;justify-content:space-around;height:32px;font-weight:800;color:var(--sw-green);font-size:14px;
 }
 .add-btn-single{width:100%;height:100%;border:none;background:transparent;color:var(--sw-green);font-weight:800;font-size:13px;cursor:pointer}
 .qty-step{border:none;background:transparent;color:var(--sw-green);font-weight:900;font-size:16px;padding:0 8px;cursor:pointer}
 
-/* Floating Green Cart Strip */
 .float-cart{
-  position:fixed;bottom:72px;left:12px;right:12px;
+  position:fixed;bottom:68px;left:12px;right:12px;
   background:linear-gradient(145deg,#22C55E,#15803D);
-  color:#fff;padding:13px 16px;border-radius:16px;
+  color:#fff;padding:12px 16px;border-radius:15px;
   display:flex;justify-content:space-between;align-items:center;z-index:35;
   box-shadow:0 10px 24px rgba(22,163,74,0.40);cursor:pointer;font-weight:800;
 }
 
-/* Badges & Tracker */
-.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;background:var(--sw-orange-light);color:var(--sw-orange-dark)}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:800;background:var(--sw-orange-light);color:var(--sw-orange-dark)}
 .badge-green{background:#dcfce7;color:#15803d}
 .tracker-bar{display:flex;justify-content:space-between;margin:12px 0 6px;position:relative}
 .tracker-bar::before{content:'';position:absolute;top:11px;left:10%;right:10%;height:3px;background:#e2e8f0;z-index:1}
@@ -304,121 +255,82 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
 .t-step.done{color:var(--sw-green)}
 .t-step.done .t-dot{background:var(--sw-green)}
 
-/* 3D Glass Bottom Nav */
 .bottom{
   position:fixed;bottom:0;left:0;right:0;
-  background:rgba(255,255,255,0.82);
+  background:rgba(255,255,255,0.88);
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
-  display:flex;justify-content:space-around;padding:8px 0;
+  display:flex;justify-content:space-around;padding:7px 0;
   border-top:1px solid var(--glass-border);
   box-shadow:0 -6px 20px rgba(30,34,53,0.07);
   z-index:40;
 }
-.nav-item{text-align:center;font-size:11px;color:var(--sw-gray);font-weight:700;cursor:pointer;flex:1;padding:2px 0;transition:transform .12s ease}
-.nav-item:active{transform:scale(0.92)}
+.nav-item{text-align:center;font-size:11px;color:var(--sw-gray);font-weight:700;cursor:pointer;flex:1;padding:2px 0}
 .nav-item.active{color:var(--sw-orange-dark);font-weight:800}
 
-/* Bill, Chat & Portal Switch */
-.bill-box{background:rgba(255,255,255,0.82);border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin:10px 0;font-size:13px}
-.bill-line{display:flex;justify-content:space-between;margin:5px 0}
-.chat-box{height:44vh;overflow-y:auto;padding:10px;background:rgba(248,250,252,0.85);border-radius:14px;border:1px solid #e2e8f0;display:flex;flex-direction:column;gap:8px}
+.bill-box{background:rgba(255,255,255,0.85);border:1px solid #e2e8f0;border-radius:14px;padding:11px;margin:9px 0;font-size:13px}
+.bill-line{display:flex;justify-content:space-between;margin:4px 0}
+.chat-box{height:42vh;overflow-y:auto;padding:10px;background:rgba(248,250,252,0.85);border-radius:14px;border:1px solid #e2e8f0;display:flex;flex-direction:column;gap:8px}
 .msg{max-width:80%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.4;word-wrap:break-word}
-.msg-me{align-self:flex-end;background:linear-gradient(145deg,#FF9233,#E86500);color:#fff;border-bottom-right-radius:4px;box-shadow:0 4px 10px rgba(252,128,25,0.22)}
+.msg-me{align-self:flex-end;background:linear-gradient(145deg,#FF9233,#E86500);color:#fff;border-bottom-right-radius:4px}
 .msg-other{align-self:flex-start;background:#fff;border:1px solid #e2e8f0;color:var(--sw-dark);border-bottom-left-radius:4px}
 .msg-time{font-size:10px;opacity:.75;margin-top:3px;display:block}
 .pill-tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 12px 2px}
-.pill{padding:8px 14px;border-radius:20px;border:1px solid #d4d5d9;background:rgba(255,255,255,0.85);font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
+.pill{padding:8px 13px;border-radius:20px;border:1px solid #d4d5d9;background:rgba(255,255,255,0.88);font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
 .pill.active{background:var(--sw-orange);color:#fff;border-color:var(--sw-orange)}
-.copy-chip{background:#fff;border:1px solid #cbd5e1;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;margin-left:6px;color:var(--sw-dark)}
-.install-banner{background:linear-gradient(90deg,#FC8019,#e86c08);color:#fff;padding:10px 14px;margin:10px 12px 0;border-radius:14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;box-shadow:0 6px 16px rgba(252,128,25,0.28)}
-.portal-switch{display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(203,213,225,0.6)}
-.portal-chip{flex:1;padding:10px 6px;border-radius:13px;border:1.5px solid #cbd5e1;background:rgba(255,255,255,0.8);font-size:12px;font-weight:800;color:var(--sw-gray);cursor:pointer;text-align:center;transition:transform .12s ease}
-.portal-chip:active{transform:scale(0.95)}
-.portal-chip.active{border-color:var(--sw-orange);background:var(--sw-orange-light);color:var(--sw-orange-dark);box-shadow:0 4px 10px rgba(252,128,25,0.16)}
+.copy-chip{background:#fff;border:1px solid #cbd5e1;padding:3px 9px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;margin-left:5px}
+.install-banner{background:linear-gradient(90deg,#FC8019,#e86c08);color:#fff;padding:9px 14px;margin:8px 12px 0;border-radius:13px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800}
+.portal-switch{display:flex;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(203,213,225,0.6)}
+.portal-chip{flex:1;padding:9px 5px;border-radius:12px;border:1.5px solid #cbd5e1;background:rgba(255,255,255,0.85);font-size:11.5px;font-weight:800;color:var(--sw-gray);cursor:pointer;text-align:center}
+.portal-chip.active{border-color:var(--sw-orange);background:var(--sw-orange-light);color:var(--sw-orange-dark)}
 
 .recovery-notice{
-  background:rgba(255,243,232,0.92);
+  background:rgba(255,243,232,0.94);
   border:1.5px solid rgba(252,128,25,0.45);
-  border-radius:14px;
-  padding:12px;
-  margin:8px 0;
-  text-align:left;
-  font-size:12px;
-  line-height:1.45;
+  border-radius:13px;padding:10px;margin:7px 0;text-align:left;font-size:12px;line-height:1.4;
 }
 
-/* Modals, Trust Footer & Legal Policy Styles */
-.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.72);backdrop-filter:blur(8px);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.72);backdrop-filter:blur(8px);z-index:99;display:flex;align-items:center;justify-content:center;padding:14px}
 .modal-card{
-  background:rgba(255,255,255,0.95);
-  backdrop-filter:blur(20px);
-  border-radius:24px;padding:20px;width:100%;max-width:400px;text-align:center;
+  background:rgba(255,255,255,0.96);
+  border-radius:22px;padding:18px;width:100%;max-width:400px;text-align:center;
   box-shadow:0 24px 48px rgba(0,0,0,.35);
-  border:2.5px solid var(--sw-orange);
-  max-height:88vh;overflow-y:auto;
+  border:2px solid var(--sw-orange);
+  max-height:90vh;overflow-y:auto;
 }
-.timer-ring{width:66px;height:66px;border-radius:50%;background:var(--sw-orange-light);color:var(--sw-orange);font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;border:3px solid var(--sw-orange)}
-.kyc-thumb{width:100%;max-height:140px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;margin-top:6px}
-.qr-preview{width:170px;height:170px;object-fit:contain;border-radius:12px;border:2px solid var(--sw-orange);background:#fff;padding:6px;margin:8px auto;display:block}
-.loc-choice-box{background:rgba(248,250,252,0.85);border:1.5px solid #e2e8f0;border-radius:14px;padding:10px;margin:8px 0}
-.perm-row{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:11px 12px;border-radius:12px;margin:7px 0;font-size:13px;font-weight:700;text-align:left;border:1px solid #e2e8f0;cursor:pointer}
-.perm-row:active{transform:scale(0.98)}
+.timer-ring{width:62px;height:62px;border-radius:50%;background:var(--sw-orange-light);color:var(--sw-orange);font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;border:3px solid var(--sw-orange)}
+.kyc-thumb{width:100%;max-height:130px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;margin-top:5px}
+.qr-preview{width:165px;height:165px;object-fit:contain;border-radius:12px;border:2px solid var(--sw-orange);background:#fff;padding:6px;margin:8px auto;display:block}
+.loc-choice-box{background:rgba(248,250,252,0.88);border:1.5px solid #e2e8f0;border-radius:13px;padding:9px;margin:7px 0}
+.perm-row{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:10px 11px;border-radius:11px;margin:6px 0;font-size:12.5px;font-weight:700;text-align:left;border:1px solid #e2e8f0;cursor:pointer}
 
-/* Trust Logos, MSME Certificate Card & Legal Footer */
-.trust-footer{
-  background:rgba(255,255,255,0.78);
-  backdrop-filter:blur(16px);
-  border-top:1px solid var(--glass-border);
-  margin:18px 12px 10px;
-  border-radius:22px;
-  padding:16px 14px;
+/* COMPACT SINGLE-SLOT LEGAL & TRUST FOOTER */
+.compact-footer{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(226,232,240,0.9);
+  margin:14px 12px 6px;
+  border-radius:14px;
+  padding:8px 10px;
   text-align:center;
-  box-shadow:0 8px 24px rgba(30,34,53,0.06);
+  font-size:9.5px;
+  line-height:1.45;
+  color:var(--sw-gray);
 }
-.trust-badges-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
-.trust-pill{
-  background:rgba(255,255,255,0.92);
-  border:1px solid #e2e8f0;
-  border-radius:12px;
-  padding:8px 6px;
-  font-size:11px;font-weight:800;color:var(--sw-dark);
-  display:flex;align-items:center;justify-content:center;gap:5px;
-  box-shadow:0 3px 8px rgba(0,0,0,0.04);
-}
-.msme-card-box{
-  background:rgba(255,255,255,0.92);
-  border:1.5px solid rgba(252,128,25,0.32);
-  border-radius:16px;
-  padding:12px;
-  margin:10px 0;
-  text-align:left;
-}
-.msme-img-preview{
-  width:100%;
-  max-height:170px;
-  object-fit:contain;
-  border-radius:12px;
-  background:#fff;
-  border:1px solid #e2e8f0;
-  margin-top:8px;
+.compact-footer a, .compact-footer span.flink{
+  color:var(--sw-orange-dark);
+  font-weight:700;
+  text-decoration:none;
   cursor:pointer;
 }
-.policy-links-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0}
-.policy-link-btn{
-  background:rgba(255,243,232,0.92);
-  color:var(--sw-orange-dark);
-  border:1px solid rgba(252,128,25,0.28);
-  padding:6px 11px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;
-}
-.policy-body{text-align:left;font-size:12.5px;line-height:1.55;color:#334155;background:#f8fafc;padding:12px;border-radius:14px;border:1px solid #e2e8f0;margin:10px 0}
+.policy-body{text-align:left;font-size:12px;line-height:1.5;color:#334155;background:#f8fafc;padding:11px;border-radius:13px;border:1px solid #e2e8f0;margin:8px 0}
 </style>
 </head>
 <body oncontextmenu="return false;">
 
 <!-- 3D GLASS HEADER -->
 <div class="header">
-  <div class="brand-logo-wrap">
+  <div class="brand-logo-wrap" onclick="switchTab('home')">
     <div class="brand-3d-icon">
       <img id="headerLogoImg" src="" alt="Gangaji Logo">
     </div>
@@ -427,27 +339,27 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
       <div class="loc-sub" id="bgStatusSub">gangaji.xyz • Fast Local Delivery</div>
     </div>
   </div>
-  <div style="display:flex;align-items:center;gap:6px">
-    <button type="button" id="backToAdminBtn" class="hidden" onclick="returnToAdminAccount()" style="border:1.5px solid #16A34A;background:#dcfce7;color:#15803d;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer">🛡️ Admin</button>
-    <button type="button" onclick="openPermissionModal()" style="border:1px solid #e2e8f0;background:rgba(255,255,255,0.9);border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer">🔔 Alerts</button>
-    <div id="topRoleBadge" class="live-pill">● LIVE</div>
+  <div style="display:flex;align-items:center;gap:5px">
+    <button type="button" id="backToAdminBtn" class="hidden" onclick="returnToAdminAccount()" style="border:1.5px solid #16A34A;background:#dcfce7;color:#15803d;border-radius:20px;padding:4px 8px;font-size:10.5px;font-weight:800;cursor:pointer">🛡️ Admin</button>
+    <button type="button" onclick="openPermissionModal()" style="border:1px solid #e2e8f0;background:rgba(255,255,255,0.9);border-radius:20px;padding:4px 8px;font-size:10.5px;font-weight:800;cursor:pointer">🔔 Alerts</button>
+    <div id="topRoleBadge" class="live-pill" onclick="handleHeaderBadgeClick()">🔑 Login</div>
   </div>
 </div>
 
 <!-- INSTALL APP BANNER -->
 <div id="installBanner" class="install-banner hidden">
   <span>📲 Gangaji Official App Install Karein</span>
-  <button onclick="triggerPwaInstall()" style="background:#fff;color:var(--sw-orange);border:none;padding:7px 14px;border-radius:10px;font-weight:800;cursor:pointer">Install</button>
+  <button onclick="triggerPwaInstall()" style="background:#fff;color:var(--sw-orange);border:none;padding:6px 12px;border-radius:9px;font-weight:800;cursor:pointer">Install</button>
 </div>
 
-<!-- ================= STARTUP PERMISSION & BACKGROUND ALERT MODAL ================= -->
+<!-- ================= STARTUP PERMISSION MODAL ================= -->
 <div id="permissionModal" class="modal-overlay hidden">
   <div class="modal-card">
-    <div style="width:54px;height:54px;margin:0 auto 6px;border-radius:14px;overflow:hidden;border:1.5px solid var(--sw-orange);background:#fff">
+    <div style="width:48px;height:48px;margin:0 auto 5px;border-radius:12px;overflow:hidden;border:1.5px solid var(--sw-orange);background:#fff">
       <img id="permModalLogoImg" src="" alt="Gangaji" style="width:100%;height:100%;object-fit:contain">
     </div>
-    <h3 style="margin:0 0 6px;color:var(--sw-dark)">Zaroori App Permissions</h3>
-    <p style="font-size:12px;color:var(--sw-gray);margin:0 0 10px">Order alerts, background notifications aur live delivery ke liye neeche kisi bhi row par tap karein:</p>
+    <h3 style="margin:0 0 5px;font-size:16px">Zaroori App Permissions</h3>
+    <p style="font-size:11.5px;color:var(--sw-gray);margin:0 0 8px">Order alerts aur live delivery ke liye allow karein:</p>
     <div class="perm-row" onclick="requestSinglePermission('notif')">
       <span>🔔 Order & Background Notification</span>
       <span id="permNotifState" class="badge">Tap Allow</span>
@@ -460,20 +372,20 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
       <span>🔊 Order Ringtone & Vibration</span>
       <span id="permSoundState" class="badge badge-green">Ready</span>
     </div>
-    <p id="permHelpNote" class="hidden" style="font-size:11px;color:#b91c1c;background:#fee2e2;padding:8px;border-radius:10px;margin:8px 0 0;font-weight:700">
-      ⚠️ Browser mein Notification Blocked hai: Upar address bar mein <b>gangaji.xyz</b> ke paas bane icon par tap karke <b>Permissions → Notifications → Allow</b> karein.
+    <p id="permHelpNote" class="hidden" style="font-size:11px;color:#b91c1c;background:#fee2e2;padding:7px;border-radius:9px;margin:7px 0 0;font-weight:700">
+      ⚠️ Browser mein Notification Blocked hai: Address bar mein icon par tap karke Notifications Allow karein.
     </p>
-    <button type="button" class="btn btn-green" style="margin-top:12px" onclick="requestAllAppPermissions()">✅ Saari Permissions Allow Karein</button>
-    <button type="button" onclick="closePermissionModal()" style="border:none;background:none;color:var(--sw-gray);font-weight:700;font-size:12px;margin-top:8px;cursor:pointer">Baad Mein Karein</button>
+    <button type="button" class="btn btn-green" style="margin-top:10px" onclick="requestAllAppPermissions()">✅ Saari Permissions Allow Karein</button>
+    <button type="button" onclick="closePermissionModal()" style="border:none;background:none;color:var(--sw-gray);font-weight:700;font-size:12px;margin-top:6px;cursor:pointer">Baad Mein Karein</button>
   </div>
 </div>
 
 <!-- ================= LEGAL & PRIVACY POLICY MODAL ================= -->
 <div id="legalPolicyModal" class="modal-overlay hidden">
   <div class="modal-card">
-    <h3 id="legalModalTitle" style="margin:0 0 6px;color:var(--sw-dark)">📜 Privacy Policy</h3>
+    <h3 id="legalModalTitle" style="margin:0 0 5px;font-size:16px">📜 Privacy Policy</h3>
     <div id="legalModalContent" class="policy-body"></div>
-    <button type="button" class="btn" onclick="document.getElementById('legalPolicyModal').classList.add('hidden')">Samajh Gaya (Close)</button>
+    <button type="button" class="btn" onclick="document.getElementById('legalPolicyModal').classList.add('hidden')">Band Karein</button>
   </div>
 </div>
 
@@ -491,7 +403,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
   </div>
 </div>
 
-<!-- ================= 60-SEC (1 MINUTE) RIDER ORDER PICKUP POPUP ================= -->
+<!-- ================= 60-SEC RIDER ORDER PICKUP POPUP ================= -->
 <div id="riderOrderModal" class="modal-overlay hidden">
   <div class="modal-card" style="border-color:var(--sw-green)">
     <div class="timer-ring" id="riderOrderCountdown" style="border-color:var(--sw-green);color:var(--sw-green);background:#e6f6e6">60</div>
@@ -504,14 +416,13 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
   </div>
 </div>
 
-<!-- ================= MANDATORY RIDER WHATSAPP REPORT POPUP AFTER ACCEPTING ================= -->
+<!-- ================= MANDATORY RIDER WHATSAPP REPORT POPUP ================= -->
 <div id="riderWhatsAppModal" class="modal-overlay hidden">
   <div class="modal-card" style="border-color:#25D366">
-    <div style="font-size:44px;margin-bottom:6px">📲</div>
+    <div style="font-size:40px;margin-bottom:5px">📲</div>
     <h3 style="margin:0 0 6px;color:#15803d">Admin ko WhatsApp Report Bhejein</h3>
     <p id="riderWaPreviewText" style="font-size:12px;color:var(--sw-dark);background:#f8fafc;padding:10px;border-radius:12px;text-align:left;line-height:1.45;margin:8px 0 12px"></p>
     <button type="button" class="btn-wa" onclick="confirmSendRiderWhatsApp()">📲 Admin WhatsApp par Bhejein & Aage Badhein</button>
-    <small style="display:block;color:var(--sw-gray);margin-top:8px;font-size:11px">WhatsApp par report bhejne ke baad hi Pickup & Live GPS ka button khulega.</small>
   </div>
 </div>
 
@@ -528,137 +439,137 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
   </div>
 </div>
 
-<!-- ================= ALL-IN-ONE PORTAL LOGIN / REGISTER SCREEN ================= -->
-<div id="loginSection" class="card" style="margin-top:16px">
-  <div style="text-align:center;margin-bottom:12px">
-    <div style="width:74px;height:74px;margin:0 auto 8px;border-radius:20px;overflow:hidden;background:#fff;border:2px solid rgba(252,128,25,0.35);box-shadow:0 8px 18px rgba(30,34,53,0.12)">
-      <img id="loginPortalLogoImg" src="" alt="Gangaji Logo" style="width:100%;height:100%;object-fit:contain">
-    </div>
-    <b id="portalTitle" style="font-size:21px;color:var(--sw-dark)">Gangaji Khareedar Login</b><br>
-    <small id="portalSub" style="color:var(--sw-gray)">Number aur Password daal kar turant ID banayein ya login karein</small>
-  </div>
-
-  <!-- Main Login & Registration Form -->
-  <div id="authMainBox">
-    <input id="authPhone" placeholder="Mobile Number (10 digit)" maxlength="10" type="tel" oninput="onPhoneInputChange()">
-    <input id="authPass" type="password" placeholder="Password (Naya ya Purana)">
-
-    <!-- Common Name & Optional Gmail (Shown for Customer, Shopkeeper & Rider; hidden for Admin) -->
-    <div id="commonUserFields">
-      <input id="authName" placeholder="Aapka Poora Naam (Nayi ID ke liye)">
-      <input id="authGmail" type="email" placeholder="Gmail ID (Password bhoolne par reset ke liye)">
-    </div>
-
-    <!-- Shopkeeper Fields (Always visible when Dukaandar portal is selected) -->
-    <div id="shopExtra" class="hidden">
-      <input id="shopTitle" placeholder="Restaurant / Dhaba / Dukaan ka Naam">
-      <select id="shopCat">
-        <option value="Food & Fast Food">🍔 Food & Fast Food / Dhaba</option>
-        <option value="Sweets & Bakery">🍰 Sweets & Bakery</option>
-        <option value="Kirana & Daily Needs">🛍️ Kirana & General Store</option>
-        <option value="Vegetables & Fruits">🥦 Sabzi & Fal</option>
-      </select>
-      <input id="shopUpi" placeholder="Dukaan ka UPI ID (jaise 9876543210@ybl)">
-      <span class="field-lbl">📷 Dukaan ka UPI QR Code Upload Karein (Payout ke liye):</span>
-      <input id="shopQrInput" type="file" accept="image/*">
-      <small id="shopQrStatus" style="color:var(--sw-green);font-weight:700;display:block"></small>
-      <div style="display:flex;gap:8px">
-        <div style="flex:1">
-          <span class="field-lbl">⏰ Khulne ka Time:</span>
-          <input id="shopOpenTime" type="time" value="11:00">
-        </div>
-        <div style="flex:1">
-          <span class="field-lbl">🔒 Band Hone ka Time:</span>
-          <input id="shopCloseTime" type="time" value="23:00">
+<!-- ================= ON-DEMAND LOGIN / REGISTER MODAL (OPENS ONLY WHEN ORDERING OR CLICKING LOGIN) ================= -->
+<div id="loginModalOverlay" class="modal-overlay hidden">
+  <div class="modal-card" style="text-align:left">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <img id="loginPortalLogoImg" src="" alt="Gangaji" style="width:36px;height:36px;border-radius:10px;object-fit:contain;border:1px solid #e2e8f0">
+        <div>
+          <b id="portalTitle" style="font-size:16px;color:var(--sw-dark)">Order Bhejne Ke Liye Login</b><br>
+          <small id="portalSub" style="font-size:11px;color:var(--sw-gray)">Number aur Password daal kar turant aage badhein</small>
         </div>
       </div>
+      <button type="button" id="closeLoginModalBtn" onclick="closeLoginModal()" style="border:none;background:#f1f5f9;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer">✕</button>
+    </div>
 
-      <!-- Dual Location: GPS + Manual Area Selection -->
-      <div class="loc-choice-box">
-        <b style="font-size:12px;color:var(--sw-dark)">📍 Dukaan ki Location Set Karein (GPS ya Manual):</b>
-        <button type="button" class="btn-outline" onclick="captureShopGPS()" id="shopGpsBtn" style="margin:6px 0">📡 Option 1: Live GPS Location Pakdein</button>
-        <small id="shopGpsText" style="color:var(--sw-green);display:block;font-weight:700"></small>
+    <!-- Main Login & Registration Form -->
+    <div id="authMainBox">
+      <input id="authPhone" placeholder="Mobile Number (10 digit)" maxlength="10" type="tel" oninput="onPhoneInputChange()">
+      <input id="authPass" type="password" placeholder="Password (Naya ya Purana)">
 
-        <span class="field-lbl">🗺️ Option 2: Agar GPS kaam na kare toh Ilaka Chunein:</span>
-        <select id="shopManualArea" onchange="applyManualShopArea()">
-          <option value="">-- Dukaan ka Ilaka / Mohalla Chunein --</option>
-          <option value="Kusmara Main Market|27.1450|79.1850">Kusmara Main Market</option>
-          <option value="Kusmara Bus Stand / Chauraha|27.1462|79.1865">Kusmara Bus Stand / Chauraha</option>
-          <option value="Kusmara Bypass / Bewar Road|27.1430|79.1820">Kusmara Bypass / Bewar Road</option>
-          <option value="Kusmara Kishni Road|27.1475|79.1880">Kusmara Kishni Road</option>
-          <option value="Padampur / Aas-Paas Gaon|27.1380|79.1790">Padampur / Aas-Paas Gaon</option>
-          <option value="Other Local Area|27.1450|79.1850">Anya Ilaka (Neeche likhein)</option>
+      <div id="commonUserFields">
+        <input id="authName" placeholder="Aapka Poora Naam (Nayi ID ke liye)">
+        <input id="authGmail" type="email" placeholder="Gmail ID (Optional - Password reset ke liye)">
+      </div>
+
+      <!-- Shopkeeper Fields -->
+      <div id="shopExtra" class="hidden">
+        <input id="shopTitle" placeholder="Restaurant / Dhaba / Dukaan ka Naam">
+        <select id="shopCat">
+          <option value="Food & Fast Food">🍔 Food & Fast Food / Dhaba</option>
+          <option value="Sweets & Bakery">🍰 Sweets & Bakery</option>
+          <option value="Kirana & Daily Needs">🛍️ Kirana & General Store</option>
+          <option value="Vegetables & Fruits">🥦 Sabzi & Fal</option>
         </select>
-        <input id="shopManualLandmark" placeholder="Dukaan ka Pata / Landmark (jaise SBI Bank ke paas)">
+        <input id="shopUpi" placeholder="Dukaan ka UPI ID (jaise 9876543210@ybl)">
+        <span class="field-lbl">📷 Dukaan ka UPI QR Code Upload Karein:</span>
+        <input id="shopQrInput" type="file" accept="image/*">
+        <small id="shopQrStatus" style="color:var(--sw-green);font-weight:700;display:block"></small>
+        <div style="display:flex;gap:8px">
+          <div style="flex:1">
+            <span class="field-lbl">⏰ Khulne ka Time:</span>
+            <input id="shopOpenTime" type="time" value="11:00">
+          </div>
+          <div style="flex:1">
+            <span class="field-lbl">🔒 Band Hone ka Time:</span>
+            <input id="shopCloseTime" type="time" value="23:00">
+          </div>
+        </div>
+        <div class="loc-choice-box">
+          <b style="font-size:11.5px;color:var(--sw-dark)">📍 Dukaan ki Location (GPS ya Manual):</b>
+          <button type="button" class="btn-outline" onclick="captureShopGPS()" id="shopGpsBtn" style="margin:5px 0;font-size:12px">📡 Option 1: Live GPS Location Pakdein</button>
+          <small id="shopGpsText" style="color:var(--sw-green);display:block;font-weight:700"></small>
+          <select id="shopManualArea" onchange="applyManualShopArea()">
+            <option value="">-- Option 2: Ilaka / Mohalla Chunein --</option>
+            <option value="Kusmara Main Market|27.1450|79.1850">Kusmara Main Market</option>
+            <option value="Kusmara Bus Stand / Chauraha|27.1462|79.1865">Kusmara Bus Stand / Chauraha</option>
+            <option value="Kusmara Bypass / Bewar Road|27.1430|79.1820">Kusmara Bypass / Bewar Road</option>
+            <option value="Kusmara Kishni Road|27.1475|79.1880">Kusmara Kishni Road</option>
+            <option value="Padampur / Aas-Paas Gaon|27.1380|79.1790">Padampur / Aas-Paas Gaon</option>
+            <option value="Other Local Area|27.1450|79.1850">Anya Ilaka (Neeche likhein)</option>
+          </select>
+          <input id="shopManualLandmark" placeholder="Dukaan ka Pata / Landmark">
+        </div>
+      </div>
+
+      <!-- Delivery Man Fields -->
+      <div id="deliveryExtra" class="hidden">
+        <input id="delUpi" placeholder="Delivery Partner ka UPI ID">
+        <input id="delBikeNo" placeholder="Bike / Scooter Number (jaise UP84 AB 1234)" style="text-transform:uppercase">
+        <span class="field-lbl">🪪 ID Proof Photo (Zaroori):</span>
+        <input id="delAadhaarInput" type="file" accept="image/*">
+        <small id="delAadhaarStatus" style="color:var(--sw-green);font-weight:700;display:block"></small>
+        <span class="field-lbl">🏍️ Bike ki Photo (Number Plate ke saath - Zaroori):</span>
+        <input id="delBikePhotoInput" type="file" accept="image/*">
+        <small id="delBikePhotoStatus" style="color:var(--sw-green);font-weight:700;display:block"></small>
+        <span class="field-lbl">📷 Apna UPI QR Code (Optional):</span>
+        <input id="delQrInput" type="file" accept="image/*">
+        <small id="delQrStatus" style="color:var(--sw-green);font-weight:700;display:block"></small>
+      </div>
+
+      <!-- Secret Admin Button -->
+      <div id="adminSecretBox" class="hidden">
+        <button type="button" class="btn btn-green" style="margin-top:6px" onclick="handlePhonePassSubmit()">🔐 ADMIN LOGIN →</button>
+        <button type="button" id="exitAdminRouteBtn" class="hidden" onclick="exitAdminRouteMode()" style="border:none;background:none;width:100%;color:var(--sw-orange-dark);font-weight:800;margin-top:6px;font-size:12px;cursor:pointer">← Home Page par Wapas Jayein</button>
+      </div>
+
+      <div id="publicAuthSubmitBox">
+        <button type="button" id="authSubmitBtn" class="btn" style="margin-top:6px" onclick="handlePhonePassSubmit()">🚀 LOGIN & ORDER BHEJEIN →</button>
+      </div>
+
+      <!-- Password Mismatch Quick Reset -->
+      <div id="passwordMismatchResetBox" class="recovery-notice hidden">
+        <b style="color:var(--sw-orange-dark)">🔄 Naya Password Set Karna Hai?</b><br>
+        Is number par pehle se ID bani hai. Bina kisi error ke is password ko naya password bana sakte hain:
+        <button type="button" class="btn btn-green" style="margin-top:6px;padding:10px;font-size:12.5px" onclick="applyNewPasswordFromMismatch()">✅ Is Password Ko Naya Password Banayein</button>
+      </div>
+
+      <div style="text-align:center;margin-top:8px">
+        <button type="button" onclick="openGmailRecoveryBox()" style="border:none;background:none;color:var(--sw-orange-dark);font-weight:800;font-size:11.5px;cursor:pointer">📧 Password Bhool Gaye? Gmail se Reset Karein</button>
       </div>
     </div>
 
-    <!-- Delivery Man Fields (Always visible when Delivery Man portal is selected) -->
-    <div id="deliveryExtra" class="hidden">
-      <input id="delUpi" placeholder="Delivery Partner ka UPI ID (Kamai ke liye)">
-      <input id="delBikeNo" placeholder="Bike / Scooter Number (jaise UP84 AB 1234)" style="text-transform:uppercase">
-      <span class="field-lbl">🪪 ID Proof Photo (Zaroori):</span>
-      <input id="delAadhaarInput" type="file" accept="image/*">
-      <small id="delAadhaarStatus" style="color:var(--sw-green);font-weight:700;display:block"></small>
-      <span class="field-lbl">🏍️ Bike ki Photo (Number Plate ke saath - Zaroori):</span>
-      <input id="delBikePhotoInput" type="file" accept="image/*">
-      <small id="delBikePhotoStatus" style="color:var(--sw-green);font-weight:700;display:block"></small>
-      <span class="field-lbl">📷 Apna UPI QR Code (Optional):</span>
-      <input id="delQrInput" type="file" accept="image/*">
-      <small id="delQrStatus" style="color:var(--sw-green);font-weight:700;display:block"></small>
+    <!-- Gmail Password Reset Box -->
+    <div id="gmailRecoveryBox" class="hidden">
+      <div class="recovery-notice">
+        <b>📧 Gmail Se Password Reset Karein</b><br>
+        Apna Mobile Number aur Registered Gmail ID daal kar naya password set karein.
+      </div>
+      <input id="recPhone" placeholder="Mobile Number (10 digit)" maxlength="10" type="tel">
+      <input id="recGmail" type="email" placeholder="Registered Gmail ID">
+      <input id="recNewPass" type="password" placeholder="Naya Password likhein (Kam se kam 4 akshar)">
+      <button type="button" class="btn btn-green" style="margin-top:6px" onclick="resetPasswordViaGmail()">🔑 PASSWORD RESET KAREIN</button>
+      <button type="button" onclick="backToAuthMain()" style="border:none;background:none;width:100%;color:var(--sw-orange-dark);font-weight:800;margin-top:8px;font-size:12px;cursor:pointer">← Wapas Login par Jayein</button>
     </div>
 
-    <!-- Secret Admin Button (Only when 7251968540 or /admin is used) -->
-    <div id="adminSecretBox" class="hidden">
-      <button type="button" class="btn btn-green" style="margin-top:6px" onclick="handlePhonePassSubmit()">🔐 ADMIN LOGIN →</button>
-      <button type="button" id="exitAdminRouteBtn" class="hidden" onclick="exitAdminRouteMode()" style="border:none;background:none;width:100%;color:var(--sw-orange-dark);font-weight:800;margin-top:8px;font-size:12px;cursor:pointer">← Normal Login par Wapas Jayein</button>
+    <!-- Portal Switcher -->
+    <div class="portal-switch" id="publicPortalSwitchBar">
+      <div class="portal-chip active" id="pchip-customer" onclick="switchPortalMode('customer')">🛒 Khareedar</div>
+      <div class="portal-chip" id="pchip-shop" onclick="switchPortalMode('shop')">🏪 Dukaandar</div>
+      <div class="portal-chip" id="pchip-delivery" onclick="switchPortalMode('delivery')">🛵 Delivery Man</div>
     </div>
-
-    <div id="publicAuthSubmitBox">
-      <button type="button" id="authSubmitBtn" class="btn" style="margin-top:6px" onclick="handlePhonePassSubmit()">🚀 CONTINUE / LOGIN →</button>
-    </div>
-
-    <!-- Shown ONLY if user enters a different password for an existing account (No blocking error!) -->
-    <div id="passwordMismatchResetBox" class="recovery-notice hidden">
-      <b style="color:var(--sw-orange-dark)">🔄 Naya Password Set Karna Hai?</b><br>
-      Is number par pehle se ID bani hui hai aur aapne alag password dala hai. Bina kisi error ke aap is password ko naya password bana sakte hain:
-      <button type="button" class="btn btn-green" style="margin-top:8px;padding:11px;font-size:13px" onclick="applyNewPasswordFromMismatch()">✅ Is Password Ko Naya Password Banayein</button>
-    </div>
-
-    <div style="text-align:center;margin-top:10px">
-      <button type="button" onclick="openGmailRecoveryBox()" style="border:none;background:none;color:var(--sw-orange-dark);font-weight:800;font-size:12px;cursor:pointer">📧 Password Kho Gaya? Gmail se Reset Karein</button>
-    </div>
-  </div>
-
-  <!-- Gmail Password Reset Box -->
-  <div id="gmailRecoveryBox" class="hidden">
-    <div class="recovery-notice">
-      <b>📧 Gmail Se Password Reset Karein</b><br>
-      Apna 10-digit Mobile Number aur apni Gmail ID daal kar naya password set karein.
-    </div>
-    <input id="recPhone" placeholder="Mobile Number (10 digit)" maxlength="10" type="tel">
-    <input id="recGmail" type="email" placeholder="Registered Gmail ID (jaise name@gmail.com)">
-    <input id="recNewPass" type="password" placeholder="Naya Password likhein (Kam se kam 4 akshar)">
-    <button type="button" class="btn btn-green" style="margin-top:6px" onclick="resetPasswordViaGmail()">🔑 PASSWORD RESET KAREIN</button>
-    <button type="button" onclick="backToAuthMain()" style="border:none;background:none;width:100%;color:var(--sw-orange-dark);font-weight:800;margin-top:10px;font-size:12px;cursor:pointer">← Wapas Login par Jayein</button>
-  </div>
-
-  <!-- Separate Portals (Admin hidden from public) -->
-  <div class="portal-switch" id="publicPortalSwitchBar">
-    <div class="portal-chip active" id="pchip-customer" onclick="switchPortalMode('customer')">🛒 Khareedar</div>
-    <div class="portal-chip" id="pchip-shop" onclick="switchPortalMode('shop')">🏪 Dukaandar</div>
-    <div class="portal-chip" id="pchip-delivery" onclick="switchPortalMode('delivery')">🛵 Delivery Man</div>
   </div>
 </div>
 
-<!-- ================= CUSTOMER HOME (3D GLASS STYLE) ================= -->
-<div id="customerHome" class="hidden">
+<!-- ================= CUSTOMER HOME (OPENS DIRECTLY ON WEBSITE LOAD) ================= -->
+<div id="customerHome">
   <div id="browseShopsView">
     <div class="sw-search-wrap">
-      <input id="custSearch" class="sw-search" placeholder="🔍 Search for biryani, samosa, sweets, kirana..." oninput="renderShopsForCustomer()">
+      <input id="custSearch" class="sw-search" placeholder="🔍 Search pizza, burger, biryani, samosa, sweets, kirana..." oninput="renderShopsForCustomer()">
     </div>
 
-    <!-- 3D Category Bubbles -->
+    <!-- Category Bubbles -->
     <div class="cat-row">
       <div class="cat-bubble active" onclick="filterByCategory('ALL', this)">
         <div class="cat-circle">🍽️</div><div class="cat-label">All</div>
@@ -677,23 +588,23 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
       </div>
     </div>
 
-    <div style="padding:8px 16px 2px;font-weight:800;font-size:15px">Open Restaurants & Shops on Gangaji</div>
+    <div style="padding:6px 16px 2px;font-weight:800;font-size:14.5px">Open Restaurants & Menu on Gangaji</div>
     <div id="shopListArea"></div>
   </div>
 
-  <!-- Selected Restaurant Menu -->
+  <!-- Selected Restaurant Full Menu -->
   <div id="shopMenuArea" class="hidden">
     <div class="card" style="margin-bottom:8px">
-      <button onclick="backToShops()" style="border:none;background:none;color:var(--sw-orange-dark);font-weight:800;padding:0;margin-bottom:8px;cursor:pointer;font-size:13px">← Back to Restaurants</button>
+      <button onclick="backToShops()" style="border:none;background:none;color:var(--sw-orange-dark);font-weight:800;padding:0;margin-bottom:8px;cursor:pointer;font-size:13px">← Back to All Restaurants</button>
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div>
-          <h2 id="menuShopName" style="margin:0;font-size:20px"></h2>
+          <h2 id="menuShopName" style="margin:0;font-size:19px"></h2>
           <small id="menuShopCat" style="color:var(--sw-gray);font-weight:600"></small>
           <div id="menuShopLocInfo" style="font-size:11px;color:var(--sw-orange-dark);font-weight:700;margin-top:3px"></div>
         </div>
         <span class="rating-badge">★ 4.5</span>
       </div>
-      <hr style="border:none;border-top:1px solid rgba(203,213,225,0.6);margin:12px 0 4px">
+      <hr style="border:none;border-top:1px solid rgba(203,213,225,0.6);margin:10px 0 4px">
       <div id="menuItemsList"></div>
     </div>
 
@@ -724,10 +635,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
 
       <div class="bill-box" id="billSummaryBox"></div>
 
-      <!-- Step 1: Single Button -> Opens 60s Waiting Popup + Dukaan WhatsApp (wa.me) -->
+      <!-- Step 1: Single Button -> Triggers Login if needed, then 60s Waiting Popup + Dukaan WhatsApp -->
       <div id="step1ApprovalBox">
         <button type="button" class="btn btn-wa" onclick="sendOrderAndOpenShopWhatsApp()">📲 Order Request Bhejein + WhatsApp Alert (60s)</button>
-        <small style="display:block;text-align:center;color:var(--sw-gray);margin-top:6px;font-size:11px">Ek hi click mein 60-second popup aur dukaandar ke WhatsApp message khulega; accept hote hi Razorpay payment aayegi.</small>
+        <small style="display:block;text-align:center;color:var(--sw-gray);margin-top:6px;font-size:11px">Order bhejte hi login (agar nahi hai) aur 60-second shopkeeper approval shuru hoga.</small>
       </div>
 
       <!-- Waiting Spinner Box (60 seconds) -->
@@ -747,9 +658,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
             🔒 Exact Amount Locked: <span style="color:var(--sw-orange-dark);font-size:15px">₹<span id="lockedAmtText">0</span></span>
           </div>
           <button type="button" class="btn btn-green" onclick="startRazorpayPayment()">💳 Pay ₹<span id="payBtnAmt">0</span> Online (UPI / QR / Card)</button>
-          <small style="font-size:11px;color:var(--sw-gray);display:block;margin-top:8px;font-weight:600">
-            ⚡ Payment successful hote hi order apne aap confirm ho jayega.
-          </small>
         </div>
       </div>
     </div>
@@ -764,7 +672,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
 
 <!-- ================= SHOPKEEPER DASHBOARD ================= -->
 <div id="shopHome" class="hidden">
-  <!-- Permanent Order Request Box on Shopkeeper Screen -->
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <h4 style="margin:0">📩 Order Request <span class="badge">Permanent</span></h4>
@@ -783,7 +690,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
       <span id="shopLiveStatusBadge" class="badge badge-green">ONLINE</span>
     </div>
 
-    <!-- Shop Timing Editor -->
     <div style="background:rgba(248,250,252,0.85);border:1px solid #e2e8f0;padding:10px;border-radius:12px;margin-top:10px">
       <b style="font-size:12px">⏰ Dukaan Khulne aur Band Hone ka Time:</b>
       <div style="display:flex;gap:8px;align-items:center;margin-top:4px">
@@ -792,12 +698,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
         <input id="editCloseTime" type="time" style="margin:0;padding:8px">
         <button type="button" onclick="saveShopTimings()" style="background:var(--sw-orange);color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer">Save</button>
       </div>
-      <small style="font-size:11px;color:var(--sw-gray);display:block;margin-top:4px">Sirf is time ke beech customer ko aapki dukaan online dikhegi.</small>
     </div>
 
-    <!-- Shop Location Editor (GPS + Manual Option) -->
     <div style="background:rgba(248,250,252,0.85);border:1px solid #e2e8f0;padding:10px;border-radius:12px;margin-top:10px">
-      <b style="font-size:12px">📍 Dukaan ki Location Update Karein (GPS ya Manual):</b>
+      <b style="font-size:12px">📍 Dukaan ki Location Update Karein:</b>
       <small id="currentShopLocLabel" style="display:block;color:var(--sw-orange-dark);font-weight:700;margin:4px 0"></small>
       <button type="button" class="btn-outline" style="padding:8px;font-size:12px;margin-bottom:6px" onclick="updateDashboardShopGPS()">📡 Live GPS se Location Update Karein</button>
       <select id="dashShopManualArea" style="margin:4px 0;padding:9px;font-size:12px">
@@ -863,31 +767,27 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
 <!-- ================= HELP, CUSTOMER SUPPORT & EMAIL REPORT SECTION ================= -->
 <div id="chatSection" class="hidden">
   <div class="card">
-    <h3 style="margin:0 0 4px">🎧 Gangaji 24×7 Help & Customer Support</h3>
-    <small style="color:var(--sw-gray);font-weight:600">Order, Payment ya App se judi kisi bhi samasya ke liye turant sampark karein:</small>
+    <h3 style="margin:0 0 4px">🎧 Gangaji 24×7 Help & Support</h3>
+    <small style="color:var(--sw-gray);font-weight:600">Order, Payment ya App se judi samasya ke liye sampark karein:</small>
 
     <div style="display:flex;gap:8px;margin:10px 0">
       <button type="button" class="btn-call" style="flex:1" onclick="makePhoneCall('7251968540')">📞 Call Support</button>
-      <button type="button" class="btn-wa" style="flex:1;padding:11px;font-size:13px" onclick="openSupportWhatsApp()">💬 WhatsApp Help</button>
+      <button type="button" class="btn-wa" style="flex:1;padding:10px;font-size:13px" onclick="openSupportWhatsApp()">💬 WhatsApp Help</button>
     </div>
 
-    <div style="background:rgba(255,243,232,0.85);border:1.5px solid rgba(252,128,25,0.35);border-radius:14px;padding:12px;margin-top:8px">
-      <b style="font-size:13px;color:var(--sw-dark)">📧 Official Email par Samasya Report Karein:</b>
-      <div style="font-size:12px;color:var(--sw-orange-dark);font-weight:800;margin:3px 0 6px">
-        Support Email: adityaydvksm@gmail.com
-      </div>
-      <select id="reportIssueType" style="padding:10px;font-size:13px">
+    <div style="background:rgba(255,243,232,0.85);border:1.5px solid rgba(252,128,25,0.35);border-radius:14px;padding:11px;margin-top:8px">
+      <b style="font-size:12.5px;color:var(--sw-dark)">📧 Email par Samasya Report Karein (adityaydvksm@gmail.com):</b>
+      <select id="reportIssueType" style="padding:9px;font-size:13px">
         <option value="Order Delivery Issue">🛵 Order / Delivery Samasya</option>
         <option value="Payment / Refund Issue">💳 Payment / Refund Samasya</option>
         <option value="Shop / Food Quality Issue">🍔 Khana / Dukaan Samasya</option>
         <option value="App Technical Bug / Feedback">⚙️ App Bug / Anya Report</option>
       </select>
-      <textarea id="reportIssueMsg" rows="3" placeholder="Apni samasya ya Order ID yahan poori detail mein likhein..."></textarea>
-      <button type="button" class="btn btn-blue" style="margin-top:4px" onclick="sendEmailProblemReport()">📨 Email (adityaydvksm@gmail.com) par Report Bhejein</button>
+      <textarea id="reportIssueMsg" rows="2" placeholder="Apni samasya likhein..."></textarea>
+      <button type="button" class="btn btn-blue" style="margin-top:4px" onclick="sendEmailProblemReport()">📨 Email Report Bhejein</button>
     </div>
   </div>
 
-  <!-- Live In-App Chat with Admin -->
   <div class="card">
     <h3 id="chatHeaderTitle" style="margin:0 0 8px">💬 Live Admin Support Chat</h3>
     <div id="adminChatSelector" class="hidden" style="margin-bottom:10px">
@@ -901,7 +801,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
   </div>
 </div>
 
-<!-- ================= PROFILE TAB (WITH GMAIL ADD/EDIT + QR CODE FOR SHOP & RIDER) ================= -->
+<!-- ================= PROFILE TAB ================= -->
 <div id="profileSection" class="hidden">
   <div class="card">
     <h3 style="margin-top:0">👤 My Gangaji Account</h3>
@@ -909,95 +809,56 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
     <p><b>Mobile:</b> <span id="profPhone">-</span> <span class="badge badge-green">Active ID</span></p>
     <p><b>Portal:</b> <span id="profRole" class="badge">-</span></p>
 
-    <hr style="border:none;border-top:1px solid rgba(203,213,225,0.6);margin:12px 0">
-    <label class="field-lbl">📧 Recovery Gmail ID (Password kho jaye toh reset ke liye):</label>
-    <input id="profGmailInput" type="email" placeholder="Apni Gmail ID likhein (jaise name@gmail.com)">
-    <button type="button" class="btn-outline" style="margin-top:6px" onclick="saveProfileGmail()">💾 GMAIL SAVE KAREIN</button>
+    <hr style="border:none;border-top:1px solid rgba(203,213,225,0.6);margin:10px 0">
+    <label class="field-lbl">📧 Recovery Gmail ID (Password reset ke liye):</label>
+    <input id="profGmailInput" type="email" placeholder="Apni Gmail ID likhein">
+    <button type="button" class="btn-outline" style="margin-top:5px" onclick="saveProfileGmail()">💾 GMAIL SAVE KAREIN</button>
 
     <div id="profUpiBox" class="hidden">
-      <hr style="border:none;border-top:1px solid rgba(203,213,225,0.6);margin:12px 0">
+      <hr style="border:none;border-top:1px solid rgba(203,213,225,0.6);margin:10px 0">
       <label class="field-lbl">Mera UPI ID (Payout ke liye):</label>
       <input id="profUpiInput" placeholder="Apna UPI ID dalein">
-
-      <label class="field-lbl">📷 Mera UPI QR Code (Admin ko dikhega):</label>
+      <label class="field-lbl">📷 Mera UPI QR Code:</label>
       <img id="profQrPreview" class="qr-preview hidden" src="">
       <input id="profQrInput" type="file" accept="image/*">
       <small id="profQrStatus" style="color:var(--sw-green);font-weight:700;display:block;margin-bottom:6px"></small>
-
       <button class="btn-outline" onclick="updateMyUpiAndQr()">SAVE UPI ID & QR CODE</button>
     </div>
-    <hr style="border:none;border-top:1px solid rgba(203,213,225,0.6);margin:14px 0">
+    <hr style="border:none;border-top:1px solid rgba(203,213,225,0.6);margin:12px 0">
     <button class="btn btn-red" onclick="logout()">LOGOUT</button>
   </div>
 </div>
 
-<!-- ================= OFFICIAL TRUST BADGES, MSME CERTIFICATE, LEGAL POLICIES & CONTACT FOOTER ================= -->
-<footer class="trust-footer">
-  <div style="display:flex;align-items:center;justify-content:center;gap:8px">
-    <img id="footerLogoImg" src="" alt="Gangaji Logo" style="width:28px;height:28px;border-radius:8px;object-fit:contain;background:#fff;border:1px solid #e2e8f0">
-    <span style="font-weight:800;font-size:14px;color:var(--sw-dark)">🛡️ Gangaji Verified Platform</span>
-  </div>
-  <div style="font-size:11px;color:var(--sw-gray);margin-top:2px">Official Website: <b>www.gangaji.xyz</b> • Owner: <b>Aditya Yadav</b></div>
-
-  <div class="trust-badges-grid">
-    <div class="trust-pill">🏛️ MSME Udyam Registered</div>
-    <div class="trust-pill">💳 Razorpay Verified</div>
-    <div class="trust-pill">🔒 256-Bit SSL Secure</div>
-    <div class="trust-pill">⚡ Fast Doorstep Delivery</div>
-  </div>
-
-  <!-- MSME Udyam Certificate Disclosure Box -->
-  <div class="msme-card-box">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <b style="font-size:12px;color:var(--sw-dark)">🏛️ Ministry of MSME — Udyam Certificate</b>
-      <span class="badge badge-green">Micro • Services</span>
-    </div>
-    <div style="font-size:11px;color:var(--sw-gray);margin-top:4px;line-height:1.45">
-      <b>Enterprise:</b> GANGAJI • <b>Year:</b> 2026-27 (06/12/2026)<br>
-      <b>DIC:</b> Mainpuri (UP) • <b>MSME-DFO:</b> Agra (UP)
-    </div>
-    <img id="footerMsmeCertImg" class="msme-img-preview" src="" alt="Gangaji MSME Udyam Registration Certificate" onclick="openLegalPolicy('msme')">
-    <div style="font-size:10px;color:var(--sw-orange-dark);font-weight:700;margin-top:4px;text-align:center">Certificate par tap karke poori detail dekhein</div>
-  </div>
-
-  <div class="policy-links-row">
-    <button type="button" class="policy-link-btn" onclick="openLegalPolicy('privacy')">🔒 Privacy Policy</button>
-    <button type="button" class="policy-link-btn" onclick="openLegalPolicy('terms')">📜 Terms & Conditions</button>
-    <button type="button" class="policy-link-btn" onclick="openLegalPolicy('refund')">💰 Refund & Cancellation</button>
-    <button type="button" class="policy-link-btn" onclick="openLegalPolicy('shipping')">🛵 Shipping & Delivery</button>
-    <button type="button" class="policy-link-btn" onclick="openLegalPolicy('msme')">🏛️ MSME Disclosure</button>
-    <button type="button" class="policy-link-btn" onclick="openLegalPolicy('contact')">📞 Contact & Grievance</button>
-  </div>
-
-  <div style="font-size:11px;color:var(--sw-gray);margin-top:8px;line-height:1.5">
-    Grievance & Support Email: <a href="mailto:adityaydvksm@gmail.com" style="color:var(--sw-orange-dark);font-weight:800;text-decoration:none">adityaydvksm@gmail.com</a><br>
-    © 2026 Gangaji (gangaji.xyz). All Rights Reserved.
-  </div>
+<!-- ================= COMPACT SINGLE-SLOT LEGAL, MSME & TRUST FOOTER ================= -->
+<footer class="compact-footer">
+  <b>🛡️ Gangaji (www.gangaji.xyz)</b> • Owner: Aditya Yadav • 🏛️ MSME Udyam Reg. (Micro, Mainpuri/Agra UP) • 💳 Razorpay SSL Secured<br>
+  <span class="flink" onclick="openLegalPolicy('privacy')">Privacy Policy</span> •
+  <span class="flink" onclick="openLegalPolicy('terms')">Terms</span> •
+  <span class="flink" onclick="openLegalPolicy('refund')">Refund</span> •
+  <span class="flink" onclick="openLegalPolicy('shipping')">Delivery</span> •
+  <span class="flink" onclick="openLegalPolicy('msme')">MSME Certificate</span> •
+  <span class="flink" onclick="openLegalPolicy('contact')">Contact</span> •
+  <a href="mailto:adityaydvksm@gmail.com">adityaydvksm@gmail.com</a>
 </footer>
 
 <!-- ================= 3D GLASS BOTTOM NAVIGATION ================= -->
-<div id="bottomNav" class="bottom hidden">
+<div id="bottomNav" class="bottom">
   <div class="nav-item active" id="nav-home" onclick="switchTab('home')">🍊<br>Gangaji</div>
   <div class="nav-item" id="nav-orders" onclick="switchTab('orders')">📦<br>Orders</div>
-  <div class="nav-item" id="nav-chat" onclick="switchTab('chat')">🎧<br>Help & Support</div>
+  <div class="nav-item" id="nav-chat" onclick="switchTab('chat')">🎧<br>Help</div>
   <div class="nav-item" id="nav-profile" onclick="switchTab('profile')">👤<br>Account</div>
 </div>
 
 <script>
-// ========== APPLY BRAND LOGO & MSME CERTIFICATE IMAGES ==========
+// ========== APPLY BRAND LOGO ==========
 function applyBrandAndCertificateAssets() {
-  ["headerLogoImg", "permModalLogoImg", "loginPortalLogoImg", "footerLogoImg"].forEach(id => {
+  ["headerLogoImg", "permModalLogoImg", "loginPortalLogoImg"].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
       el.src = LOGO_IMG_URL;
       el.onerror = () => { el.style.display = "none"; };
     }
   });
-  const certEl = document.getElementById("footerMsmeCertImg");
-  if (certEl) {
-    certEl.src = MSME_CERT_IMG_URL;
-    certEl.onerror = () => { certEl.style.display = "none"; };
-  }
 }
 
 // ========== FIREBASE INITIALIZATION ==========
@@ -1018,7 +879,7 @@ try {
   fbAuth = firebase.auth();
 } catch (e) {}
 
-// ========== BACKGROUND SERVICE WORKER + WAKE LOCK + NOTIFICATIONS ==========
+// ========== SERVICE WORKER + WAKE LOCK + NOTIFICATIONS ==========
 let deferredPrompt = null;
 let swRegistration = null;
 let wakeLockObj = null;
@@ -1067,29 +928,15 @@ async function enableScreenWakeLock() {
   } catch (e) {}
 }
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && currentUser) {
-    enableScreenWakeLock();
-  }
+  if (document.visibilityState === "visible" && currentUser) enableScreenWakeLock();
 });
 
 function sendSystemNotification(title, bodyText) {
-  try {
-    if ("vibrate" in navigator) navigator.vibrate([400, 200, 400, 200, 600]);
-  } catch (e) {}
+  try { if ("vibrate" in navigator) navigator.vibrate([400, 200, 400, 200, 600]); } catch (e) {}
   if (!("Notification" in window) || Notification.permission !== "granted") return;
-
-  const opts = {
-    body: bodyText,
-    icon: LOGO_IMG_URL,
-    vibrate: [400, 200, 400, 200, 600],
-    requireInteraction: true,
-    tag: "gangaji-alert"
-  };
-
+  const opts = { body: bodyText, icon: LOGO_IMG_URL, vibrate: [400, 200, 400, 200, 600], requireInteraction: true, tag: "gangaji-alert" };
   if (swRegistration && swRegistration.showNotification) {
-    swRegistration.showNotification(title, opts).catch(() => {
-      new Notification(title, opts);
-    });
+    swRegistration.showNotification(title, opts).catch(() => new Notification(title, opts));
   } else {
     new Notification(title, opts);
   }
@@ -1100,27 +947,19 @@ function updatePermissionBadges() {
   const lEl = document.getElementById("permLocState");
   if ("Notification" in window) {
     if (Notification.permission === "granted") {
-      nEl.innerText = "Allowed ✅";
-      nEl.className = "badge badge-green";
+      nEl.innerText = "Allowed ✅"; nEl.className = "badge badge-green";
       document.getElementById("permHelpNote").classList.add("hidden");
     } else if (Notification.permission === "denied") {
-      nEl.innerText = "Blocked ⚠️";
-      nEl.className = "badge";
+      nEl.innerText = "Blocked ⚠️"; nEl.className = "badge";
       document.getElementById("permHelpNote").classList.remove("hidden");
     } else {
-      nEl.innerText = "Tap Allow";
-      nEl.className = "badge";
+      nEl.innerText = "Tap Allow"; nEl.className = "badge";
     }
   }
   if (navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: "geolocation" }).then(res => {
-      if (res.state === "granted") {
-        lEl.innerText = "Allowed ✅";
-        lEl.className = "badge badge-green";
-      } else {
-        lEl.innerText = "Tap Allow";
-        lEl.className = "badge";
-      }
+      if (res.state === "granted") { lEl.innerText = "Allowed ✅"; lEl.className = "badge badge-green"; }
+      else { lEl.innerText = "Tap Allow"; lEl.className = "badge"; }
     }).catch(() => {});
   }
 }
@@ -1138,21 +977,14 @@ function closePermissionModal() {
 async function requestSinglePermission(type) {
   playBeepSound();
   if (type === "notif" && "Notification" in window) {
-    if (Notification.permission === "denied") {
-      document.getElementById("permHelpNote").classList.remove("hidden");
-      return;
-    }
+    if (Notification.permission === "denied") { document.getElementById("permHelpNote").classList.remove("hidden"); return; }
     try { await Notification.requestPermission(); } catch (e) {}
   } else if (type === "loc" && navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(pos => {
-      custLat = pos.coords.latitude;
-      custLng = pos.coords.longitude;
-      shopTempLat = pos.coords.latitude;
-      shopTempLng = pos.coords.longitude;
+      custLat = pos.coords.latitude; custLng = pos.coords.longitude;
+      shopTempLat = pos.coords.latitude; shopTempLng = pos.coords.longitude;
       updatePermissionBadges();
-    }, () => {
-      document.getElementById("permHelpNote").classList.remove("hidden");
-    }, { enableHighAccuracy: true, timeout: 8000 });
+    }, () => document.getElementById("permHelpNote").classList.remove("hidden"), { enableHighAccuracy: true, timeout: 8000 });
   }
   updatePermissionBadges();
 }
@@ -1164,26 +996,17 @@ async function requestAllAppPermissions() {
   }
   if (navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(pos => {
-      custLat = pos.coords.latitude;
-      custLng = pos.coords.longitude;
-      shopTempLat = pos.coords.latitude;
-      shopTempLng = pos.coords.longitude;
+      custLat = pos.coords.latitude; custLng = pos.coords.longitude;
+      shopTempLat = pos.coords.latitude; shopTempLng = pos.coords.longitude;
       updatePermissionBadges();
-    }, () => {
-      updatePermissionBadges();
-    }, { enableHighAccuracy: true, timeout: 8000 });
+    }, () => updatePermissionBadges(), { enableHighAccuracy: true, timeout: 8000 });
   }
   await enableScreenWakeLock();
   updatePermissionBadges();
-  setTimeout(() => {
-    closePermissionModal();
-    if ("Notification" in window && Notification.permission === "granted") {
-      sendSystemNotification("Gangaji Ready 🔔", "Background order notifications aur alerts chalu ho gaye hain!");
-    }
-  }, 600);
+  setTimeout(closePermissionModal, 500);
 }
 
-// ========== LEGAL POLICIES, MSME DISCLOSURE & EMAIL SUPPORT FUNCTIONS ==========
+// ========== LEGAL POLICIES & MSME DISCLOSURE MODAL ==========
 function openLegalPolicy(type) {
   const titleEl = document.getElementById("legalModalTitle");
   const bodyEl = document.getElementById("legalModalContent");
@@ -1192,52 +1015,46 @@ function openLegalPolicy(type) {
     titleEl.innerText = "🔒 Privacy Policy — Gangaji";
     bodyEl.innerHTML = `
       <b>Effective Date:</b> 2026 | <b>Website:</b> www.gangaji.xyz<br><br>
-      1. <b>Data Collection:</b> Gangaji aapka Naam, Mobile Number, Gmail, Delivery Address aur GPS/Manual location sirf aapke order, delivery aur account security ke liye leta hai.<br>
+      1. <b>Data Collection:</b> Gangaji aapka Naam, Mobile Number, Gmail, Delivery Address aur GPS/Manual location sirf order, delivery aur account security ke liye leta hai.<br>
       2. <b>Payment Security:</b> Sabhi online payments <b>Razorpay</b> ke PCI-DSS Level-1 encrypted gateway se hote hain.<br>
-      3. <b>Data Protection & Rights:</b> Aapka personal data kisi teesri company ko becha nahi jata. Data correction ya deletion request ke liye <b>adityaydvksm@gmail.com</b> par sampark karein.<br>
+      3. <b>Data Protection:</b> Aapka personal data kisi teesri company ko becha nahi jata. Data correction/deletion ke liye <b>adityaydvksm@gmail.com</b> par sampark karein.<br>
       4. <b>Grievance Officer:</b> Aditya Yadav (Email: <b>adityaydvksm@gmail.com</b>).
     `;
   } else if (type === "terms") {
     titleEl.innerText = "📜 Terms & Conditions — Gangaji";
     bodyEl.innerHTML = `
       1. <b>Service Scope:</b> Gangaji (gangaji.xyz) ek local food, sweets, vegetables aur daily kirana delivery marketplace hai.<br>
-      2. <b>Order Confirmation:</b> Dukaandar ke 60-second acceptance aur customer ke online payment complete hone ke baad hi order final mana jata hai; 1 minute nikalne par order expire/timeout mana jata hai.<br>
-      3. <b>Fair Usage:</b> Galat address, abusive behavior ya fake order par account suspend/block kiya ja sakta hai.<br>
-      4. <b>Jurisdiction:</b> Sabhi vivadon ka nyayik kshetra Mainpuri, Uttar Pradesh rahega.
+      2. <b>Order Confirmation:</b> Dukaandar ke 60-second acceptance aur online payment complete hone ke baad hi order final mana jata hai; 1 minute nikalne par order expire/timeout hota hai.<br>
+      3. <b>Jurisdiction:</b> Sabhi vivadon ka nyayik kshetra Mainpuri, Uttar Pradesh rahega.
     `;
   } else if (type === "refund") {
     titleEl.innerText = "💰 Refund & Cancellation Policy";
     bodyEl.innerHTML = `
       1. <b>Order Cancellation:</b> Dukaandar dwara order accept karke preparation shuru karne se pehle order cancel kiya ja sakta hai.<br>
       2. <b>Failed / Double Payment:</b> Payment fail ya double debit hone par <b>3–5 working days</b> mein Razorpay dwara auto-refund ho jata hai.<br>
-      3. <b>Wrong / Missing Item:</b> Galat, adhoora ya kharab saman milne par delivery ke 2 ghante ke andar proof ke saath <b>adityaydvksm@gmail.com</b> par report karein.
+      3. <b>Wrong / Missing Item:</b> Galat ya kharab saman milne par delivery ke 2 ghante ke andar <b>adityaydvksm@gmail.com</b> par report karein.
     `;
   } else if (type === "shipping") {
     titleEl.innerText = "🛵 Shipping & Delivery Policy";
     bodyEl.innerHTML = `
-      1. <b>Delivery Time:</b> Shahar mein <b>25 se 40 minute</b> aur aas-paas ke gaon (dehat) mein <b>40 se 60 minute</b> ke andar delivery ki jati hai.<br>
-      2. <b>Delivery Charges:</b> Dukaan se 2 km ke andar (Shahar) <b>₹30</b> aur 2 km se zyada doori (Gaon/Dehat) ke liye <b>₹50</b> delivery shulk lagu hota hai.<br>
-      3. <b>Live Tracking:</b> Rider ke order pick karte hi aap live location aur call ke zariye track kar sakte hain.
+      1. <b>Delivery Time:</b> Shahar mein <b>25–40 minute</b> aur aas-paas ke gaon mein <b>40–60 minute</b> ke andar delivery ki jati hai.<br>
+      2. <b>Delivery Charges:</b> 2 km ke andar (Shahar) <b>₹30</b> aur 2 km se zyada doori (Gaon/Dehat) ke liye <b>₹50</b> delivery charge lagu hota hai.
     `;
   } else if (type === "msme") {
-    titleEl.innerText = "🏛️ MSME Udyam Registration Disclosure";
+    titleEl.innerText = "🏛️ MSME Udyam Registration Certificate";
     bodyEl.innerHTML = `
       <b>Ministry:</b> Ministry of Micro, Small and Medium Enterprises (Govt. of India)<br>
-      <b>Enterprise Name:</b> GANGAJI<br>
-      <b>Enterprise Type:</b> Micro<br>
-      <b>Classification Year & Date:</b> 2026-27 (06/12/2026)<br>
-      <b>Activity:</b> SERVICES<br>
-      <b>District Industries Centre:</b> MAINPURI (UTTAR PRADESH)<br>
-      <b>MSME-DFO:</b> AGRA (UTTAR PRADESH)<br>
+      <b>Enterprise Name:</b> GANGAJI • <b>Type:</b> Micro • <b>Activity:</b> SERVICES<br>
+      <b>Year:</b> 2026-27 (06/12/2026) • <b>DIC:</b> Mainpuri (UP) • <b>MSME-DFO:</b> Agra (UP)<br>
       <img src="${MSME_CERT_IMG_URL}" alt="MSME Certificate" style="width:100%;max-height:190px;object-fit:contain;border-radius:10px;border:1px solid #cbd5e1;margin-top:8px;background:#fff">
     `;
   } else if (type === "contact") {
     titleEl.innerText = "📞 Contact & Grievance Support";
     bodyEl.innerHTML = `
-      <b>Platform Name:</b> Gangaji (www.gangaji.xyz)<br>
+      <b>Platform:</b> Gangaji (www.gangaji.xyz)<br>
       <b>Owner & Grievance Officer:</b> Aditya Yadav<br>
-      <b>Official Support Email:</b> <a href="mailto:adityaydvksm@gmail.com">adityaydvksm@gmail.com</a><br>
-      <b>Customer Helpline / WhatsApp:</b> +91 7251968540<br>
+      <b>Support Email:</b> <a href="mailto:adityaydvksm@gmail.com">adityaydvksm@gmail.com</a><br>
+      <b>Helpline / WhatsApp:</b> +91 7251968540<br>
       <b>Service Area:</b> Kusmara, Mainpuri, Uttar Pradesh (205304)
     `;
   }
@@ -1282,13 +1099,14 @@ async function sendEmailProblemReport() {
 // ========== CONFIG & RAZORPAY LIVE CREDENTIALS ==========
 const BASE_DB = "https://propertyg-469fd-default-rtdb.firebaseio.com/food_app";
 const ADMIN_NUM = "7251968540";
-const ADMIN_PASS = "0420";
+const ADMIN_PASS = "042004";
 const ADMIN_UPI = "7251968540@ybl";
 const RAZORPAY_KEY_ID = "rzp_live_U8Qhdf4QKBTwam";
 
 let selectedRole = "customer";
 let selectedCatFilter = "ALL";
 let currentUser = null;
+let pendingActionAfterLogin = null; // Stores 'order' or tab name if user logged in mid-flow
 let pendingExistingUserForReset = null;
 let shopTempLat = null, shopTempLng = null, shopTempAreaName = "";
 let custLat = null, custLng = null, gpsChecked = false, custManualAreaName = "";
@@ -1329,10 +1147,33 @@ function isAdminRouteRequested() {
   return path === "/admin" || path.endsWith("/admin") || hash === "#admin" || search.includes("admin");
 }
 
+function openLoginModal(titleText, subText, postAction = null) {
+  pendingActionAfterLogin = postAction;
+  backToAuthMain();
+  document.getElementById("portalTitle").innerText = titleText || "Gangaji Login";
+  document.getElementById("portalSub").innerText = subText || "Number aur Password daal kar turant ID banayein ya login karein";
+  document.getElementById("publicPortalSwitchBar").classList.remove("hidden");
+  document.getElementById("exitAdminRouteBtn").classList.add("hidden");
+  document.getElementById("loginModalOverlay").classList.remove("hidden");
+  onPhoneInputChange();
+}
+
+function closeLoginModal() {
+  document.getElementById("loginModalOverlay").classList.add("hidden");
+  pendingActionAfterLogin = null;
+}
+
+function handleHeaderBadgeClick() {
+  if (!currentUser) {
+    openLoginModal("Gangaji Login", "Khareedar, Dukaandar ya Delivery Partner Login");
+  } else {
+    switchTab("profile");
+  }
+}
+
 function activateAdminRouteLoginUI() {
+  openLoginModal("🛡️ Gangaji Admin Panel", "Admin Password daal kar Dashboard kholein");
   document.getElementById("authPhone").value = ADMIN_NUM;
-  document.getElementById("portalTitle").innerText = "🛡️ Gangaji Admin Panel";
-  document.getElementById("portalSub").innerText = "Admin Password daal kar Dashboard kholein";
   document.getElementById("publicPortalSwitchBar").classList.add("hidden");
   document.getElementById("exitAdminRouteBtn").classList.remove("hidden");
   onPhoneInputChange();
@@ -1345,25 +1186,28 @@ function exitAdminRouteMode() {
   document.getElementById("exitAdminRouteBtn").classList.add("hidden");
   try { history.replaceState(null, "", "/"); } catch (e) {}
   switchPortalMode("customer");
-  onPhoneInputChange();
+  closeLoginModal();
 }
 
 window.onload = () => {
   applyBrandAndCertificateAssets();
   const saved = JSON.parse(localStorage.getItem("ke_user") || "null");
+
   if (isAdminRouteRequested() && (!saved || saved.role !== "admin")) {
     localStorage.removeItem("ke_user");
     currentUser = null;
+    loadShops();
     activateAdminRouteLoginUI();
     return;
   }
+
   if (saved) {
     currentUser = saved;
     enterApp();
-  }
-  const notifNotGranted = ("Notification" in window) && Notification.permission === "default";
-  if (!localStorage.getItem("gj_perm_prompted") || notifNotGranted) {
-    setTimeout(openPermissionModal, 700);
+  } else {
+    // Open Home Page directly without forcing login!
+    document.getElementById("topRoleBadge").innerText = "🔑 Login";
+    switchTab("home");
   }
 };
 
@@ -1460,8 +1304,8 @@ function switchPortalMode(role) {
   document.getElementById("deliveryExtra").classList.toggle("hidden", role !== "delivery");
 
   if (role === "customer") {
-    document.getElementById("portalTitle").innerText = "Gangaji Khareedar Login";
-    document.getElementById("portalSub").innerText = "Number aur Password daal kar turant ID banayein ya login karein";
+    document.getElementById("portalTitle").innerText = "Khareedar Login / New ID";
+    document.getElementById("portalSub").innerText = "Order bhejne ke liye Mobile Number aur Password dalein";
   } else if (role === "shop") {
     document.getElementById("portalTitle").innerText = "Restaurant / Dhaba Partner";
     document.getElementById("portalSub").innerText = "Dukaan details, UPI QR aur Location ke saath join karein";
@@ -1513,6 +1357,7 @@ async function handlePhonePassSubmit() {
     localStorage.removeItem("ke_admin_backup");
     currentUser = { phone: ADMIN_NUM, name: "Admin (Aditya Yadav)", role: "admin", upi: ADMIN_UPI };
     localStorage.setItem("ke_user", JSON.stringify(currentUser));
+    document.getElementById("loginModalOverlay").classList.add("hidden");
     enterApp();
     return;
   }
@@ -1529,7 +1374,7 @@ async function handlePhonePassSubmit() {
       if (existing.pass === pass) {
         currentUser = existing;
         localStorage.setItem("ke_user", JSON.stringify(currentUser));
-        enterApp();
+        onAuthSuccessComplete();
       } else {
         pendingExistingUserForReset = existing;
         document.getElementById("passwordMismatchResetBox").classList.remove("hidden");
@@ -1541,7 +1386,7 @@ async function handlePhonePassSubmit() {
     alert("Network issue aaya, dobara try karein.");
   } finally {
     btn.disabled = false;
-    btn.innerText = "🚀 CONTINUE / LOGIN →";
+    btn.innerText = "🚀 LOGIN & ORDER BHEJEIN →";
   }
 }
 
@@ -1608,7 +1453,28 @@ async function createNewAccountDirectly(phone, pass) {
   });
   currentUser = newUser;
   localStorage.setItem("ke_user", JSON.stringify(currentUser));
-  enterApp();
+  onAuthSuccessComplete();
+}
+
+function onAuthSuccessComplete() {
+  const nextAct = pendingActionAfterLogin;
+  pendingActionAfterLogin = null;
+  document.getElementById("loginModalOverlay").classList.add("hidden");
+
+  document.getElementById("topRoleBadge").innerText = "● " + currentUser.role.toUpperCase();
+  enableScreenWakeLock();
+  if (currentUser.role === "shop") startShopOrderListener();
+  if (currentUser.role === "delivery") startRiderOrderListener();
+  syncImpersonateBadge();
+
+  if (nextAct === "order" && currentUser.role === "customer") {
+    // Automatically continue sending the order that the customer clicked before login!
+    sendOrderAndOpenShopWhatsApp();
+  } else if (nextAct && ["orders","chat","profile"].includes(nextAct)) {
+    switchTab(nextAct);
+  } else {
+    switchTab("home");
+  }
 }
 
 async function applyNewPasswordFromMismatch() {
@@ -1626,8 +1492,8 @@ async function applyNewPasswordFromMismatch() {
   localStorage.setItem("ke_user", JSON.stringify(currentUser));
   pendingExistingUserForReset = null;
   document.getElementById("passwordMismatchResetBox").classList.add("hidden");
-  alert("✅ Naya Password Set Ho Gaya! Aap login ho rahe hain.");
-  enterApp();
+  alert("✅ Naya Password Set Ho Gaya!");
+  onAuthSuccessComplete();
 }
 
 async function resetPasswordViaGmail() {
@@ -1658,7 +1524,7 @@ async function resetPasswordViaGmail() {
   currentUser = { ...existing, pass: newPass, gmail };
   localStorage.setItem("ke_user", JSON.stringify(currentUser));
   alert("✅ Gmail verify hokar Naya Password Set Ho Gaya!");
-  enterApp();
+  onAuthSuccessComplete();
 }
 
 // ========== SHOP LOCATION: GPS OR MANUAL AREA ==========
@@ -1692,8 +1558,7 @@ function applyManualShopArea() {
 }
 
 function enterApp() {
-  document.getElementById("loginSection").classList.add("hidden");
-  document.getElementById("bottomNav").classList.remove("hidden");
+  document.getElementById("loginModalOverlay").classList.add("hidden");
   document.getElementById("topRoleBadge").innerText = "● " + currentUser.role.toUpperCase();
   enableScreenWakeLock();
   if (currentUser.role === "shop") startShopOrderListener();
@@ -1743,13 +1608,19 @@ function hideAllViews() {
 }
 
 function switchTab(tab) {
+  // Require login only when accessing Orders, Chat or Account while not logged in
+  if (!currentUser && tab !== "home") {
+    openLoginModal("Account Login", "Orders ya Account dekhne ke liye Mobile Number aur Password dalein", tab);
+    return;
+  }
+
   ["home","orders","chat","profile"].forEach(t => {
     document.getElementById("nav-"+t).classList.toggle("active", t === tab);
   });
   hideAllViews();
 
   if (tab === "home") {
-    if (currentUser.role === "customer") {
+    if (!currentUser || currentUser.role === "customer") {
       document.getElementById("customerHome").classList.remove("hidden");
       loadShops();
     } else if (currentUser.role === "shop") {
@@ -1808,7 +1679,7 @@ async function saveProfileGmail() {
       method: "PATCH", body: JSON.stringify({ gmail })
     });
   }
-  alert("✅ Recovery Gmail Save Ho Gayi! Password kho jaye toh is Gmail se reset kar sakte hain.");
+  alert("✅ Recovery Gmail Save Ho Gayi!");
 }
 
 async function updateMyUpiAndQr() {
@@ -1955,6 +1826,7 @@ function isShopRequestTimedOut(reqData, nowTs = Date.now()) {
 function startShopOrderListener() {
   if (shopPollInterval) clearInterval(shopPollInterval);
   shopPollInterval = setInterval(async () => {
+    if (!currentUser || currentUser.role !== "shop") return;
     try {
       const res = await fetch(`${BASE_DB}/order_requests/${currentUser.phone}.json`);
       const reqs = await res.json();
@@ -2125,10 +1997,11 @@ async function respondIncomingOrder(decision) {
   loadShopOrderRequests();
 }
 
-// ========== DELIVERY RIDER 60-SECOND (1-MINUTE) PICKUP POPUP + BACKGROUND NOTIFICATION ==========
+// ========== DELIVERY RIDER 60-SECOND PICKUP POPUP ==========
 function startRiderOrderListener() {
   if (riderPollInterval) clearInterval(riderPollInterval);
   riderPollInterval = setInterval(async () => {
+    if (!currentUser || currentUser.role !== "delivery") return;
     if (activeRiderModalOrderId || pendingRiderWaOrderId) return;
     try {
       const res = await fetch(`${BASE_DB}/orders.json`);
@@ -2170,16 +2043,12 @@ function showRiderOrderPopup(orderId, o) {
     left--;
     document.getElementById("riderOrderCountdown").innerText = left;
     if (left % 4 === 0) playBeepSound();
-    if (left <= 0) {
-      dismissRiderModal();
-    }
+    if (left <= 0) dismissRiderModal();
   }, 1000);
 }
 
 function dismissRiderModal() {
-  if (activeRiderModalOrderId) {
-    ignoredRiderOrders[activeRiderModalOrderId] = true;
-  }
+  if (activeRiderModalOrderId) ignoredRiderOrders[activeRiderModalOrderId] = true;
   clearInterval(riderModalCountdownTimer);
   document.getElementById("riderOrderModal").classList.add("hidden");
   activeRiderModalOrderId = null;
@@ -2278,9 +2147,7 @@ function updateDashboardShopGPS() {
     await fetch(`${BASE_DB}/users/shop_${currentUser.phone}.json`, { method: "PATCH", body: JSON.stringify(patch) });
     alert("✅ Dukaan ki Live GPS Location Update Ho Gayi!");
     loadMyShopMenu();
-  }, () => {
-    alert("GPS nahi mil paya — neeche dropdown se apna Manual Ilaka chunein!");
-  }, { enableHighAccuracy: true, timeout: 10000 });
+  }, () => alert("GPS nahi mil paya — neeche dropdown se apna Manual Ilaka chunein!"), { enableHighAccuracy: true, timeout: 10000 });
 }
 
 async function saveDashboardManualShopLoc() {
@@ -2312,12 +2179,8 @@ async function saveShopTimings() {
   currentUser.openTime = openTime;
   currentUser.closeTime = closeTime;
   localStorage.setItem("ke_user", JSON.stringify(currentUser));
-  await fetch(`${BASE_DB}/shops/${currentUser.phone}.json`, {
-    method: "PATCH", body: JSON.stringify({ openTime, closeTime })
-  });
-  await fetch(`${BASE_DB}/users/shop_${currentUser.phone}.json`, {
-    method: "PATCH", body: JSON.stringify({ openTime, closeTime })
-  });
+  await fetch(`${BASE_DB}/shops/${currentUser.phone}.json`, { method: "PATCH", body: JSON.stringify({ openTime, closeTime }) });
+  await fetch(`${BASE_DB}/users/shop_${currentUser.phone}.json`, { method: "PATCH", body: JSON.stringify({ openTime, closeTime }) });
   alert(`Timing Save Ho Gayi ✅ (${format12Hr(openTime)} se ${format12Hr(closeTime)})`);
   loadMyShopMenu();
 }
@@ -2344,10 +2207,10 @@ async function deleteShopItem(id) {
   loadMyShopMenu();
 }
 
-// ========== CUSTOMER BROWSING (ONLY SHOW OPEN SHOPS) ==========
+// ========== CUSTOMER HOME: SHOW ALL OPEN RESTAURANTS & THEIR MENU ITEMS ==========
 async function loadShops() {
   const area = document.getElementById("shopListArea");
-  area.innerHTML = "<div class='card' style='text-align:center;color:var(--sw-gray)'>Online restaurants & dhabas load ho rahe hain...</div>";
+  area.innerHTML = "<div class='card' style='text-align:center;color:var(--sw-gray)'>Open restaurants & menu load ho rahe hain...</div>";
   const res = await fetch(`${BASE_DB}/shops.json`);
   allShops = (await res.json()) || {};
   renderShopsForCustomer();
@@ -2371,7 +2234,8 @@ function renderShopsForCustomer() {
     if (!isShopCurrentlyOpen(s.openTime, s.closeTime)) return;
     if (selectedCatFilter !== "ALL" && s.shopCat !== selectedCatFilter) return;
 
-    const itemsArr = s.items ? Object.values(s.items) : [];
+    const itemsEntries = s.items ? Object.entries(s.items) : [];
+    const itemsArr = itemsEntries.map(e => e[1]);
     const matchShop = (s.shopTitle || "").toLowerCase().includes(q) || (s.shopCat || "").toLowerCase().includes(q);
     const matchItem = itemsArr.some(it => (it.name || "").toLowerCase().includes(q));
     if (q && !matchShop && !matchItem) return;
@@ -2381,22 +2245,42 @@ function renderShopsForCustomer() {
     const timeLabel = (s.openTime && s.closeTime) ? `${format12Hr(s.openTime)} - ${format12Hr(s.closeTime)}` : "Open Now";
     const areaBadge = s.shopArea ? ` • 📍 ${s.shopArea}` : "";
 
-    area.innerHTML += `<div class="shop-card" onclick="openShopMenu('${shopId}')">
-      <img class="shop-thumb" src="${firstImg}">
-      <div style="flex:1">
-        <div style="font-weight:800;font-size:16px;color:var(--sw-dark)">${s.shopTitle}</div>
-        <div style="margin:4px 0;display:flex;align-items:center;gap:6px">
-          <span class="rating-badge">★ 4.5</span>
-          <span style="font-size:12px;font-weight:700;color:var(--sw-dark)">• 25-30 mins</span>
+    // Show restaurant menu dishes directly on Home Page
+    let miniMenuHtml = "";
+    if (itemsEntries.length > 0) {
+      miniMenuHtml = `<div class="home-mini-menu">` + itemsEntries.map(([itemId, it]) => `
+        <div class="mini-dish-chip" onclick="openShopAndQuickAdd('${shopId}','${itemId}')">
+          <img src="${it.photo || LOGO_IMG_URL}" alt="${it.name}">
+          <div style="font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${it.name}</div>
+          <div style="font-size:11.5px;font-weight:800;color:var(--sw-green);margin-top:2px">₹${it.price} • +ADD</div>
         </div>
-        <div style="font-size:12px;color:var(--sw-gray)">${s.shopCat} • ⏰ ${timeLabel}${areaBadge}</div>
+      `).join("") + `</div>`;
+    }
+
+    area.innerHTML += `<div class="shop-card">
+      <div class="shop-head-row" onclick="openShopMenu('${shopId}')">
+        <img class="shop-thumb" src="${firstImg}">
+        <div style="flex:1">
+          <div style="font-weight:800;font-size:16px;color:var(--sw-dark)">${s.shopTitle}</div>
+          <div style="margin:3px 0;display:flex;align-items:center;gap:6px">
+            <span class="rating-badge">★ 4.5</span>
+            <span style="font-size:11.5px;font-weight:700;color:var(--sw-dark)">• 25-30 mins</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--sw-gray)">${s.shopCat} • ⏰ ${timeLabel}${areaBadge}</div>
+        </div>
       </div>
+      ${miniMenuHtml}
     </div>`;
   });
 
   if (visibleCount === 0) {
     area.innerHTML = "<div class='card' style='text-align:center;color:var(--sw-gray)'>Is samay koi dukaan/dhaba online nahi hai.</div>";
   }
+}
+
+function openShopAndQuickAdd(shopId, itemId) {
+  openShopMenu(shopId);
+  updateCart(itemId, 1);
 }
 
 function openShopMenu(shopId) {
@@ -2577,6 +2461,13 @@ async function sendOrderAndOpenShopWhatsApp() {
   const addr = document.getElementById("custAddress").value.trim();
   if (!addr) return alert("Apna Poora Address / Gaon ka naam likhein");
 
+  // Require login ONLY at the moment customer sends the order!
+  if (!currentUser) {
+    switchPortalMode("customer");
+    openLoginModal("Order Bhejne Ke Liye Login", "Apna Mobile Number aur Password dalein — order turant bhej diya jayega", "order");
+    return;
+  }
+
   const b = calculateOrderBreakdown();
   const reqPayload = {
     customerName: currentUser.name,
@@ -2623,7 +2514,7 @@ async function sendOrderAndOpenShopWhatsApp() {
     } else if ((latest && (latest.status === "Rejected" || latest.status === "Expired")) || sec <= 0) {
       clearInterval(custWaitInterval);
       resetCheckoutApprovalUI();
-      alert("Request Time Out! Dukaandar ne 60 second mein order accept nahi kiya. Kripya dobara try karein ya doosri dukaan chunein.");
+      alert("Request Time Out! Dukaandar ne 60 second mein order accept nahi kiya. Kripya dobara try karein.");
     }
   }, 1500);
 }
@@ -2721,7 +2612,7 @@ async function finalizeRazorpayOrder(razorpayPaymentId) {
   switchTab("orders");
 }
 
-// ========== DELIVERY MAN FUNCTIONS & MANDATORY WHATSAPP STEP ==========
+// ========== DELIVERY MAN FUNCTIONS ==========
 let cachedRiderOrders = {};
 async function loadDeliveryOrders() {
   document.getElementById("delUpiDisplay").innerText = `UPI: ${currentUser.upi} • Bike: ${currentUser.bikeNo || '-'}`;
@@ -2750,13 +2641,13 @@ async function loadDeliveryOrders() {
     if (o.status === "Pending") {
       actionBtns = `<button class="btn btn-green" onclick="acceptDelivery('${id}')">✅ ACCEPT ORDER (Earn ₹${o.deliveryCharge})</button>`;
     } else if (o.status === "Accepted" && !o.waReported) {
-      actionBtns = `<button class="btn-wa" onclick="openRiderWhatsAppPopup('${id}', cachedRiderOrders['${id}'])">📲 Pehle Admin WhatsApp par Bhejein (Aage Badhne ke Liye)</button>`;
+      actionBtns = `<button class="btn-wa" onclick="openRiderWhatsAppPopup('${id}', cachedRiderOrders['${id}'])">📲 Pehle Admin WhatsApp par Bhejein</button>`;
     } else if (o.status === "Accepted" && o.waReported) {
       actionBtns = `<button class="btn" onclick="startLiveDelivery('${id}')">🛵 PICKED UP (Start Live GPS)</button>`;
     } else if (o.status === "Picked") {
       actionBtns = `<button class="btn btn-green" onclick="completeDelivery('${id}')">🏁 MARK DELIVERED</button>`;
     } else {
-      actionBtns = `<div class="badge badge-green" style="width:100%;text-align:center;padding:8px">✅ Delivered (₹${o.deliveryCharge} aapke UPI par aayega)</div>`;
+      actionBtns = `<div class="badge badge-green" style="width:100%;text-align:center;padding:8px">✅ Delivered (₹${o.deliveryCharge})</div>`;
     }
 
     area.innerHTML += `<div class="card">
@@ -2770,12 +2661,10 @@ async function loadDeliveryOrders() {
         <b>Address:</b> ${o.customerAddress} (${o.distKm} km)<br>
         <b>Delivery Earning:</b> <span style="color:var(--sw-green);font-weight:800">₹${o.deliveryCharge}</span>
       </p>
-
       <div style="display:flex;gap:8px;margin-bottom:8px">
-        <button type="button" class="btn-call" style="flex:1" onclick="makePhoneCall('${o.customerPhone}')">📞 Call Customer</button>
-        ${shopPhone ? `<button type="button" class="btn-call" style="flex:1" onclick="makePhoneCall('${shopPhone}')">📞 Call Shop</button>` : ''}
+        <button type="button" class="btn-call" style="flex:1" onclick="makePhoneCall('${o.customerPhone}')">📞 Customer</button>
+        ${shopPhone ? `<button type="button" class="btn-call" style="flex:1" onclick="makePhoneCall('${shopPhone}')">📞 Shop</button>` : ''}
       </div>
-
       <div style="display:flex;gap:8px;margin-bottom:10px">
         <a href="${shopMap}" target="_blank" style="flex:1;text-decoration:none"><button class="btn-outline">🏪 Pickup Map</button></a>
         <a href="${custMap}" target="_blank" style="flex:1;text-decoration:none"><button class="btn-outline">🏡 Drop Map</button></a>
@@ -2886,14 +2775,12 @@ async function loadUserOrders() {
         <b style="font-size:16px">🏪 ${o.shopTitle}</b>
         <span class="badge ${s===4?'badge-green':''}">${o.status}</span>
       </div>
-
       <div class="tracker-bar">
         <div class="t-step ${s>=1?'done':''}"><div class="t-dot">1</div>Placed</div>
         <div class="t-step ${s>=2?'done':''}"><div class="t-dot">2</div>Accepted</div>
         <div class="t-step ${s>=3?'done':''}"><div class="t-dot">3</div>On Way</div>
         <div class="t-step ${s>=4?'done':''}"><div class="t-dot">✓</div>Delivered</div>
       </div>
-
       <p style="font-size:13px;margin:8px 0 4px">
         <b>Items:</b> ${itemsStr}<br>
         <b>Paid:</b> ₹${o.grandTotal} ✅ (ID: ${o.utr})<br>
@@ -2905,7 +2792,7 @@ async function loadUserOrders() {
   });
 }
 
-// ========== SECRET ADMIN PANEL (WITH PENDING VS SETTLED PAYOUT TRACKER) ==========
+// ========== SECRET ADMIN PANEL ==========
 let cachedAdminOrders = {};
 let cachedAdminShops = {};
 let cachedAdminUsers = {};
