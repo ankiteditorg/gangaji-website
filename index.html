@@ -12,10 +12,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
-// Auto-generate PWA Manifest & 3D Gangaji App Icon
+// Brand Assets URLs (GitHub: ankiteditorg/gangaji-website -> main)
+const GH_RAW_BASE = "https://raw.githubusercontent.com/ankiteditorg/gangaji-website/main/";
+const LOGO_FILE_NAME = "Food delivery_20261206_122500.png"; // Agar file ka poora naam alag ho toh yahan exact naam likhein
+const LOGO_IMG_URL = GH_RAW_BASE + encodeURIComponent(LOGO_FILE_NAME).replace(/%2F/g, "/");
+const MSME_CERT_IMG_URL = GH_RAW_BASE + "IMG_20261206_111518.jpg";
+
+// Auto-generate PWA Manifest with Gangaji Logo
 (function() {
-  const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF9436"/><stop offset="100%" stop-color="#E56300"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="url(#g)"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="220" fill="#ffffff">GJ</text></svg>`;
-  const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
   const manifest = {
     name: "Gangaji Delivery",
     short_name: "Gangaji",
@@ -24,8 +28,8 @@
     background_color: "#FFF6EE",
     theme_color: "#FC8019",
     icons: [
-      { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-      { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+      { src: LOGO_IMG_URL, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+      { src: LOGO_IMG_URL, sizes: "512x512", type: "image/png", purpose: "any maskable" }
     ]
   };
   const link = document.createElement("link");
@@ -95,12 +99,14 @@ body::after{
 }
 .brand-logo-wrap{display:flex;align-items:center;gap:10px}
 .brand-3d-icon{
-  width:38px;height:38px;border-radius:12px;
-  background:linear-gradient(145deg,#FF983F,#E56200);
-  color:#fff;font-weight:900;font-size:16px;
+  width:42px;height:42px;border-radius:13px;
+  background:#ffffff;
+  overflow:hidden;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 6px 14px rgba(252,128,25,0.42), inset 0 2px 3px rgba(255,255,255,0.5);
+  box-shadow:0 6px 14px rgba(252,128,25,0.30), inset 0 2px 3px rgba(255,255,255,0.5);
+  border:1.5px solid rgba(252,128,25,0.35);
 }
+.brand-3d-icon img{width:100%;height:100%;object-fit:contain;display:block}
 .loc-title{font-weight:800;font-size:18px;color:var(--sw-dark);letter-spacing:-0.3px}
 .loc-sub{font-size:11px;color:var(--sw-gray);font-weight:700;margin-top:1px}
 .live-pill{
@@ -359,9 +365,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
 .perm-row{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:11px 12px;border-radius:12px;margin:7px 0;font-size:13px;font-weight:700;text-align:left;border:1px solid #e2e8f0;cursor:pointer}
 .perm-row:active{transform:scale(0.98)}
 
-/* Original Website Trust Logos & Legal Footer */
+/* Trust Logos, MSME Certificate Card & Legal Footer */
 .trust-footer{
-  background:rgba(255,255,255,0.72);
+  background:rgba(255,255,255,0.78);
   backdrop-filter:blur(16px);
   border-top:1px solid var(--glass-border);
   margin:18px 12px 10px;
@@ -372,7 +378,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
 }
 .trust-badges-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
 .trust-pill{
-  background:rgba(255,255,255,0.9);
+  background:rgba(255,255,255,0.92);
   border:1px solid #e2e8f0;
   border-radius:12px;
   padding:8px 6px;
@@ -380,9 +386,27 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
   display:flex;align-items:center;justify-content:center;gap:5px;
   box-shadow:0 3px 8px rgba(0,0,0,0.04);
 }
+.msme-card-box{
+  background:rgba(255,255,255,0.92);
+  border:1.5px solid rgba(252,128,25,0.32);
+  border-radius:16px;
+  padding:12px;
+  margin:10px 0;
+  text-align:left;
+}
+.msme-img-preview{
+  width:100%;
+  max-height:170px;
+  object-fit:contain;
+  border-radius:12px;
+  background:#fff;
+  border:1px solid #e2e8f0;
+  margin-top:8px;
+  cursor:pointer;
+}
 .policy-links-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0}
 .policy-link-btn{
-  background:rgba(255,243,232,0.9);
+  background:rgba(255,243,232,0.92);
   color:var(--sw-orange-dark);
   border:1px solid rgba(252,128,25,0.28);
   padding:6px 11px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;
@@ -395,7 +419,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
 <!-- 3D GLASS HEADER -->
 <div class="header">
   <div class="brand-logo-wrap">
-    <div class="brand-3d-icon">GJ</div>
+    <div class="brand-3d-icon">
+      <img id="headerLogoImg" src="" alt="Gangaji Logo">
+    </div>
     <div>
       <div class="loc-title">Gangaji</div>
       <div class="loc-sub" id="bgStatusSub">gangaji.xyz • Fast Local Delivery</div>
@@ -417,7 +443,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
 <!-- ================= STARTUP PERMISSION & BACKGROUND ALERT MODAL ================= -->
 <div id="permissionModal" class="modal-overlay hidden">
   <div class="modal-card">
-    <div style="font-size:40px;margin-bottom:4px">🔔</div>
+    <div style="width:54px;height:54px;margin:0 auto 6px;border-radius:14px;overflow:hidden;border:1.5px solid var(--sw-orange);background:#fff">
+      <img id="permModalLogoImg" src="" alt="Gangaji" style="width:100%;height:100%;object-fit:contain">
+    </div>
     <h3 style="margin:0 0 6px;color:var(--sw-dark)">Zaroori App Permissions</h3>
     <p style="font-size:12px;color:var(--sw-gray);margin:0 0 10px">Order alerts, background notifications aur live delivery ke liye neeche kisi bhi row par tap karein:</p>
     <div class="perm-row" onclick="requestSinglePermission('notif')">
@@ -503,7 +531,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
 <!-- ================= ALL-IN-ONE PORTAL LOGIN / REGISTER SCREEN ================= -->
 <div id="loginSection" class="card" style="margin-top:16px">
   <div style="text-align:center;margin-bottom:12px">
-    <div id="portalIcon" style="font-size:38px">🍔</div>
+    <div style="width:74px;height:74px;margin:0 auto 8px;border-radius:20px;overflow:hidden;background:#fff;border:2px solid rgba(252,128,25,0.35);box-shadow:0 8px 18px rgba(30,34,53,0.12)">
+      <img id="loginPortalLogoImg" src="" alt="Gangaji Logo" style="width:100%;height:100%;object-fit:contain">
+    </div>
     <b id="portalTitle" style="font-size:21px;color:var(--sw-dark)">Gangaji Khareedar Login</b><br>
     <small id="portalSub" style="color:var(--sw-gray)">Number aur Password daal kar turant ID banayein ya login karein</small>
   </div>
@@ -900,16 +930,33 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
   </div>
 </div>
 
-<!-- ================= OFFICIAL TRUST BADGES, LEGAL POLICIES & CONTACT FOOTER ================= -->
+<!-- ================= OFFICIAL TRUST BADGES, MSME CERTIFICATE, LEGAL POLICIES & CONTACT FOOTER ================= -->
 <footer class="trust-footer">
-  <div style="font-weight:800;font-size:14px;color:var(--sw-dark)">🛡️ Gangaji Verified Platform</div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:8px">
+    <img id="footerLogoImg" src="" alt="Gangaji Logo" style="width:28px;height:28px;border-radius:8px;object-fit:contain;background:#fff;border:1px solid #e2e8f0">
+    <span style="font-weight:800;font-size:14px;color:var(--sw-dark)">🛡️ Gangaji Verified Platform</span>
+  </div>
   <div style="font-size:11px;color:var(--sw-gray);margin-top:2px">Official Website: <b>www.gangaji.xyz</b> • Owner: <b>Aditya Yadav</b></div>
 
   <div class="trust-badges-grid">
-    <div class="trust-pill">🔒 256-Bit SSL Secure</div>
+    <div class="trust-pill">🏛️ MSME Udyam Registered</div>
     <div class="trust-pill">💳 Razorpay Verified</div>
-    <div class="trust-pill">🍽️ Hygiene & Quality Check</div>
+    <div class="trust-pill">🔒 256-Bit SSL Secure</div>
     <div class="trust-pill">⚡ Fast Doorstep Delivery</div>
+  </div>
+
+  <!-- MSME Udyam Certificate Disclosure Box -->
+  <div class="msme-card-box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b style="font-size:12px;color:var(--sw-dark)">🏛️ Ministry of MSME — Udyam Certificate</b>
+      <span class="badge badge-green">Micro • Services</span>
+    </div>
+    <div style="font-size:11px;color:var(--sw-gray);margin-top:4px;line-height:1.45">
+      <b>Enterprise:</b> GANGAJI • <b>Year:</b> 2026-27 (06/12/2026)<br>
+      <b>DIC:</b> Mainpuri (UP) • <b>MSME-DFO:</b> Agra (UP)
+    </div>
+    <img id="footerMsmeCertImg" class="msme-img-preview" src="" alt="Gangaji MSME Udyam Registration Certificate" onclick="openLegalPolicy('msme')">
+    <div style="font-size:10px;color:var(--sw-orange-dark);font-weight:700;margin-top:4px;text-align:center">Certificate par tap karke poori detail dekhein</div>
   </div>
 
   <div class="policy-links-row">
@@ -917,6 +964,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
     <button type="button" class="policy-link-btn" onclick="openLegalPolicy('terms')">📜 Terms & Conditions</button>
     <button type="button" class="policy-link-btn" onclick="openLegalPolicy('refund')">💰 Refund & Cancellation</button>
     <button type="button" class="policy-link-btn" onclick="openLegalPolicy('shipping')">🛵 Shipping & Delivery</button>
+    <button type="button" class="policy-link-btn" onclick="openLegalPolicy('msme')">🏛️ MSME Disclosure</button>
     <button type="button" class="policy-link-btn" onclick="openLegalPolicy('contact')">📞 Contact & Grievance</button>
   </div>
 
@@ -935,6 +983,22 @@ input:focus,textarea:focus,select:focus{border-color:var(--sw-orange);background
 </div>
 
 <script>
+// ========== APPLY BRAND LOGO & MSME CERTIFICATE IMAGES ==========
+function applyBrandAndCertificateAssets() {
+  ["headerLogoImg", "permModalLogoImg", "loginPortalLogoImg", "footerLogoImg"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.src = LOGO_IMG_URL;
+      el.onerror = () => { el.style.display = "none"; };
+    }
+  });
+  const certEl = document.getElementById("footerMsmeCertImg");
+  if (certEl) {
+    certEl.src = MSME_CERT_IMG_URL;
+    certEl.onerror = () => { certEl.style.display = "none"; };
+  }
+}
+
 // ========== FIREBASE INITIALIZATION ==========
 const firebaseConfig = {
   apiKey: "AIzaSyBREII8XJ10px5jsl-hGDF8440rOBDCv_A",
@@ -1015,6 +1079,7 @@ function sendSystemNotification(title, bodyText) {
 
   const opts = {
     body: bodyText,
+    icon: LOGO_IMG_URL,
     vibrate: [400, 200, 400, 200, 600],
     requireInteraction: true,
     tag: "gangaji-alert"
@@ -1117,7 +1182,7 @@ async function requestAllAppPermissions() {
   }, 600);
 }
 
-// ========== LEGAL POLICIES & EMAIL SUPPORT FUNCTIONS ==========
+// ========== LEGAL POLICIES, MSME DISCLOSURE & EMAIL SUPPORT FUNCTIONS ==========
 function openLegalPolicy(type) {
   const titleEl = document.getElementById("legalModalTitle");
   const bodyEl = document.getElementById("legalModalContent");
@@ -1126,32 +1191,44 @@ function openLegalPolicy(type) {
     titleEl.innerText = "🔒 Privacy Policy — Gangaji";
     bodyEl.innerHTML = `
       <b>Effective Date:</b> 2026 | <b>Website:</b> www.gangaji.xyz<br><br>
-      1. <b>Data Collection:</b> Gangaji aapka Naam, Mobile Number, Gmail, Delivery Address aur GPS/Manual location sirf aapke order aur account security ke liye leta hai.<br>
+      1. <b>Data Collection:</b> Gangaji aapka Naam, Mobile Number, Gmail, Delivery Address aur GPS/Manual location sirf aapke order, delivery aur account security ke liye leta hai.<br>
       2. <b>Payment Security:</b> Sabhi online payments <b>Razorpay</b> ke PCI-DSS Level-1 encrypted gateway se hote hain.<br>
-      3. <b>Data Protection:</b> Aapka personal data kisi teesri company ko becha nahi jata.<br>
+      3. <b>Data Protection & Rights:</b> Aapka personal data kisi teesri company ko becha nahi jata. Data correction ya deletion request ke liye <b>adityaydvksm@gmail.com</b> par sampark karein.<br>
       4. <b>Grievance Officer:</b> Aditya Yadav (Email: <b>adityaydvksm@gmail.com</b>).
     `;
   } else if (type === "terms") {
     titleEl.innerText = "📜 Terms & Conditions — Gangaji";
     bodyEl.innerHTML = `
       1. <b>Service Scope:</b> Gangaji (gangaji.xyz) ek local food, sweets, vegetables aur daily kirana delivery marketplace hai.<br>
-      2. <b>Order Confirmation:</b> Dukaandar ke 60-second acceptance aur customer ke online payment complete hone ke baad hi order final mana jata hai.<br>
-      3. <b>Fair Usage:</b> Galat address ya fake order par account block kiya ja sakta hai.<br>
+      2. <b>Order Confirmation:</b> Dukaandar ke 60-second acceptance aur customer ke online payment complete hone ke baad hi order final mana jata hai; 1 minute nikalne par order expire/timeout mana jata hai.<br>
+      3. <b>Fair Usage:</b> Galat address, abusive behavior ya fake order par account suspend/block kiya ja sakta hai.<br>
       4. <b>Jurisdiction:</b> Sabhi vivadon ka nyayik kshetra Mainpuri, Uttar Pradesh rahega.
     `;
   } else if (type === "refund") {
     titleEl.innerText = "💰 Refund & Cancellation Policy";
     bodyEl.innerHTML = `
-      1. <b>Order Cancellation:</b> Dukaandar dwara khana banana shuru karne se pehle order cancel kiya ja sakta hai.<br>
-      2. <b>Failed / Double Payment:</b> Payment fail hone par <b>3–5 working days</b> mein Razorpay dwara auto-refund ho jata hai.<br>
-      3. <b>Wrong / Missing Item:</b> Galat ya kharab saman milne par 2 ghante ke andar <b>adityaydvksm@gmail.com</b> par report karein.
+      1. <b>Order Cancellation:</b> Dukaandar dwara order accept karke preparation shuru karne se pehle order cancel kiya ja sakta hai.<br>
+      2. <b>Failed / Double Payment:</b> Payment fail ya double debit hone par <b>3–5 working days</b> mein Razorpay dwara auto-refund ho jata hai.<br>
+      3. <b>Wrong / Missing Item:</b> Galat, adhoora ya kharab saman milne par delivery ke 2 ghante ke andar proof ke saath <b>adityaydvksm@gmail.com</b> par report karein.
     `;
   } else if (type === "shipping") {
     titleEl.innerText = "🛵 Shipping & Delivery Policy";
     bodyEl.innerHTML = `
       1. <b>Delivery Time:</b> Shahar mein <b>25 se 40 minute</b> aur aas-paas ke gaon (dehat) mein <b>40 se 60 minute</b> ke andar delivery ki jati hai.<br>
       2. <b>Delivery Charges:</b> Dukaan se 2 km ke andar (Shahar) <b>₹30</b> aur 2 km se zyada doori (Gaon/Dehat) ke liye <b>₹50</b> delivery shulk lagu hota hai.<br>
-      3. <b>Live Tracking:</b> Rider ke order pick karte hi aap live map aur call ke zariye track kar sakte hain.
+      3. <b>Live Tracking:</b> Rider ke order pick karte hi aap live location aur call ke zariye track kar sakte hain.
+    `;
+  } else if (type === "msme") {
+    titleEl.innerText = "🏛️ MSME Udyam Registration Disclosure";
+    bodyEl.innerHTML = `
+      <b>Ministry:</b> Ministry of Micro, Small and Medium Enterprises (Govt. of India)<br>
+      <b>Enterprise Name:</b> GANGAJI<br>
+      <b>Enterprise Type:</b> Micro<br>
+      <b>Classification Year & Date:</b> 2026-27 (06/12/2026)<br>
+      <b>Activity:</b> SERVICES<br>
+      <b>District Industries Centre:</b> MAINPURI (UTTAR PRADESH)<br>
+      <b>MSME-DFO:</b> AGRA (UTTAR PRADESH)<br>
+      <img src="${MSME_CERT_IMG_URL}" alt="MSME Certificate" style="width:100%;max-height:190px;object-fit:contain;border-radius:10px;border:1px solid #cbd5e1;margin-top:8px;background:#fff">
     `;
   } else if (type === "contact") {
     titleEl.innerText = "📞 Contact & Grievance Support";
@@ -1245,6 +1322,7 @@ let pendingRiderWaOrderId = null;
 let pendingRiderWaOrderData = null;
 
 window.onload = () => {
+  applyBrandAndCertificateAssets();
   const saved = JSON.parse(localStorage.getItem("ke_user") || "null");
   if (saved) {
     currentUser = saved;
@@ -1349,15 +1427,12 @@ function switchPortalMode(role) {
   document.getElementById("deliveryExtra").classList.toggle("hidden", role !== "delivery");
 
   if (role === "customer") {
-    document.getElementById("portalIcon").innerText = "🍔";
     document.getElementById("portalTitle").innerText = "Gangaji Khareedar Login";
     document.getElementById("portalSub").innerText = "Number aur Password daal kar turant ID banayein ya login karein";
   } else if (role === "shop") {
-    document.getElementById("portalIcon").innerText = "🏪";
     document.getElementById("portalTitle").innerText = "Restaurant / Dhaba Partner";
     document.getElementById("portalSub").innerText = "Dukaan details, UPI QR aur Location ke saath join karein";
   } else if (role === "delivery") {
-    document.getElementById("portalIcon").innerText = "🛵";
     document.getElementById("portalTitle").innerText = "Delivery Partner Login";
     document.getElementById("portalSub").innerText = "Bike number, ID photo aur Bike photo ke saath join karein";
   }
@@ -1423,12 +1498,10 @@ async function handlePhonePassSubmit() {
         localStorage.setItem("ke_user", JSON.stringify(currentUser));
         enterApp();
       } else {
-        // Offer one-tap new password option without blocking with a hard error
         pendingExistingUserForReset = existing;
         document.getElementById("passwordMismatchResetBox").classList.remove("hidden");
       }
     } else {
-      // First-time ID creation directly using the fields shown on the login screen
       await createNewAccountDirectly(phone, pass);
     }
   } catch (e) {
@@ -2271,7 +2344,7 @@ function renderShopsForCustomer() {
     if (q && !matchShop && !matchItem) return;
 
     visibleCount++;
-    const firstImg = itemsArr.find(i => i.photo)?.photo || "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400";
+    const firstImg = itemsArr.find(i => i.photo)?.photo || LOGO_IMG_URL;
     const timeLabel = (s.openTime && s.closeTime) ? `${format12Hr(s.openTime)} - ${format12Hr(s.closeTime)}` : "Open Now";
     const areaBadge = s.shopArea ? ` • 📍 ${s.shopArea}` : "";
 
@@ -2324,7 +2397,7 @@ function openShopMenu(shopId) {
         <span style="font-weight:800;font-size:15px;color:var(--sw-orange-dark)">₹${it.price}</span>
       </div>
       <div class="item-right">
-        <img class="item-photo" src="${it.photo || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300'}">
+        <img class="item-photo" src="${it.photo || LOGO_IMG_URL}">
         <div class="add-box" id="addbox-${itemId}">
           <button class="add-btn-single" onclick="updateCart('${itemId}', 1)">ADD</button>
         </div>
@@ -2485,17 +2558,14 @@ async function sendOrderAndOpenShopWhatsApp() {
   lastSentShopPhone = activeShopId;
   lastSentReqPayload = reqPayload;
 
-  // 1. Turant 60-second waiting popup/box dikhayein
   document.getElementById("step1ApprovalBox").classList.add("hidden");
   document.getElementById("waitingShopBox").classList.remove("hidden");
 
   let sec = 60;
   document.getElementById("custWaitTimer").innerText = sec;
 
-  // 2. Usi button click par dukaan ke WhatsApp (wa.me) message kholein
   sendOrderAlertToShopWhatsApp(activeShopId, reqPayload);
 
-  // 3. Request Firebase mein bhej kar 60-sec approval loop chalayein
   const reqRes = await fetch(`${BASE_DB}/order_requests/${activeShopId}.json`, {
     method: "POST",
     body: JSON.stringify(reqPayload)
