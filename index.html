@@ -321,6 +321,7 @@ input:focus,textarea:focus,select:focus{
 .nav-item.active{color:var(--sw-orange-dark);font-weight:800}
 
 .bill-box{background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:11px;margin:9px 0;font-size:13px}
+.bill-box.fresh-highlight{border:2px solid #16a34a;background:#f0fdf4}
 .bill-line{display:flex;justify-content:space-between;margin:4px 0}
 .chat-box{height:42vh;overflow-y:auto;padding:10px;background:#f8fafc;border-radius:15px;border:1px solid #e2e8f0;display:flex;flex-direction:column;gap:8px}
 .msg{max-width:80%;padding:10px 13px;border-radius:15px;font-size:13px;line-height:1.4;word-wrap:break-word}
@@ -850,13 +851,16 @@ input:focus,textarea:focus,select:focus{
     </div>
   </div>
 
-  <!-- Detailed Order Requests Section (Kisne, Kahan, Kitna Kiya + 60s Accept/Reject + Pickup OTP) -->
+  <!-- Latest Order Request Section (Hides old requests automatically, shows latest first) -->
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <h4 style="margin:0">📩 Order Requests (Kisne • Kahan • Kitna)</h4>
-      <button type="button" onclick="loadShopOrderRequests()" style="border:1px solid var(--sw-orange);background:var(--sw-orange-light);color:var(--sw-orange-dark);padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer">🔄 Refresh</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap">
+      <h4 style="margin:0">📩 Nayi Order Request <span class="badge badge-green">Latest First</span></h4>
+      <div style="display:flex;gap:6px">
+        <button type="button" id="toggleOldRequestsBtn" onclick="toggleOldShopRequests()" style="border:1px solid #cbd5e1;background:#fff;color:var(--sw-dark);padding:5px 9px;border-radius:10px;font-size:10.5px;font-weight:800;cursor:pointer">📜 Purani Dekhein</button>
+        <button type="button" onclick="loadShopOrderRequests()" style="border:1px solid var(--sw-orange);background:var(--sw-orange-light);color:var(--sw-orange-dark);padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer">🔄 Refresh</button>
+      </div>
     </div>
-    <small style="color:var(--sw-gray);display:block;margin-bottom:8px">Har request mein <b>Customer</b>, <b>Pata/Doori</b>, aur <b>Items/Amount</b> dikhega. <b>1 minute (60s)</b> ke baad <b>Request Time Out</b> aayega.</small>
+    <small style="color:var(--sw-gray);display:block;margin-bottom:8px">Purani requests chhupi rahengi; nayi request aate hi sabse upar dikhegi. <b>1 minute (60s)</b> ke baad <b>Request Time Out</b> aayega.</small>
     <div id="shopRequestsListArea"><small style="color:var(--sw-gray)">Order requests load ho rahi hain...</small></div>
   </div>
 
@@ -935,7 +939,6 @@ input:focus,textarea:focus,select:focus{
     </div>
     <p id="riderDutyHint" style="font-size:12px;color:var(--sw-gray);margin:8px 0 0">Aap Live hain — naye orders ka popup aayega.</p>
 
-    <!-- Rider Weekly Wallet -->
     <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px;margin-top:10px;display:flex;justify-content:space-between;align-items:center">
       <div>
         <small style="color:var(--sw-gray);font-weight:700">👛 Weekly Pending Kamai:</small><br>
@@ -948,7 +951,6 @@ input:focus,textarea:focus,select:focus{
     </div>
   </div>
 
-  <!-- Dedicated Order Feed Section for Rider -->
   <div style="padding:4px 16px 2px;font-weight:800;font-size:14.5px">📋 Order Feed (Kahan Ka • Kahan Se • Kahan Tak • Km)</div>
   <div id="deliveryOrdersArea"></div>
 </div>
@@ -1373,6 +1375,8 @@ let lastSentReqPayload = null;
 let incomingCountdownTimer = null;
 let approvedReqId = null;
 let custWaitInterval = null;
+let showAllOldShopRequests = false;
+let latestSeenShopReqId = "";
 
 // Rider 60-sec (1-min) Order Pickup Popup & Mandatory WhatsApp Popup
 let riderPollInterval = null;
@@ -2298,7 +2302,7 @@ function playBeepSound() {
   } catch (e) {}
 }
 
-// ========== SHOPKEEPER LIVE/CLOSE TOGGLE, TIMING, PICKUP OTP & 60s REQUESTS ==========
+// ========== SHOPKEEPER LIVE/CLOSE TOGGLE, TIMING, PICKUP OTP & LATEST REQUEST FOCUS ==========
 function updateShopToggleVisual(shopObj) {
   const live = isShopLiveNow(shopObj);
   const badge = document.getElementById("shopLiveStatusBadge");
@@ -2374,6 +2378,13 @@ function isShopRequestTimedOut(reqData, nowTs = Date.now()) {
   return reqData.status === "Waiting" && elapsedSec >= 60;
 }
 
+function toggleOldShopRequests() {
+  showAllOldShopRequests = !showAllOldShopRequests;
+  const btn = document.getElementById("toggleOldRequestsBtn");
+  if (btn) btn.innerText = showAllOldShopRequests ? "🙈 Purani Chhupayein" : "📜 Purani Dekhein";
+  loadShopOrderRequests();
+}
+
 function startShopOrderListener() {
   if (shopPollInterval) clearInterval(shopPollInterval);
   shopPollInterval = setInterval(async () => {
@@ -2381,34 +2392,56 @@ function startShopOrderListener() {
     try {
       const res = await fetch(`${BASE_DB}/order_requests/${currentUser.phone}.json`);
       const reqs = await res.json();
+      if (!reqs) return;
+
+      const entries = Object.entries(reqs);
+      entries.sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+      const newestEntry = entries[0];
+
+      // Whenever a brand-new order request arrives, auto-hide older ones & show newest first
+      if (newestEntry && newestEntry[0] !== latestSeenShopReqId) {
+        latestSeenShopReqId = newestEntry[0];
+        showAllOldShopRequests = false;
+        const tBtn = document.getElementById("toggleOldRequestsBtn");
+        if (tBtn) tBtn.innerText = "📜 Purani Dekhein";
+      }
+
       if (!document.getElementById("shopHome").classList.contains("hidden")) {
-        renderShopRequestsList(reqs || {});
+        renderShopRequestsList(reqs);
         loadShopActivePickupOtps();
       }
-      if (!reqs || activeIncomingReqId) return;
+
+      if (activeIncomingReqId) return;
       const now = Date.now();
-      for (const [reqId, r] of Object.entries(reqs)) {
+      for (const [reqId, r] of entries) {
         if (r.status === "Waiting" && !isShopRequestTimedOut(r, now)) {
           showIncomingOrderPopup(reqId, r);
           break;
         }
       }
     } catch (e) {}
-  }, 2000);
+  }, 1500);
 }
 
 function renderShopRequestsList(reqs) {
   const area = document.getElementById("shopRequestsListArea");
   if (!area) return;
-  const entries = Object.entries(reqs || {}).reverse();
+  const entries = Object.entries(reqs || {});
+  entries.sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+
   if (entries.length === 0) {
     area.innerHTML = "<small style='color:var(--sw-gray)'>Abhi koi order request nahi aayi hai.</small>";
     return;
   }
 
   const now = Date.now();
+  // Show only the latest request by default, hiding older ones unless toggled
+  const visibleEntries = showAllOldShopRequests ? entries : entries.slice(0, 1);
+  const hiddenOldCount = Math.max(0, entries.length - visibleEntries.length);
+
   area.innerHTML = "";
-  entries.forEach(([reqId, r]) => {
+  visibleEntries.forEach(([reqId, r], idx) => {
+    const isLatest = idx === 0;
     const itemsListHtml = (r.items || [])
       .map(i => `• <b>${i.name}</b> × ${i.qty} (₹${i.price * i.qty})`)
       .join("<br>") || "• Item detail uplabdh nahi";
@@ -2436,9 +2469,9 @@ function renderShopRequestsList(reqs) {
       </div>`;
     }
 
-    area.innerHTML += `<div class="bill-box" style="margin:8px 0">
+    area.innerHTML += `<div class="bill-box ${isLatest ? 'fresh-highlight' : ''}" style="margin:8px 0">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
-        <span class="badge">ORDER REQUEST</span>
+        <span class="badge ${isLatest ? 'badge-green' : ''}">${isLatest ? '🆕 NAYI REQUEST' : 'PURANI REQUEST'}</span>
         ${statusBadge}
       </div>
       <div style="margin-top:6px;font-size:13px;line-height:1.45">
@@ -2451,6 +2484,12 @@ function renderShopRequestsList(reqs) {
       ${actionRow}
     </div>`;
   });
+
+  if (hiddenOldCount > 0) {
+    area.innerHTML += `<div style="text-align:center;margin-top:6px">
+      <button type="button" class="btn-outline" style="padding:7px;font-size:11.5px" onclick="toggleOldShopRequests()">📜 ${hiddenOldCount} Purani Request Hide Hain — Dekhne Ke Liye Tap Karein</button>
+    </div>`;
+  }
 }
 
 async function loadShopOrderRequests() {
