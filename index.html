@@ -303,6 +303,7 @@ input:focus,textarea:focus,select:focus{
 
 .badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:800;background:var(--sw-orange-light);color:var(--sw-orange-dark)}
 .badge-green{background:#dcfce7;color:#15803d}
+.badge-red{background:#fee2e2;color:#b91c1c}
 .tracker-bar{display:flex;justify-content:space-between;margin:12px 0 6px;position:relative}
 .tracker-bar::before{content:'';position:absolute;top:11px;left:10%;right:10%;height:3px;background:#e2e8f0;z-index:1}
 .t-step{position:relative;z-index:2;text-align:center;font-size:10px;font-weight:700;color:#94a3b8;width:25%}
@@ -367,11 +368,17 @@ input:focus,textarea:focus,select:focus{
   background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:11px;margin-top:8px;
 }
 
-.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.68);backdrop-filter:blur(10px);z-index:99;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(15,23,42,.72);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  z-index:99;display:flex;align-items:center;justify-content:center;padding:14px
+}
 .modal-card{
   background:linear-gradient(180deg,#ffffff 0%,#fffaf5 100%);
   border-radius:26px;padding:20px;width:100%;max-width:410px;text-align:center;
-  box-shadow:0 26px 64px rgba(15,23,42,.28);
+  box-shadow:0 26px 64px rgba(15,23,42,.34);
   border:1px solid #fed7aa;
   max-height:90vh;overflow-y:auto;
 }
@@ -388,7 +395,7 @@ input:focus,textarea:focus,select:focus{
   overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;
 }
 .gj-login-logo-frame img{width:100%;height:100%;object-fit:contain;display:block}
-.timer-ring{width:62px;height:62px;border-radius:50%;background:var(--sw-orange-light);color:var(--sw-orange);font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;border:3px solid var(--sw-orange)}
+.timer-ring{width:62px;height:62px;border-radius:50%;background:var(--sw-orange-light);color:var(--sw-orange);font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;border:3px solid var(--sw-orange)}
 .kyc-thumb{width:100%;max-height:130px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;margin-top:5px}
 .qr-preview{width:165px;height:165px;object-fit:contain;border-radius:12px;border:2px solid var(--sw-orange);background:#fff;padding:6px;margin:8px auto;display:block}
 .loc-choice-box{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:10px;margin:8px 0}
@@ -483,30 +490,30 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- SHOPKEEPER LIVE ORDER POPUP (ORDER UTHAYEIN / REJECT) -->
+<!-- LOCKED BLUR POPUP FOR SHOPKEEPER (CANNOT CLOSE WITHOUT ACCEPT OR REJECT) -->
 <div id="shopOrderModal" class="modal-overlay hidden">
-  <div class="modal-card">
-    <div class="timer-ring" id="shopOrderCountdown">NEW</div>
-    <h3 style="margin:0 0 6px;color:var(--sw-orange)">🔔 Naya Order Aaya Hai!</h3>
+  <div class="modal-card" style="border:2px solid #f46b16">
+    <div class="timer-ring">LOCK</div>
+    <h3 style="margin:0 0 4px;color:var(--sw-orange)">🔔 Naya Order Aaya Hai!</h3>
+    <small style="display:block;color:var(--sw-gray);font-weight:700;margin-bottom:8px">Accept ya Reject kiye bina yeh popup nahi hatega</small>
     <p id="shopOrderModalInfo" style="font-size:13px;color:var(--sw-dark);margin:6px 0 12px;line-height:1.5;text-align:left"></p>
-    <button type="button" class="btn-wa gj-action-btn" style="margin-bottom:8px" onclick="openCurrentShopRequestWhatsApp()">📲 WhatsApp par Order Detail Bhejein</button>
-    <button type="button" class="btn btn-blue gj-action-btn" style="margin-bottom:10px;padding:10px;font-size:12.5px" onclick="openCurrentShopRequestEmail()">📧 Gmail par Order Detail Bhejein</button>
     <div style="display:flex;gap:10px">
       <button type="button" class="btn btn-red gj-action-btn" style="flex:1" onclick="respondIncomingOrder('Rejected')">❌ Reject</button>
-      <button type="button" class="btn btn-green gj-action-btn" style="flex:1" onclick="respondIncomingOrder('Accepted')">✅ Order Uthayein</button>
+      <button type="button" class="btn btn-green gj-action-btn" style="flex:1" onclick="respondIncomingOrder('Accepted')">✅ Accept</button>
     </div>
   </div>
 </div>
 
-<!-- RIDER ORDER PICKUP POPUP (ONLY SHOWN AFTER SHOP ACCEPTS & CUSTOMER PAYS) -->
+<!-- RIDER BROADCAST POPUP (SHOWN TO ALL ONLINE RIDERS AFTER CUSTOMER PAYMENT DONE) -->
 <div id="riderOrderModal" class="modal-overlay hidden">
-  <div class="modal-card" style="border-color:var(--sw-green)">
-    <div class="timer-ring" id="riderOrderCountdown" style="border-color:var(--sw-green);color:var(--sw-green);background:#e6f6e6">NEW</div>
-    <h3 style="margin:0 0 6px;color:var(--sw-green)">🛵 Naya Delivery Order!</h3>
+  <div class="modal-card" style="border:2px solid var(--sw-green)">
+    <div class="timer-ring" style="border-color:var(--sw-green);color:var(--sw-green);background:#e6f6e6">RIDE</div>
+    <h3 style="margin:0 0 4px;color:var(--sw-green)">🛵 Order Confirm Ho Gaya!</h3>
+    <small style="display:block;color:var(--sw-gray);font-weight:700;margin-bottom:8px">Aapko ab ride karni hai ya nahi? Jo pehle accept karega, order usi ka!</small>
     <p id="riderOrderModalInfo" style="font-size:13px;color:var(--sw-dark);margin:6px 0 12px;line-height:1.5;text-align:left;background:#f8fafc;padding:10px;border-radius:12px"></p>
     <div style="display:flex;gap:10px">
-      <button type="button" class="btn btn-red gj-action-btn" style="flex:1" onclick="dismissRiderModal()">Ignore</button>
-      <button type="button" class="btn btn-green gj-action-btn" style="flex:1" onclick="acceptDeliveryFromModal()">✅ Order Uthayein</button>
+      <button type="button" class="btn btn-red gj-action-btn" style="flex:1" onclick="dismissRiderModal()">❌ Nahi Karni</button>
+      <button type="button" class="btn btn-green gj-action-btn" style="flex:1" onclick="acceptDeliveryFromModal()">✅ Ride Accept Karein</button>
     </div>
   </div>
 </div>
@@ -768,28 +775,31 @@ input:focus,textarea:focus,select:focus{
       <div class="bill-box" id="billSummaryBox"></div>
 
       <div id="step1ApprovalBox">
-        <button type="button" class="btn btn-wa gj-action-btn" onclick="sendOrderAndOpenShopWhatsApp()">📲 Order Request Bhejein (Dukaan Uthayega)</button>
-        <small style="display:block;text-align:center;color:var(--sw-gray);margin-top:6px;font-size:11px">Dukaandar order uthate hi aapke phone mein payment ka option khul jayega.</small>
+        <button type="button" class="btn btn-wa gj-action-btn" onclick="sendOrderAndOpenShopWhatsApp()">📲 Order Bhejein (Seedha Dukaan Ko Jayega)</button>
+        <small style="display:block;text-align:center;color:var(--sw-gray);margin-top:6px;font-size:11px">Dukaan Accept karegi toh payment khulega; Reject karegi toh Rejected Order dikhega.</small>
       </div>
 
       <div id="waitingShopBox" class="hidden" style="background:var(--sw-orange-light);border:1.5px solid var(--sw-orange);padding:14px;border-radius:14px;text-align:center;margin:10px 0">
-        <b style="color:var(--sw-orange-dark);font-size:15px">⏳ Dukaandar Ke Order Uthane Ka Intezar...</b>
-        <p style="font-size:12px;color:var(--sw-dark);margin:6px 0 0">Dukaandar jaise hi order uthayega, yahan payment ka option aa jayega.</p>
-        <div style="display:flex;gap:8px;margin-top:10px">
-          <button type="button" class="btn-outline gj-action-btn" style="flex:1;padding:9px;font-size:11.5px" onclick="reopenLastShopWhatsApp()">📲 WhatsApp Alert</button>
-          <button type="button" class="btn-outline gj-action-btn" style="flex:1;padding:9px;font-size:11.5px" onclick="reopenLastShopEmail()">📧 Gmail Alert</button>
-        </div>
+        <b style="color:var(--sw-orange-dark);font-size:15px">⏳ Dukaandar Ke Accept / Reject Ka Intezar...</b>
+        <p style="font-size:12px;color:var(--sw-dark);margin:6px 0 0">Dukaandar Accept karega toh yahan payment ka option khulega.</p>
+      </div>
+
+      <div id="rejectedOrderBox" class="hidden" style="background:#fef2f2;border:1.5px solid #ef4444;padding:14px;border-radius:14px;text-align:center;margin:10px 0">
+        <b style="color:#b91c1c;font-size:16px">❌ Rejected Order</b>
+        <p style="font-size:12px;color:#7f1d1d;margin:6px 0 10px">Dukaandar ne is order ko reject kar diya hai.</p>
+        <button type="button" class="btn-outline gj-action-btn" style="padding:8px;font-size:12px" onclick="resetCheckoutApprovalUI()">🔄 Dobara Order Karein</button>
       </div>
 
       <div id="step2PaymentBox" class="hidden">
         <div style="background:#dcfce7;border:1.5px solid var(--sw-green);padding:10px;border-radius:12px;text-align:center;margin-bottom:8px;font-size:12px;font-weight:800;color:#15803d">
-          ✅ Dukaandar ne Order Utha Liya Hai! Ab Payment karein:
+          ✅ Dukaandar ne Order Accept Kar Liya Hai! Ab Fixed Payment Karein:
         </div>
         <div style="background:var(--sw-orange-light);border:1.5px dashed var(--sw-orange);padding:14px;border-radius:14px;text-align:center;margin:10px 0">
           <div style="font-size:12px;color:var(--sw-dark);font-weight:800;margin-bottom:8px">
-            🔒 Exact Amount Locked: <span style="color:var(--sw-orange-dark);font-size:15px">₹<span id="lockedAmtText">0</span></span>
+            🔒 Fixed Amount: <span style="color:var(--sw-orange-dark);font-size:16px">₹<span id="lockedAmtText">0</span></span>
           </div>
-          <button type="button" class="btn btn-green gj-action-btn" onclick="startRazorpayPayment()">💳 Pay ₹<span id="payBtnAmt">0</span> Online (UPI / QR / Card)</button>
+          <button type="button" class="btn btn-green gj-action-btn" onclick="startRazorpayPayment()">💳 Pay ₹<span id="payBtnAmt">0</span> via UPI App / Card</button>
+          <button type="button" class="btn btn-blue gj-action-btn" style="margin-top:6px" onclick="payViaDirectUpiApp()">📲 Kisi Bhi UPI App Se Pay Karein (PhonePe / GPay / Paytm)</button>
           <button type="button" id="payWithWalletBtn" class="btn btn-blue hidden gj-action-btn" style="margin-top:6px" onclick="payOrderFromCustomerWallet()">👛 Pay from Gangaji Wallet (₹<span id="custWalletAvailText">0</span>)</button>
         </div>
       </div>
@@ -847,14 +857,15 @@ input:focus,textarea:focus,select:focus{
         <button type="button" id="shopRefreshBtn" class="gj-action-btn" onclick="loadShopOrderRequests()" style="border:1.5px solid #f46b16;background:#fff2e8;color:#c2410c;padding:7px 12px;border-radius:11px;font-size:11.5px;font-weight:800">🔄 Refresh</button>
       </div>
     </div>
-    <small style="color:var(--sw-gray);display:block;margin-bottom:8px">Pehle <b>Order Uthayein</b> ya <b>Reject</b> chunein; aapke uthane ke baad hi customer ko payment ka option milega.</small>
+    <small style="color:var(--sw-gray);display:block;margin-bottom:8px">Naya order aate hi lock popup khulega; Accept/Reject karte hi popup hatega.</small>
     <div id="shopRequestsListArea"><small style="color:var(--sw-gray)">Order requests load ho rahi hain...</small></div>
   </div>
 
+  <!-- SHOPKEEPER PICKUP OTP BOX (SHOWN AFTER CUSTOMER PAYMENT DONE) -->
   <div class="card">
-    <h4 style="margin:0 0 6px">🔐 Rider Pickup OTP (Active Orders)</h4>
-    <small style="color:var(--sw-gray);display:block;margin-bottom:6px">Jab rider dukaan par saman lene aaye toh usko yeh 4-digit OTP batayein:</small>
-    <div id="shopActivePickupOtpsArea"><small style="color:var(--sw-gray)">Abhi koi active pickup order nahi hai.</small></div>
+    <h4 style="margin:0 0 6px">🔐 Dukaan Pickup OTP (Khana Dete Waqt Rider Ko Dein)</h4>
+    <small style="color:var(--sw-gray);display:block;margin-bottom:6px">Customer payment hone ke baad yahan 4-digit Pickup OTP aayega — khana lete waqt rider ko dein:</small>
+    <div id="shopActivePickupOtpsArea"><small style="color:var(--sw-gray)">Abhi koi paid pickup order nahi hai.</small></div>
   </div>
 
   <div class="card">
@@ -922,7 +933,7 @@ input:focus,textarea:focus,select:focus{
       <button type="button" id="riderGoLiveBtn" class="btn btn-green gj-action-btn" style="flex:1;padding:11px" onclick="setRiderDutyMode(true)">🟢 Live (Orders Aayenge)</button>
       <button type="button" id="riderGoOfflineBtn" class="btn btn-red gj-action-btn" style="flex:1;padding:11px" onclick="setRiderDutyMode(false)">⚫ Offline (Orders Band)</button>
     </div>
-    <p id="riderDutyHint" style="font-size:12px;color:var(--sw-gray);margin:8px 0 0">Dukaan ke order uthane aur customer payment ke baad hi order uthane ka system aayega.</p>
+    <p id="riderDutyHint" style="font-size:12px;color:var(--sw-gray);margin:8px 0 0">Dukaan ke accept aur customer payment ke baad sabhi online riders ko popup aayega.</p>
 
     <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px;margin-top:10px;display:flex;justify-content:space-between;align-items:center">
       <div>
@@ -1250,7 +1261,7 @@ function openLegalPolicy(type) {
     titleEl.innerText = "📜 Terms & Conditions — Gangaji";
     bodyEl.innerHTML = `
       1. <b>Service Scope:</b> Gangaji (gangaji.xyz) ek local food, sweets, vegetables aur daily kirana delivery marketplace hai.<br>
-      2. <b>Order Confirmation:</b> Dukaandar ke order uthane aur customer payment complete hone ke baad rider order utha sakta hai.<br>
+      2. <b>Order Confirmation:</b> Dukaandar ke accept karne aur customer payment complete hone ke baad rider order utha sakta hai.<br>
       3. <b>Jurisdiction:</b> Sabhi vivadon ka nyayik kshetra Mainpuri, Uttar Pradesh rahega.
     `;
   } else if (type === "refund") {
@@ -1350,9 +1361,6 @@ let gpsWatchId = null;
 let shopPollInterval = null;
 let activeIncomingReqId = null;
 let activeIncomingReqData = null;
-let lastSentShopPhone = "";
-let lastSentReqPayload = null;
-let incomingCountdownTimer = null;
 let approvedReqId = null;
 let approvedOrderKey = null;
 let custWaitInterval = null;
@@ -1363,7 +1371,6 @@ let cachedShopRequests = {};
 
 let riderPollInterval = null;
 let activeRiderModalOrderId = null;
-let riderModalCountdownTimer = null;
 let ignoredRiderOrders = {};
 let pendingRiderWaOrderId = null;
 let pendingRiderWaOrderData = null;
@@ -1605,72 +1612,6 @@ async function renderProfileWallet() {
     s2Lbl.innerText = "✅ Settled Payouts";
     s2Val.innerText = `₹${totalSettledPayout}`;
   }
-}
-
-function buildOrderAlertMessage(shopPhone, reqData) {
-  const itemsText = (reqData.items || [])
-    .map(i => `${i.name} × ${i.qty} (₹${i.price * i.qty})`)
-    .join(", ");
-  const shopName = allShops[shopPhone]?.shopTitle || reqData.shopTitle || "Dukaan";
-
-  return (
-    `🔔 GANGAJI - NAYA ORDER\n\n` +
-    `🏪 Dukaan: ${shopName} (${shopPhone})\n` +
-    `👤 Customer: ${reqData.customerName} (${reqData.customerPhone})\n` +
-    `📍 Pata: ${reqData.customerAddress || "Local Area"} (${reqData.distKm || '-'} km)\n` +
-    `📦 Items: ${itemsText}\n` +
-    `💰 Samaan Total: ₹${reqData.itemTotal}\n` +
-    `🏦 Shop Weekly Wallet: ₹${reqData.shopPayout}`
-  );
-}
-
-function sendOrderAlertToShopWhatsApp(shopPhone, reqData) {
-  const cleanPhone = String(shopPhone || "").replace(/\D/g, "").slice(-10);
-  if (!/^\d{10}$/.test(cleanPhone) || !reqData) return;
-  const msg = buildOrderAlertMessage(shopPhone, reqData);
-  window.open(`https://wa.me/91${cleanPhone}?text=${encodeURIComponent(msg)}`, "_blank");
-}
-
-function sendOrderAlertToEmail(shopPhone, reqData) {
-  if (!reqData) return;
-  const shopObj = allShops[shopPhone] || {};
-  const recipients = [shopObj.gmail, "adityaydvksm@gmail.com"].filter(Boolean).join(",");
-  const shopName = shopObj.shopTitle || reqData.shopTitle || "Dukaan";
-  const subject = encodeURIComponent(`[Gangaji Order] ${shopName} - ${reqData.customerName} (₹${reqData.itemTotal})`);
-  const body = encodeURIComponent(buildOrderAlertMessage(shopPhone, reqData));
-  window.location.href = `mailto:${recipients}?subject=${subject}&body=${body}`;
-}
-
-function openCurrentShopRequestWhatsApp() {
-  if (!currentUser || !activeIncomingReqData) return;
-  sendOrderAlertToShopWhatsApp(currentUser.phone, activeIncomingReqData);
-}
-
-function openCurrentShopRequestEmail() {
-  if (!currentUser || !activeIncomingReqData) return;
-  sendOrderAlertToEmail(currentUser.phone, activeIncomingReqData);
-}
-
-function reopenLastShopWhatsApp() {
-  if (!lastSentShopPhone || !lastSentReqPayload) return alert("Order request detail uplabdh nahi hai.");
-  sendOrderAlertToShopWhatsApp(lastSentShopPhone, lastSentReqPayload);
-}
-
-function reopenLastShopEmail() {
-  if (!lastSentShopPhone || !lastSentReqPayload) return alert("Order request detail uplabdh nahi hai.");
-  sendOrderAlertToEmail(lastSentShopPhone, lastSentReqPayload);
-}
-
-function sendShopCardWhatsAppById(reqId) {
-  const r = cachedShopRequests[reqId];
-  if (!currentUser || !r) return;
-  sendOrderAlertToShopWhatsApp(currentUser.phone, r);
-}
-
-function sendShopCardEmailById(reqId) {
-  const r = cachedShopRequests[reqId];
-  if (!currentUser || !r) return;
-  sendOrderAlertToEmail(currentUser.phone, r);
 }
 
 function isAdminRouteRequested() {
@@ -2305,7 +2246,7 @@ function playBeepSound() {
   } catch (e) {}
 }
 
-// ========== SHOP ORDER -> CUSTOMER PAYMENT -> RIDER PICKUP FLOW ==========
+// ========== SHOPKEEPER LOCK POPUP (ACCEPT / REJECT) ==========
 function updateShopToggleVisual(shopObj) {
   const live = isShopLiveNow(shopObj);
   const badge = document.getElementById("shopLiveStatusBadge");
@@ -2359,14 +2300,14 @@ async function loadShopActivePickupOtps() {
     (o.status === "Pending" || o.status === "Accepted")
   );
   if (myActive.length === 0) {
-    area.innerHTML = "<small style='color:var(--sw-gray)'>Abhi koi active pickup order nahi hai.</small>";
+    area.innerHTML = "<small style='color:var(--sw-gray)'>Abhi koi paid pickup order nahi hai.</small>";
     return;
   }
   area.innerHTML = myActive.map(([_, o]) => `
     <div class="otp-chip-box">
       <div style="text-align:left">
-        <b style="font-size:13px">${o.customerName}</b> • <span class="badge">${o.status}</span><br>
-        <small style="color:var(--sw-gray)">Rider: ${o.riderName || 'Waiting'} (${o.riderBikeNo || '-'})</small>
+        <b style="font-size:13px">${o.customerName}</b> • <span class="badge badge-green">Paid • ${o.status}</span><br>
+        <small style="color:var(--sw-gray)">Rider: ${o.riderName || 'Waiting Rider'} (${o.riderBikeNo || '-'})</small>
       </div>
       <div style="text-align:right">
         <small style="font-size:10px;font-weight:800;color:var(--sw-gray)">PICKUP OTP</small><br>
@@ -2444,9 +2385,8 @@ function startShopOrderListener() {
         loadShopActivePickupOtps();
       }
 
-      if (activeIncomingReqId) return;
       const waitingEntry = entries.find(([rId, r]) => r && r.status === "Waiting" && !dismissedShopPopups[rId]);
-      if (waitingEntry) {
+      if (waitingEntry && activeIncomingReqId !== waitingEntry[0]) {
         showIncomingOrderPopup(waitingEntry[0], waitingEntry[1]);
       }
     } catch (e) {}
@@ -2475,13 +2415,13 @@ function renderShopRequestsList(reqs) {
       .join("<br>") || "• Item detail uplabdh nahi";
 
     const st = r.status || "Waiting";
-    let statusBadge = `<span class="badge ${st==='Accepted'?'badge-green':''}">${st === 'Waiting' ? '🔔 Order Uthane Ka Intezar' : st}</span>`;
+    let statusBadge = `<span class="badge ${st==='Accepted'?'badge-green':st==='Rejected'?'badge-red':''}">${st === 'Waiting' ? '🔔 Accept / Reject Baaki' : st}</span>`;
 
     let actionRow = "";
     if (st === "Waiting") {
       actionRow = `<div style="display:flex;gap:8px;margin-top:8px">
         <button type="button" class="btn btn-red gj-action-btn" style="flex:1;padding:10px;font-size:12px" onclick="respondRequestById('${reqId}','Rejected')">❌ Reject</button>
-        <button type="button" class="btn btn-green gj-action-btn" style="flex:1;padding:10px;font-size:12px" onclick="respondRequestById('${reqId}','Accepted')">✅ Order Uthayein</button>
+        <button type="button" class="btn btn-green gj-action-btn" style="flex:1;padding:10px;font-size:12px" onclick="respondRequestById('${reqId}','Accepted')">✅ Accept</button>
       </div>`;
     }
 
@@ -2496,10 +2436,6 @@ function renderShopRequestsList(reqs) {
         <b>Kitna / Kya Manga:</b><br>
         <div style="background:#f8fafc;padding:7px 9px;border-radius:10px;border:1px solid #e2e8f0;margin:4px 0">${itemsListHtml}</div>
         <b>Samaan Total:</b> ₹${r.itemTotal} • <b>Weekly Wallet Payout:</b> <span style="color:var(--sw-green);font-weight:800">₹${r.shopPayout}</span>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:8px">
-        <button type="button" class="btn-outline gj-action-btn" style="flex:1;padding:8px;font-size:11.5px" onclick="sendShopCardWhatsAppById('${reqId}')">📲 WhatsApp Bhejein</button>
-        <button type="button" class="btn-outline gj-action-btn" style="flex:1;padding:8px;font-size:11.5px" onclick="sendShopCardEmailById('${reqId}')">📧 Gmail Bhejein</button>
       </div>
       ${actionRow}
     </div>`;
@@ -2526,40 +2462,6 @@ async function loadShopOrderRequests() {
   }
 }
 
-async function respondRequestById(reqId, decision) {
-  if (!currentUser) return;
-  dismissedShopPopups[reqId] = true;
-  if (activeIncomingReqId === reqId) {
-    clearInterval(incomingCountdownTimer);
-    document.getElementById("shopOrderModal").classList.add("hidden");
-    activeIncomingReqId = null;
-    activeIncomingReqData = null;
-  }
-
-  const reqObj = cachedShopRequests[reqId] || {};
-  await fetch(`${BASE_DB}/order_requests/${currentUser.phone}/${reqId}.json`, {
-    method: "PATCH",
-    body: JSON.stringify({ status: decision, acceptedAt: Date.now() })
-  });
-
-  if (decision === "Accepted") {
-    if (reqObj.orderKey) {
-      await fetch(`${BASE_DB}/orders/${reqObj.orderKey}.json`, {
-        method: "PATCH",
-        body: JSON.stringify({ status: "ShopAccepted", shopAcceptedAt: Date.now() })
-      });
-    }
-    alert("✅ Order Utha Liya Gaya Hai! Ab customer ke phone mein payment ka option khul jayega.");
-  } else if (decision === "Rejected" && reqObj.orderKey) {
-    await fetch(`${BASE_DB}/orders/${reqObj.orderKey}.json`, {
-      method: "PATCH",
-      body: JSON.stringify({ status: "Rejected" })
-    });
-    alert("❌ Order Reject Kar Diya Gaya Hai.");
-  }
-  loadShopOrderRequests();
-}
-
 function showIncomingOrderPopup(reqId, reqData) {
   activeIncomingReqId = reqId;
   activeIncomingReqData = reqData;
@@ -2575,7 +2477,6 @@ function showIncomingOrderPopup(reqId, reqData) {
     <b>Samaan Total:</b> ₹${reqData.itemTotal} (Wallet Credit: ₹${reqData.shopPayout})
   `;
   document.getElementById("shopOrderModal").classList.remove("hidden");
-  document.getElementById("shopOrderCountdown").innerText = "LIVE";
 
   sendSystemNotification(
     "🔔 Gangaji: Naya Order Aaya Hai!",
@@ -2584,17 +2485,48 @@ function showIncomingOrderPopup(reqId, reqData) {
   playBeepSound();
 }
 
+async function respondRequestById(reqId, decision) {
+  if (!currentUser) return;
+  dismissedShopPopups[reqId] = true;
+  if (activeIncomingReqId === reqId) {
+    document.getElementById("shopOrderModal").classList.add("hidden");
+    activeIncomingReqId = null;
+    activeIncomingReqData = null;
+  }
+
+  const reqObj = cachedShopRequests[reqId] || {};
+  await fetch(`${BASE_DB}/order_requests/${currentUser.phone}/${reqId}.json`, {
+    method: "PATCH",
+    body: JSON.stringify({ status: decision, decidedAt: Date.now() })
+  });
+
+  if (decision === "Accepted") {
+    if (reqObj.orderKey) {
+      await fetch(`${BASE_DB}/orders/${reqObj.orderKey}.json`, {
+        method: "PATCH",
+        body: JSON.stringify({ status: "ShopAccepted", shopAcceptedAt: Date.now() })
+      });
+    }
+    alert("✅ Order Accept Ho Gaya! Customer ke phone mein payment ka option khul jayega.");
+  } else if (decision === "Rejected") {
+    if (reqObj.orderKey) {
+      await fetch(`${BASE_DB}/orders/${reqObj.orderKey}.json`, {
+        method: "PATCH",
+        body: JSON.stringify({ status: "Rejected", paymentStatus: "Rejected" })
+      });
+    }
+    alert("❌ Order Reject Kar Diya Gaya!");
+  }
+  loadShopOrderRequests();
+}
+
 async function respondIncomingOrder(decision) {
   if (!activeIncomingReqId) return;
   const reqId = activeIncomingReqId;
-  clearInterval(incomingCountdownTimer);
-  document.getElementById("shopOrderModal").classList.add("hidden");
-  activeIncomingReqId = null;
-  activeIncomingReqData = null;
   await respondRequestById(reqId, decision);
 }
 
-// ========== DELIVERY RIDER LIVE/OFFLINE + POPUP + TYPING-SAFE OTP ==========
+// ========== ALL ONLINE RIDERS POPUP AFTER PAYMENT DONE + TYPING-SAFE OTP ==========
 function syncRiderDutyUI() {
   const live = isRiderLiveNow();
   const badge = document.getElementById("riderOnlineBadge");
@@ -2606,7 +2538,7 @@ function syncRiderDutyUI() {
   if (live) {
     badge.innerText = "🟢 LIVE";
     badge.className = "badge badge-green";
-    hint.innerText = "Dukaan ke order uthane aur customer payment ke baad hi order uthane ka system aayega.";
+    hint.innerText = "Aap Live hain — customer payment ke baad sabhi online riders ko popup aayega.";
     btnLive.style.opacity = "1";
     btnOff.style.opacity = "0.75";
   } else {
@@ -2644,14 +2576,15 @@ function startRiderOrderListener() {
       const orders = await res.json();
       if (!orders) return;
       const entries = Object.entries(orders).sort((a, b) => (b[1]?.time || 0) - (a[1]?.time || 0));
-      const readyOrder = entries.find(([oId, o]) =>
-        o && o.paymentStatus === "Paid" && o.status === "Pending" && !ignoredRiderOrders[oId]
+      // Show popup to all online riders ONLY after shop accepted & customer payment is Done (Paid)
+      const confirmedForRide = entries.find(([oId, o]) =>
+        o && o.paymentStatus === "Paid" && o.status === "Pending" && !o.riderPhone && !ignoredRiderOrders[oId]
       );
-      if (readyOrder) {
-        showRiderOrderPopup(readyOrder[0], readyOrder[1]);
+      if (confirmedForRide) {
+        showRiderOrderPopup(confirmedForRide[0], confirmedForRide[1]);
       }
     } catch (e) {}
-  }, 2500);
+  }, 2000);
 }
 
 function showRiderOrderPopup(orderId, o) {
@@ -2664,13 +2597,12 @@ function showRiderOrderPopup(orderId, o) {
     🏡 <b>Kahan Pahunchana:</b> ${o.customerAddress}<br>
     📏 <b>Kitna Km:</b> <b>${o.distKm} km</b><br>
     📦 <b>Items:</b> ${itemsText}<br>
-    💰 <b>Weekly Wallet Kamai:</b> <span style="color:#16a34a;font-weight:800">₹${o.deliveryCharge}</span>
+    💰 <b>Ride Kamai:</b> <span style="color:#16a34a;font-weight:800">₹${o.deliveryCharge}</span>
   `;
   document.getElementById("riderOrderModal").classList.remove("hidden");
-  document.getElementById("riderOrderCountdown").innerText = "NEW";
 
   sendSystemNotification(
-    `🛵 Gangaji Delivery (${o.distKm} km • Earn ₹${o.deliveryCharge})`,
+    `🛵 Order Confirm! Ride Karni Hai? (₹${o.deliveryCharge})`,
     `Pickup: ${o.shopTitle} → Drop: ${o.customerAddress}`
   );
   playBeepSound();
@@ -2678,7 +2610,6 @@ function showRiderOrderPopup(orderId, o) {
 
 function dismissRiderModal() {
   if (activeRiderModalOrderId) ignoredRiderOrders[activeRiderModalOrderId] = true;
-  clearInterval(riderModalCountdownTimer);
   document.getElementById("riderOrderModal").classList.add("hidden");
   activeRiderModalOrderId = null;
 }
@@ -2686,7 +2617,6 @@ function dismissRiderModal() {
 async function acceptDeliveryFromModal() {
   if (!activeRiderModalOrderId) return;
   const oId = activeRiderModalOrderId;
-  clearInterval(riderModalCountdownTimer);
   document.getElementById("riderOrderModal").classList.add("hidden");
   activeRiderModalOrderId = null;
   await acceptDelivery(oId);
@@ -2737,11 +2667,12 @@ async function loadDeliveryOrders(forceRender = true) {
   const list = Object.entries(data)
     .sort((a, b) => (b[1]?.time || 0) - (a[1]?.time || 0))
     .filter(([_, o]) =>
-      (isRiderLiveNow() && o.paymentStatus === "Paid" && o.status === "Pending") || o.riderPhone === currentUser.phone
+      (isRiderLiveNow() && o.paymentStatus === "Paid" && o.status === "Pending" && !o.riderPhone) ||
+      o.riderPhone === currentUser.phone
     );
 
   if (list.length === 0) {
-    area.innerHTML = `<div class='card' style='text-align:center;color:var(--sw-gray)'>${isRiderLiveNow() ? 'Abhi koi naya paid order rider pickup ke liye nahi aaya hai.' : 'Aap Offline hain — Live button dabayein.'}</div>`;
+    area.innerHTML = `<div class='card' style='text-align:center;color:var(--sw-gray)'>${isRiderLiveNow() ? 'Abhi koi confirm paid ride order nahi hai.' : 'Aap Offline hain — Live button dabayein.'}</div>`;
     return;
   }
 
@@ -2758,15 +2689,15 @@ async function loadDeliveryOrders(forceRender = true) {
     const itemsStr = (o.items || []).map(i => `${i.name} ×${i.qty}`).join(", ");
 
     let actionBtns = "";
-    if (o.status === "Pending") {
-      actionBtns = `<button type="button" class="btn btn-green gj-action-btn" onclick="acceptDelivery('${id}')">✅ ORDER UTHAYEIN (Wallet +₹${o.deliveryCharge})</button>`;
+    if (o.status === "Pending" && !o.riderPhone) {
+      actionBtns = `<button type="button" class="btn btn-green gj-action-btn" onclick="acceptDelivery('${id}')">✅ RIDE ACCEPT KAREIN (+₹${o.deliveryCharge})</button>`;
     } else if (o.status === "Accepted" && !o.waReported) {
       actionBtns = `<button type="button" class="btn-wa gj-action-btn" onclick="openRiderWhatsAppPopup('${id}', cachedRiderOrders['${id}'])">📲 Pehle Admin WhatsApp par Bhejein</button>`;
     } else if (o.status === "Accepted" && o.waReported) {
       actionBtns = `
         <div class="otp-verify-panel">
-          <b style="font-size:12px;color:var(--sw-dark)">🔐 Step 1: Dukaan se Saman Uthate Waqt Pickup OTP Bharein</b>
-          <small style="display:block;color:var(--sw-gray);font-size:11px;margin:2px 0 6px">Dukaandar se 4-digit Pickup OTP le kar neeche dalein:</small>
+          <b style="font-size:12px;color:var(--sw-dark)">🔐 Step 1: Dukaan se Khana Uthate Waqt Pickup OTP Bharein</b>
+          <small style="display:block;color:var(--sw-gray);font-size:11px;margin:2px 0 6px">Dukaandar ke phone mein aaya 4-digit Pickup OTP le kar neeche dalein:</small>
           <div style="display:flex;gap:8px;align-items:center">
             <input id="pickup-otp-in-${id}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4-Digit OTP" style="margin:0;text-align:center;font-weight:900;letter-spacing:3px;font-size:16px;flex:1">
             <button type="button" class="btn gj-action-btn" style="width:auto;padding:0 16px;margin:0" onclick="verifyPickupOtpAndStart('${id}')">🛵 Verify & Pick</button>
@@ -2776,7 +2707,7 @@ async function loadDeliveryOrders(forceRender = true) {
       actionBtns = `
         <div class="otp-verify-panel" style="background:#eff6ff;border-color:#93c5fd">
           <b style="font-size:12px;color:#1e3a8a">🔐 Step 2: Customer ko Order Dete Waqt Delivery OTP Bharein</b>
-          <small style="display:block;color:var(--sw-gray);font-size:11px;margin:2px 0 6px">Customer ke phone se 4-digit Delivery OTP le kar neeche dalein:</small>
+          <small style="display:block;color:var(--sw-gray);font-size:11px;margin:2px 0 6px">Customer ke phone mein aaya 4-digit Delivery OTP le kar neeche dalein:</small>
           <div style="display:flex;gap:8px;align-items:center">
             <input id="delivery-otp-in-${id}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4-Digit OTP" style="margin:0;text-align:center;font-weight:900;letter-spacing:3px;font-size:16px;flex:1">
             <button type="button" class="btn btn-green gj-action-btn" style="width:auto;padding:0 16px;margin:0" onclick="verifyDeliveryOtpAndComplete('${id}')">🏁 Verify & Deliver</button>
@@ -2812,11 +2743,16 @@ async function loadDeliveryOrders(forceRender = true) {
 }
 
 async function acceptDelivery(orderId) {
-  const res = await fetch(`${BASE_DB}/orders/${orderId}.json`);
+  const res = await fetch(`${BASE_DB}/orders/${orderId}.json?t=${Date.now()}`);
   const o = await res.json();
   if (!o) return;
+  if (o.riderPhone && o.riderPhone !== currentUser.phone) {
+    alert(`Yeh ride pehle hi ${o.riderName || 'kisi aur rider'} ne accept kar li hai!`);
+    loadDeliveryOrders(true);
+    return;
+  }
   if (o.status !== "Pending") {
-    alert("Yeh order kisi aur rider ne utha liya hai!");
+    alert("Yeh order ab available nahi hai!");
     loadDeliveryOrders(true);
     return;
   }
@@ -2872,7 +2808,7 @@ async function verifyPickupOtpAndStart(orderId) {
   if (String(o.pickupOtp || "").trim() !== entered) {
     recordWrongOtpAttempt(lockKey);
     playBeepSound();
-    return alert("❌ Galat Pickup OTP! Dukaandar ke mobile par aaya sahi 4-digit OTP le kar bharein.");
+    return alert("❌ Galat Pickup OTP! Dukaandar ke phone mein aaya sahi 4-digit OTP le kar bharein.");
   }
 
   otpWrongAttempts[lockKey] = 0;
@@ -2901,7 +2837,7 @@ async function verifyDeliveryOtpAndComplete(orderId) {
   if (String(o.deliveryOtp || "").trim() !== entered) {
     recordWrongOtpAttempt(lockKey);
     playBeepSound();
-    return alert("❌ Galat Delivery OTP! Customer ke phone par aaya sahi 4-digit OTP poochh kar bharein.");
+    return alert("❌ Galat Delivery OTP! Customer ke phone mein aaya sahi 4-digit OTP poochh kar bharein.");
   }
 
   otpWrongAttempts[lockKey] = 0;
@@ -3212,6 +3148,7 @@ function resetCheckoutApprovalUI() {
   if (custWaitInterval) clearInterval(custWaitInterval);
   document.getElementById("step1ApprovalBox").classList.remove("hidden");
   document.getElementById("waitingShopBox").classList.add("hidden");
+  document.getElementById("rejectedOrderBox").classList.add("hidden");
   document.getElementById("step2PaymentBox").classList.add("hidden");
 }
 
@@ -3334,7 +3271,7 @@ function recalcBill() {
     <div class="bill-line"><span>Delivery Fee (${parseFloat(b.distKm) > 2 ? '> 2km Gaon' : '≤ 2km Shahar'}):</span><b>₹${b.deliveryCharge}</b></div>
     <div class="bill-line"><span>Platform Fee (7%):</span><b>₹${b.platformFee7}</b></div>
     <hr style="border:none;border-top:1px solid #d4d5d9;margin:6px 0">
-    <div class="bill-line" style="font-size:16px;color:var(--sw-dark)"><b>To Pay (Locked):</b><b>₹${b.grandTotal}</b></div>
+    <div class="bill-line" style="font-size:16px;color:var(--sw-dark)"><b>Fixed Total:</b><b>₹${b.grandTotal}</b></div>
   `;
   document.getElementById("payBtnAmt").innerText = b.grandTotal;
   document.getElementById("lockedAmtText").innerText = b.grandTotal;
@@ -3422,10 +3359,8 @@ async function sendOrderAndOpenShopWhatsApp() {
     createdAt: Date.now()
   };
 
-  lastSentShopPhone = targetShopPhone;
-  lastSentReqPayload = reqPayload;
-
   document.getElementById("step1ApprovalBox").classList.add("hidden");
+  document.getElementById("rejectedOrderBox").classList.add("hidden");
   document.getElementById("waitingShopBox").classList.remove("hidden");
 
   sendSystemNotification("📲 Order Request Dukaan Ko Bheji Gayi", `${reqPayload.shopTitle}: ₹${b.itemTotal}`);
@@ -3449,6 +3384,7 @@ async function sendOrderAndOpenShopWhatsApp() {
       approvedReqId = reqId;
       approvedOrderKey = latest.orderKey || createdOrderKey || "";
       document.getElementById("waitingShopBox").classList.add("hidden");
+      document.getElementById("rejectedOrderBox").classList.add("hidden");
       document.getElementById("step2PaymentBox").classList.remove("hidden");
 
       const cw = await getCustomerWalletData(currentUser.phone);
@@ -3459,17 +3395,30 @@ async function sendOrderAndOpenShopWhatsApp() {
       } else {
         wBtn.classList.add("hidden");
       }
-      sendSystemNotification("✅ Dukaandar Ne Order Utha Liya!", `Ab ₹${b.grandTotal} payment karein.`);
+      sendSystemNotification("✅ Dukaandar Ne Order Accept Kiya!", `Ab ₹${b.grandTotal} payment karein.`);
     } else if (latest && latest.status === "Rejected") {
       clearInterval(custWaitInterval);
-      resetCheckoutApprovalUI();
-      alert("Dukaandar ne order reject kar diya.");
+      document.getElementById("waitingShopBox").classList.add("hidden");
+      document.getElementById("step2PaymentBox").classList.add("hidden");
+      document.getElementById("rejectedOrderBox").classList.remove("hidden");
+      sendSystemNotification("❌ Rejected Order", "Dukaandar ne order reject kar diya hai.");
     }
   }, 1500);
 }
 
+function payViaDirectUpiApp() {
+  if (!approvedReqId) return alert("Pehle dukaandar se order accept karwayein");
+  const b = calculateOrderBreakdown();
+  const shop = allShops[activeShopId] || {};
+  const payeeUpi = shop.upi || ADMIN_UPI;
+  launchUpiIntent(payeeUpi, shop.shopTitle || "Gangaji", b.grandTotal, "GangajiOrder");
+  if (confirm(`Kya ₹${b.grandTotal} ka UPI payment complete ho gaya?`)) {
+    finalizeConfirmedOrder("UPI_APP_" + Date.now(), "UPI App");
+  }
+}
+
 async function payOrderFromCustomerWallet() {
-  if (!approvedReqId) return alert("Pehle dukaandar se order uthwayein");
+  if (!approvedReqId) return alert("Pehle dukaandar se order accept karwayein");
   const b = calculateOrderBreakdown();
   const cw = await getCustomerWalletData(currentUser.phone);
   if (cw.balance < b.grandTotal) return alert("Wallet mein paryapt balance nahi hai!");
@@ -3494,7 +3443,7 @@ async function payOrderFromCustomerWallet() {
 }
 
 function startRazorpayPayment() {
-  if (!approvedReqId) return alert("Pehle dukaandar se order uthwayein");
+  if (!approvedReqId) return alert("Pehle dukaandar se order accept karwayein");
   const addr = document.getElementById("custAddress").value.trim();
   if (!addr) return alert("Apna Poora Address / Gaon ka naam likhein");
 
@@ -3597,8 +3546,8 @@ async function finalizeConfirmedOrder(paymentRefId, payMethod = "Razorpay") {
     });
   }
 
-  sendSystemNotification("✅ Payment Complete & Order Rider Ko Bheja Gaya!", `Delivery OTP: ${deliveryOtp}`);
-  alert(`🎉 Payment Successful!\nOrder ab Rider ke paas bhej diya gaya hai.\nAapka Delivery OTP: ${deliveryOtp}`);
+  sendSystemNotification("✅ Payment Done! Order Confirm", `Delivery OTP: ${deliveryOtp}`);
+  alert(`🎉 Payment Done!\nAapka Delivery OTP: ${deliveryOtp} (Rider ko dein)\nSabhi online riders ko ride ka popup bhej diya gaya hai.`);
   cart = {};
   approvedReqId = null;
   approvedOrderKey = null;
@@ -3637,19 +3586,19 @@ async function loadUserOrders() {
       : "";
 
     let otpDisplayHtml = "";
-    if (currentUser.role === "customer" && o.status !== "Delivered" && o.deliveryOtp) {
+    if (currentUser.role === "customer" && o.paymentStatus === "Paid" && o.status !== "Delivered" && o.deliveryOtp) {
       otpDisplayHtml = `<div class="otp-chip-box">
         <div style="text-align:left">
           <b style="font-size:12px;color:var(--sw-dark)">🔐 Aapka Delivery OTP</b><br>
-          <small style="color:var(--sw-gray);font-size:10.5px">Order milne par rider ko batayein</small>
+          <small style="color:var(--sw-gray);font-size:10.5px">Order milne par rider ko dein</small>
         </div>
         <span class="otp-code-big">${o.deliveryOtp}</span>
       </div>`;
-    } else if (currentUser.role === "shop" && o.status !== "Delivered" && o.pickupOtp) {
+    } else if (currentUser.role === "shop" && o.paymentStatus === "Paid" && o.status !== "Delivered" && o.pickupOtp) {
       otpDisplayHtml = `<div class="otp-chip-box">
         <div style="text-align:left">
           <b style="font-size:12px;color:var(--sw-dark)">🔐 Dukaan Pickup OTP</b><br>
-          <small style="color:var(--sw-gray);font-size:10.5px">Saman dete waqt rider ko batayein</small>
+          <small style="color:var(--sw-gray);font-size:10.5px">Khana lete waqt rider ko dein</small>
         </div>
         <span class="otp-code-big">${o.pickupOtp}</span>
       </div>`;
@@ -3660,21 +3609,22 @@ async function loadUserOrders() {
       </div>`;
     }
 
+    const badgeCls = o.status === "Delivered" ? "badge-green" : o.status === "Rejected" ? "badge-red" : "";
     area.innerHTML += `<div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <b style="font-size:16px">🏪 ${o.shopTitle}</b>
-        <span class="badge ${s===4?'badge-green':''}">${o.status}</span>
+        <span class="badge ${badgeCls}">${o.status}</span>
       </div>
       <div class="tracker-bar">
         <div class="t-step ${s>=1?'done':''}"><div class="t-dot">1</div>Placed</div>
-        <div class="t-step ${s>=2?'done':''}"><div class="t-dot">2</div>Paid</div>
+        <div class="t-step ${o.paymentStatus==='Paid'?'done':''}"><div class="t-dot">2</div>Paid</div>
         <div class="t-step ${s>=3?'done':''}"><div class="t-dot">3</div>On Way</div>
         <div class="t-step ${s>=4?'done':''}"><div class="t-dot">✓</div>Delivered</div>
       </div>
       ${otpDisplayHtml}
       <p style="font-size:13px;margin:8px 0 4px">
         <b>Items:</b> ${itemsStr}<br>
-        <b>Total:</b> ₹${o.grandTotal} • <b>Payment:</b> ${o.paymentStatus || 'Pending'} (${o.paymentMethod || 'Razorpay'})<br>
+        <b>Total:</b> ₹${o.grandTotal} • <b>Payment:</b> ${o.paymentStatus || 'Pending'} (${o.paymentMethod || 'Pending'})<br>
         <b>Valet:</b> ${o.riderName ? o.riderName + ' (' + o.riderPhone + ')' : 'Assigning delivery partner...'}
       </p>
       ${callRiderBtn}
