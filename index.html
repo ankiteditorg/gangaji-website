@@ -2445,8 +2445,9 @@ function startShopOrderListener() {
       }
 
       if (activeIncomingReqId) return;
-      if (newestEntry && newestEntry[1].status === "Waiting" && !dismissedShopPopups[newestEntry[0]]) {
-        showIncomingOrderPopup(newestEntry[0], newestEntry[1]);
+      const waitingEntry = entries.find(([rId, r]) => r && r.status === "Waiting" && !dismissedShopPopups[rId]);
+      if (waitingEntry) {
+        showIncomingOrderPopup(waitingEntry[0], waitingEntry[1]);
       }
     } catch (e) {}
   }, 1500);
@@ -2643,7 +2644,6 @@ function startRiderOrderListener() {
       const orders = await res.json();
       if (!orders) return;
       const entries = Object.entries(orders).sort((a, b) => (b[1]?.time || 0) - (a[1]?.time || 0));
-      // Only show to rider after shop accepted AND customer paid
       const readyOrder = entries.find(([oId, o]) =>
         o && o.paymentStatus === "Paid" && o.status === "Pending" && !ignoredRiderOrders[oId]
       );
@@ -3360,7 +3360,6 @@ async function sendOrderAndOpenShopWhatsApp() {
   let deliveryOtp = generate4DigitOtp();
   if (deliveryOtp === pickupOtp) deliveryOtp = String((parseInt(pickupOtp, 10) + 1234) % 9000 + 1000);
 
-  // Order record created in AwaitingShop state — Rider only sees it AFTER shop accepts AND customer pays
   const orderRecord = {
     customerName: currentUser.name,
     customerPhone: currentUser.phone,
@@ -3445,7 +3444,6 @@ async function sendOrderAndOpenShopWhatsApp() {
     const checkRes = await fetch(`${BASE_DB}/order_requests/${targetShopPhone}/${reqId}.json?t=${Date.now()}`);
     const latest = await checkRes.json();
 
-    // Once shopkeeper accepts ("Order Uthayein"), immediately show customer payment options
     if (latest && latest.status === "Accepted") {
       clearInterval(custWaitInterval);
       approvedReqId = reqId;
