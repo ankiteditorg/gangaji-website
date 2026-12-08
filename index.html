@@ -490,7 +490,7 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- LOCKED BLUR POPUP FOR SHOPKEEPER (CANNOT CLOSE WITHOUT ACCEPT OR REJECT) -->
+<!-- LOCKED BLUR POPUP FOR SHOPKEEPER -->
 <div id="shopOrderModal" class="modal-overlay hidden">
   <div class="modal-card" style="border:2px solid #f46b16">
     <div class="timer-ring">LOCK</div>
@@ -504,7 +504,7 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- RIDER BROADCAST POPUP (SHOWN TO ALL ONLINE RIDERS AFTER CUSTOMER PAYMENT DONE) -->
+<!-- RIDER BROADCAST POPUP -->
 <div id="riderOrderModal" class="modal-overlay hidden">
   <div class="modal-card" style="border:2px solid var(--sw-green)">
     <div class="timer-ring" style="border-color:var(--sw-green);color:var(--sw-green);background:#e6f6e6">RIDE</div>
@@ -861,7 +861,7 @@ input:focus,textarea:focus,select:focus{
     <div id="shopRequestsListArea"><small style="color:var(--sw-gray)">Order requests load ho rahi hain...</small></div>
   </div>
 
-  <!-- SHOPKEEPER PICKUP OTP BOX (SHOWN AFTER CUSTOMER PAYMENT DONE) -->
+  <!-- SHOPKEEPER PICKUP OTP BOX -->
   <div class="card">
     <h4 style="margin:0 0 6px">🔐 Dukaan Pickup OTP (Khana Dete Waqt Rider Ko Dein)</h4>
     <small style="color:var(--sw-gray);display:block;margin-bottom:6px">Customer payment hone ke baad yahan 4-digit Pickup OTP aayega — khana lete waqt rider ko dein:</small>
@@ -2462,27 +2462,46 @@ async function loadShopOrderRequests() {
   }
 }
 
-function showIncomingOrderPopup(reqId, reqData) {
-  activeIncomingReqId = reqId;
-  activeIncomingReqData = reqData;
-  const itemsListHtml = (reqData.items || [])
-    .map(i => `• <b>${i.name}</b> × ${i.qty} (₹${i.price * i.qty})`)
-    .join("<br>") || "• Item detail uplabdh nahi";
-
-  document.getElementById("shopOrderModalInfo").innerHTML = `
-    <b>Kisne Kiya:</b> ${reqData.customerName} (${reqData.customerPhone})<br>
-    <b>Kahan Ka Order:</b> ${reqData.customerAddress || 'Local Area'} ${reqData.distKm ? '('+reqData.distKm+' km)' : ''}<br>
-    <b>Kitna / Kya Manga:</b><br>
-    <div style="background:#f8fafc;padding:8px;border-radius:10px;border:1px solid #e2e8f0;margin:4px 0">${itemsListHtml}</div>
-    <b>Samaan Total:</b> ₹${reqData.itemTotal} (Wallet Credit: ₹${reqData.shopPayout})
-  `;
-  document.getElementById("shopOrderModal").classList.remove("hidden");
-
-  sendSystemNotification(
-    "🔔 Gangaji: Naya Order Aaya Hai!",
-    `${reqData.customerName} (${reqData.customerAddress || 'Local'}): ₹${reqData.itemTotal}`
-  );
-  playBeepSound();
+async function respondOrderCardDecision(orderKey, shopPhone, decision) {
+  const targetShop = shopPhone || currentUser?.phone || "";
+  if (decision === "Accepted") {
+    await fetch(`${BASE_DB}/orders/${orderKey}.json`, {
+      method: "PATCH",
+      body: JSON.stringify({ status: "ShopAccepted", shopAcceptedAt: Date.now() })
+    });
+    if (targetShop) {
+      const rRes = await fetch(`${BASE_DB}/order_requests/${targetShop}.json`);
+      const reqs = (await rRes.json()) || {};
+      const match = Object.entries(reqs).find(([_, r]) => r && r.orderKey === orderKey);
+      if (match) {
+        dismissedShopPopups[match[0]] = true;
+        await fetch(`${BASE_DB}/order_requests/${targetShop}/${match[0]}.json`, {
+          method: "PATCH",
+          body: JSON.stringify({ status: "Accepted", decidedAt: Date.now() })
+        });
+      }
+    }
+    alert("✅ Order Accept Ho Gaya! Customer ke phone mein payment ka option khul jayega.");
+  } else {
+    await fetch(`${BASE_DB}/orders/${orderKey}.json`, {
+      method: "PATCH",
+      body: JSON.stringify({ status: "Rejected", paymentStatus: "Rejected" })
+    });
+    if (targetShop) {
+      const rRes = await fetch(`${BASE_DB}/order_requests/${targetShop}.json`);
+      const reqs = (await rRes.json()) || {};
+      const match = Object.entries(reqs).find(([_, r]) => r && r.orderKey === orderKey);
+      if (match) {
+        dismissedShopPopups[match[0]] = true;
+        await fetch(`${BASE_DB}/order_requests/${targetShop}/${match[0]}.json`, {
+          method: "PATCH",
+          body: JSON.stringify({ status: "Rejected", decidedAt: Date.now() })
+        });
+      }
+    }
+    alert("❌ Order Reject Kar Diya Gaya!");
+  }
+  loadUserOrders();
 }
 
 async function respondRequestById(reqId, decision) {
@@ -2518,6 +2537,29 @@ async function respondRequestById(reqId, decision) {
     alert("❌ Order Reject Kar Diya Gaya!");
   }
   loadShopOrderRequests();
+}
+
+function showIncomingOrderPopup(reqId, reqData) {
+  activeIncomingReqId = reqId;
+  activeIncomingReqData = reqData;
+  const itemsListHtml = (reqData.items || [])
+    .map(i => `• <b>${i.name}</b> × ${i.qty} (₹${i.price * i.qty})`)
+    .join("<br>") || "• Item detail uplabdh nahi";
+
+  document.getElementById("shopOrderModalInfo").innerHTML = `
+    <b>Kisne Kiya:</b> ${reqData.customerName} (${reqData.customerPhone})<br>
+    <b>Kahan Ka Order:</b> ${reqData.customerAddress || 'Local Area'} ${reqData.distKm ? '('+reqData.distKm+' km)' : ''}<br>
+    <b>Kitna / Kya Manga:</b><br>
+    <div style="background:#f8fafc;padding:8px;border-radius:10px;border:1px solid #e2e8f0;margin:4px 0">${itemsListHtml}</div>
+    <b>Samaan Total:</b> ₹${reqData.itemTotal} (Wallet Credit: ₹${reqData.shopPayout})
+  `;
+  document.getElementById("shopOrderModal").classList.remove("hidden");
+
+  sendSystemNotification(
+    "🔔 Gangaji: Naya Order Aaya Hai!",
+    `${reqData.customerName} (${reqData.customerAddress || 'Local'}): ₹${reqData.itemTotal}`
+  );
+  playBeepSound();
 }
 
 async function respondIncomingOrder(decision) {
@@ -2576,7 +2618,6 @@ function startRiderOrderListener() {
       const orders = await res.json();
       if (!orders) return;
       const entries = Object.entries(orders).sort((a, b) => (b[1]?.time || 0) - (a[1]?.time || 0));
-      // Show popup to all online riders ONLY after shop accepted & customer payment is Done (Paid)
       const confirmedForRide = entries.find(([oId, o]) =>
         o && o.paymentStatus === "Paid" && o.status === "Pending" && !o.riderPhone && !ignoredRiderOrders[oId]
       );
@@ -3585,6 +3626,14 @@ async function loadUserOrders() {
       ? `<a href="https://www.google.com/maps?q=${o.riderLat},${o.riderLng}" target="_blank" style="text-decoration:none;display:block;margin-top:8px"><button type="button" class="btn btn-green gj-action-btn">📍 Track Delivery Partner Live</button></a>`
       : "";
 
+    const canShopDecideOnCard = (currentUser.role === "shop" || currentUser.role === "admin") && o.status === "AwaitingShop";
+    const shopCardDecisionBtns = canShopDecideOnCard
+      ? `<div style="display:flex;gap:8px;margin-bottom:8px">
+          <button type="button" class="btn btn-red gj-action-btn" style="flex:1;padding:10px;font-size:12.5px" onclick="respondOrderCardDecision('${id}','${o.shopPhone || o.shopId || ''}','Rejected')">❌ Reject</button>
+          <button type="button" class="btn btn-green gj-action-btn" style="flex:1;padding:10px;font-size:12.5px" onclick="respondOrderCardDecision('${id}','${o.shopPhone || o.shopId || ''}','Accepted')">✅ Accept</button>
+        </div>`
+      : "";
+
     let otpDisplayHtml = "";
     if (currentUser.role === "customer" && o.paymentStatus === "Paid" && o.status !== "Delivered" && o.deliveryOtp) {
       otpDisplayHtml = `<div class="otp-chip-box">
@@ -3611,6 +3660,7 @@ async function loadUserOrders() {
 
     const badgeCls = o.status === "Delivered" ? "badge-green" : o.status === "Rejected" ? "badge-red" : "";
     area.innerHTML += `<div class="card">
+      ${shopCardDecisionBtns}
       <div style="display:flex;justify-content:space-between;align-items:center">
         <b style="font-size:16px">🏪 ${o.shopTitle}</b>
         <span class="badge ${badgeCls}">${o.status}</span>
