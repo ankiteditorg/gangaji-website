@@ -1368,6 +1368,7 @@ let showAllOldShopRequests = false;
 let latestSeenShopReqId = "";
 let dismissedShopPopups = {};
 let cachedShopRequests = {};
+let cachedOrdersMap = {};
 
 let riderPollInterval = null;
 let activeRiderModalOrderId = null;
@@ -2568,6 +2569,78 @@ async function respondIncomingOrder(decision) {
   await respondRequestById(reqId, decision);
 }
 
+// ========== CUSTOMER PAYMENT FOR ACCEPTED ORDER ==========
+async function payAcceptedOrderById(orderKey) {
+  const o = cachedOrdersMap[orderKey];
+  if (!o) return alert("Order detail nahi mili.");
+  if (o.status !== "ShopAccepted") return alert("Payment ka option tabhi aayega jab shop accepted ho jaye.");
+
+  const amt = parseFloat(o.grandTotal || 0);
+  if (amt <= 0) return;
+
+  if (typeof Razorpay !== "undefined") {
+    const options = {
+      key: RAZORPAY_KEY_ID,
+      amount: Math.round(amt * 100),
+      currency: "INR",
+      name: "Gangaji",
+      description: `Order from ${o.shopTitle || 'Dukaan'}`,
+      prefill: {
+        name: o.customerName || currentUser?.name || "Customer",
+        contact: "+91" + (o.customerPhone || currentUser?.phone || "")
+      },
+      theme: { color: "#FC8019" },
+      handler: async function (response) {
+        await completeAcceptedOrderPayment(orderKey, o, response.razorpay_payment_id, "Razorpay");
+      },
+      modal: { ondismiss: function () {} }
+    };
+    const rzp = new Razorpay(options);
+    rzp.on("payment.failed", function (resp) {
+      alert("Payment fail ho gayi: " + (resp.error?.description || "Dobara koshish karein"));
+    });
+    rzp.open();
+  } else {
+    payAcceptedOrderViaUpi(orderKey);
+  }
+}
+
+async function payAcceptedOrderViaUpi(orderKey) {
+  const o = cachedOrdersMap[orderKey];
+  if (!o) return alert("Order detail nahi mili.");
+  if (o.status !== "ShopAccepted") return alert("Payment ka option tabhi aayega jab shop accepted ho jaye.");
+
+  const amt = parseFloat(o.grandTotal || 0);
+  const payeeUpi = o.shopUpi || ADMIN_UPI;
+  launchUpiIntent(payeeUpi, o.shopTitle || "Gangaji", amt, "GangajiOrder");
+  if (confirm(`Kya ₹${amt} ka UPI payment complete ho gaya?`)) {
+    await completeAcceptedOrderPayment(orderKey, o, "UPI_APP_" + Date.now(), "UPI App");
+  }
+}
+
+async function completeAcceptedOrderPayment(orderKey, o, paymentRefId, payMethod) {
+  const pickupOtp = o.pickupOtp || generate4DigitOtp();
+  let deliveryOtp = o.deliveryOtp || generate4DigitOtp();
+  if (deliveryOtp === pickupOtp) deliveryOtp = String((parseInt(pickupOtp, 10) + 1234) % 9000 + 1000);
+
+  await fetch(`${BASE_DB}/orders/${orderKey}.json`, {
+    method: "PATCH",
+    body: JSON.stringify({
+      paymentStatus: "Paid",
+      paymentMethod: payMethod,
+      utr: paymentRefId,
+      status: "Pending",
+      pickupOtp,
+      deliveryOtp,
+      paidAt: Date.now()
+    })
+  });
+
+  sendSystemNotification("✅ Payment Done! Order Confirm", `Delivery OTP: ${deliveryOtp}`);
+  alert(`🎉 Payment Done!\nAapka Delivery OTP: ${deliveryOtp} (Rider ko dein)\nSabhi online riders ko ride ka popup bhej diya gaya hai.`);
+  loadUserOrders();
+}
+
 // ========== ALL ONLINE RIDERS POPUP AFTER PAYMENT DONE + TYPING-SAFE OTP ==========
 function syncRiderDutyUI() {
   const live = isRiderLiveNow();
@@ -3600,6 +3673,8 @@ async function loadUserOrders() {
   area.innerHTML = "<div class='card' style='text-align:center;color:var(--sw-gray)'>Orders load ho rahe hain...</div>";
   const res = await fetch(`${BASE_DB}/orders.json?t=${Date.now()}`);
   const data = (await res.json()) || {};
+  cachedOrdersMap = data;
+
   const list = Object.entries(data)
     .sort((a, b) => (b[1]?.time || 0) - (a[1]?.time || 0))
     .filter(([_, o]) => {
@@ -3631,6 +3706,16 @@ async function loadUserOrders() {
       ? `<div style="display:flex;gap:8px;margin-bottom:8px">
           <button type="button" class="btn btn-red gj-action-btn" style="flex:1;padding:10px;font-size:12.5px" onclick="respondOrderCardDecision('${id}','${o.shopPhone || o.shopId || ''}','Rejected')">❌ Reject</button>
           <button type="button" class="btn btn-green gj-action-btn" style="flex:1;padding:10px;font-size:12.5px" onclick="respondOrderCardDecision('${id}','${o.shopPhone || o.shopId || ''}','Accepted')">✅ Accept</button>
+        </div>`
+      : "";
+
+    // Payment option ONLY shown when shop accepted and payment is still pending
+    const canCustomerPayNow = o.status === "ShopAccepted" && o.paymentStatus !== "Paid";
+    const customerPayBoxHtml = canCustomerPayNow
+      ? `<div style="background:#fff7ed;border:1.5px solid #f46b16;border-radius:14px;padding:11px;margin:8px 0;text-align:center">
+          <b style="color:var(--sw-orange-dark);font-size:13px">✅ Shop Accepted — Ab Payment Karein: ₹${o.grandTotal}</b>
+          <button type="button" class="btn btn-green gj-action-btn" style="margin-top:8px;padding:10px;font-size:12.5px" onclick="payAcceptedOrderById('${id}')">💳 Pay ₹${o.grandTotal} Online (UPI / Card)</button>
+          <button type="button" class="btn btn-blue gj-action-btn" style="margin-top:6px;padding:10px;font-size:12px" onclick="payAcceptedOrderViaUpi('${id}')">📲 Kisi Bhi UPI App Se Pay Karein</button>
         </div>`
       : "";
 
@@ -3671,6 +3756,7 @@ async function loadUserOrders() {
         <div class="t-step ${s>=3?'done':''}"><div class="t-dot">3</div>On Way</div>
         <div class="t-step ${s>=4?'done':''}"><div class="t-dot">✓</div>Delivered</div>
       </div>
+      ${customerPayBoxHtml}
       ${otpDisplayHtml}
       <p style="font-size:13px;margin:8px 0 4px">
         <b>Items:</b> ${itemsStr}<br>
